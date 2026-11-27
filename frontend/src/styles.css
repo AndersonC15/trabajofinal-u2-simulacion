@@ -1,0 +1,55 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #172b3a;
+  background: #f3f6f8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 280px;
+}
+
+.container {
+  width: min(100% - 2rem, 52rem);
+  margin: 4rem auto;
+  padding: clamp(1rem, 4vw, 3rem);
+  border: 1px solid #d3dce3;
+  border-radius: 1rem;
+  background: #fff;
+}
+
+h1 {
+  margin: 0.5rem 0 1rem;
+  font-size: clamp(2rem, 7vw, 3.5rem);
+}
+
+p {
+  line-height: 1.65;
+}
+
+.eyebrow {
+  color: #475569;
+}
+
+.backend-status {
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background: #e9eef3;
+}
+
+.backend-status--ready {
+  color: #14532d;
+  background: #dcfce7;
+}
+
+.backend-status--unavailable {
+  color: #7c2d12;
+  background: #ffedd5;
+}
