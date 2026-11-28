@@ -9,7 +9,8 @@ en feature/anita-frontend, creada desde origin/develop del repositorio
 https://github.com/AndersonC15/trabajofinal-u2-simulacion.git.
 
 Lee AGENTS.md, tools/team-manifest.json, docs/trabajo-en-equipo/README.md,
-docs/trabajo-en-equipo/anita.md y plan-integracion.md antes de editar.
+docs/trabajo-en-equipo/anita.md y
+docs/trabajo-en-equipo/plan-integracion.md antes de editar.
 Mi responsabilidad es interfaz, formularios, estado, gráficos y conexión HTTP.
 La referencia está en ../ConstructSim-referencia, commit
 b9724b2b0f6d336746963fba974b21c93ec63707 del repositorio ConstrucSIM-Anderson.
@@ -22,8 +23,10 @@ Después ejecuta check-step y stage, revisa git diff --cached y crea el commit i
 No hagas commits vacíos, no cambies identidades/fechas y no finjas pruebas ejecutadas.
 No edites los archivos de otro compañero ni el manifiesto o contratos compartidos.
 No añadas BLEND/GLB, ampliaciones, nuevos servicios ni cambios al producto original.
-Si falta una dependencia, detente en ese punto y dime qué PR debe integrarse;
-conserva mis avances y no copies los archivos del compañero para eludir el bloqueo.
+Si falta una dependencia, publica mis avances reales y abre el PR parcial
+antes de esperar; si aún no hay avances, informa qué PR falta. No copies archivos
+del compañero para eludir la dependencia. Consulta status y continúa desde la
+primera entrega pendiente; no dupliques commits de entregas ya realizadas.
 
 Usa mi identidad Git configurada; si falta, solicítame el nombre/correo reales.
 El árbol debe estar limpio antes de cada restore. No descartes mis cambios.
@@ -34,6 +37,10 @@ ni despliegues servicios. Abre un PR hacia develop si la herramienta está dispo
 en caso contrario dame el enlace de comparación y su descripción exacta.
 Tras cada PR parcial integrado, actualiza mi rama con origin/develop mediante merge.
 Conserva los diez commits individuales al integrar, sin squash.
+
+Publica primero un PR con mis entregas 01–03: incorpora reloj/progreso y desbloquea
+a Anderson. Mi entrega 05 espera su PR hasta 09; mi entrega 10 espera además
+Anderson 10 y Steven 10.
 
 Plan de commits:
 01. feat(frontend): validar contratos y precisión visual

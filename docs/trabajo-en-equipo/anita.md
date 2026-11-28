@@ -75,10 +75,12 @@ git commit -m "feat(frontend): incorporar el cliente HTTP"
 
 ### Entrega 03: coordinar estado y simulaciones
 
-Qué revisar y poder explicar: Seguir el flujo desde la configuración hasta el trabajo remoto y el estado de resultados. Distinguir el reloj visual compartido del estado del proyecto.
+Qué revisar y poder explicar: Seguir el flujo desde la configuración hasta el trabajo remoto y el estado de resultados. Incorporar el reloj visual y el cálculo de progreso originales, que después consume Anderson sin modificarlos.
 
 Archivos de esta entrega:
 
+- `frontend/src/store/playbackStore.ts`
+- `frontend/src/utils/activityProgress.ts`
 - `frontend/src/services/simulationActions.ts`
 - `frontend/src/store/workspaceStore.ts`
 - `frontend/tests/playback.test.ts`
@@ -98,6 +100,10 @@ python tools/team_workflow.py stage anita 3
 git diff --cached
 git commit -m "feat(frontend): coordinar estado y simulaciones"
 ```
+
+Publicar un PR con las entregas 01–03 y esperar su revisión. Este bloque
+desbloquea la entrega 02 de Anderson. No esperar a completar las diez entregas
+para abrir este primer PR.
 
 ### Entrega 04: representar métricas y gráficos
 

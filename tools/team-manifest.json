@@ -54,7 +54,9 @@
           ],
           "files": {
             "frontend/src/services/simulationActions.ts": "c12c0ad6a400ed3a75e9ac6440add442fe5d98977d20891d80ecb52a85f37890",
+            "frontend/src/store/playbackStore.ts": "9134939d0d093654880ae229bf30792da29c1c49d701f431dd4badcbed3510c9",
             "frontend/src/store/workspaceStore.ts": "73a830687ac6f50e4fbb427923aaa1890d16f3488867d950d85b130382800386",
+            "frontend/src/utils/activityProgress.ts": "94bfd2aec1076c64e1929f7dc2521afa02800261e0425b1d42301a06559695d9",
             "frontend/tests/playback.test.ts": "4ab4f2abcf70228acd8ad2e76d514d94f328bc3aec8a52d237d6af24e95c63d0"
           }
         },
@@ -594,7 +596,8 @@
           "title": "sincronizar progreso y excavación",
           "message": "feat(3d): sincronizar progreso y excavación",
           "requires": [
-            "anderson:01"
+            "anderson:01",
+            "anita:03"
           ],
           "files": {
             "frontend/src/simulation3d/animations/constructionState.ts": "48836b6570ddb455b0c744d8f25c64fd374a647ff015be98f6bf94f2b2cf206e"
@@ -777,13 +780,11 @@
     "frontend/src/simulation3d/scene/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "frontend/src/simulation3d/workers/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "frontend/src/store/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "frontend/src/store/playbackStore.ts": "9134939d0d093654880ae229bf30792da29c1c49d701f431dd4badcbed3510c9",
     "frontend/src/styles/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "frontend/src/types/api.ts": "edaac501a52be081f0f6db543cdcd2bd224cb80fb6ef5337e8c1c7cdf887b93f",
     "frontend/src/types/domain.ts": "d8bef74786d70734575368382ecde0bed24582e6f3684b176b77856c3ed298b1",
     "frontend/src/types/generated-api.d.ts": "b358489062638fe02f3c64a093eaf3850b44d8b747fe7c8ee9ad106d9343f050",
     "frontend/src/utils/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "frontend/src/utils/activityProgress.ts": "94bfd2aec1076c64e1929f7dc2521afa02800261e0425b1d42301a06559695d9",
     "frontend/src/vite-env.d.ts": "e79457c127e3b26ff5941f2460e590be0deddc9735256d101be0a33fa1267143",
     "frontend/tests/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "frontend/tests/setup.ts": "1e6012593b81c9d46a7d18149fdd0266cab5269a32ad43aa7dea4f17b8b17be4",
@@ -801,6 +802,6 @@
     "frontend/src/App.tsx": "165b7be17d9e825da8bee49841d13616d83e6193bf981136f93423a66c7cf7ed",
     "frontend/src/styles.css": "0652e9fa6b4c9d9a39da06e60164821c7c606e4127e87ca8d67adaef55be30b3",
     ".github/workflows/backend-ci.yml": "09c05f3cb564cff0e67280251a78cdf7871325cb9110bcd2d00c7795b446e8d8",
-    ".github/workflows/frontend-ci.yml": "3586bad9013b25c55331bd048d3c24c35dc48cbfb46a0f75fcb8e119bf343d67"
+    ".github/workflows/frontend-ci.yml": "3febabe99609804e620db9665c1023d25d2cb55ac0efe88417ef8f0feb7f0d34"
   }
 }

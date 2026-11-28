@@ -40,10 +40,10 @@ Consulta también [la arquitectura de la base](arquitectura-base.md) y
 ## Qué comparte la base
 
 Estructura de carpetas, entornos con hashes/lock, endpoint de salud, inicio React,
-contratos estáticos y tipos generados, reloj de reproducción y utilidad de progreso.
-Estos archivos permanecen iguales a la referencia y nadie los redefine en su rama.
-Así Anderson puede trabajar sin modificar el estado que consume Anita. Los algoritmos,
-pantallas y escena completos llegan mediante las cincuenta entregas.
+contratos estáticos y tipos generados. El reloj de reproducción y la utilidad de
+progreso NO están implementados en la base: Anita los incorpora en su entrega 03.
+Anderson espera ese PR antes de su entrega 02 y después consume esas utilidades sin
+modificarlas. Los algoritmos, pantallas y escena llegan mediante las cincuenta entregas.
 
 ## Ciclo de una entrega
 
@@ -102,10 +102,14 @@ TypeScript, Vitest, build, npm audit y Playwright). El workflow final original s
 activa con las últimas entregas de Steven y Anita. Antes, el CI comprueba la base
 y los módulos realmente presentes, sin marcar pruebas ausentes como aprobadas.
 
-La referencia tiene 99 pruebas backend y 59 frontend; la base añade una prueba
-del contrato compartido de avance. Los cinco E2E consumen un backend real.
+La referencia tiene 99 pruebas backend y 59 frontend. La base inicial solo tiene
+las 6 pruebas backend de salud; las pruebas frontend llegan desde Anita 01. Los cinco E2E consumen un backend real.
 Esos resultados se vuelven a comprobar al reconstruir, no se heredan de palabra.
 
 No se añaden modelos Blender. Pausa, seek, edificio completo, excavación, viajes
 de volqueta y salida de operarios deben conservar el comportamiento original.
 La geometría ilustra una réplica; no constituye física de obra ni modifica Monte Carlo.
+
+La base frontend se verifica con lint, formato y build (incluye TypeScript). No
+contiene pruebas funcionales frontend todavía; CI lo informa expresamente y ejecuta
+todas las pruebas disponibles desde que se incorpora la primera entrega de Anita.

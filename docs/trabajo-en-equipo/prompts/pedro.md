@@ -9,7 +9,8 @@ en feature/pedro-pert, creada desde origin/develop del repositorio
 https://github.com/AndersonC15/trabajofinal-u2-simulacion.git.
 
 Lee AGENTS.md, tools/team-manifest.json, docs/trabajo-en-equipo/README.md,
-docs/trabajo-en-equipo/pedro.md y plan-integracion.md antes de editar.
+docs/trabajo-en-equipo/pedro.md y
+docs/trabajo-en-equipo/plan-integracion.md antes de editar.
 Mi responsabilidad es entidades, red de actividades y motor PERT.
 La referencia está en ../ConstructSim-referencia, commit
 b9724b2b0f6d336746963fba974b21c93ec63707 del repositorio ConstrucSIM-Anderson.
@@ -22,8 +23,10 @@ Después ejecuta check-step y stage, revisa git diff --cached y crea el commit i
 No hagas commits vacíos, no cambies identidades/fechas y no finjas pruebas ejecutadas.
 No edites los archivos de otro compañero ni el manifiesto o contratos compartidos.
 No añadas BLEND/GLB, ampliaciones, nuevos servicios ni cambios al producto original.
-Si falta una dependencia, detente en ese punto y dime qué PR debe integrarse;
-conserva mis avances y no copies los archivos del compañero para eludir el bloqueo.
+Si falta una dependencia, publica mis avances reales y abre el PR parcial
+antes de esperar; si aún no hay avances, informa qué PR falta. No copies archivos
+del compañero para eludir la dependencia. Consulta status y continúa desde la
+primera entrega pendiente; no dupliques commits de entregas ya realizadas.
 
 Usa mi identidad Git configurada; si falta, solicítame el nombre/correo reales.
 El árbol debe estar limpio antes de cada restore. No descartes mis cambios.

@@ -1,5 +1,18 @@
 # Verificación de la preparación del equipo
 
+## Ajuste vigente: base mínima
+
+La base se redujo después del primer ensayo: se trasladaron playbackStore.ts y
+activityProgress.ts a Anita 03. Quedan 90 archivos comunes de referencia y 148
+asignados a las cincuenta entregas. Se retiró la prueba adicional base.test.ts,
+que cubría la utilidad trasladada; las 59 pruebas originales siguen asignadas.
+La base ya no contiene lógica de reproducción o de progreso. Se mantienen
+marcadores vacíos para pages, services, hooks y data. Anderson 02 espera Anita 03.
+
+Los resultados que siguen describen el primer ensayo antes de ese ajuste. Las
+comprobaciones posteriores del ajuste se registran al final de este documento.
+
+
 Fecha: 28 de noviembre de 2026. Repositorio de trabajo:
 AndersonC15/trabajofinal-u2-simulacion. Referencia terminada:
 AndersonC15/ConstrucSIM-Anderson, commit
@@ -79,3 +92,20 @@ ni que existan protecciones de rama configuradas. Las reglas de propiedad reduce
 cruces; las dependencias entre módulos requieren seguir el orden de PR documentado.
 La copia inicial develop aún no es el simulador completo: las cincuenta entregas
 permiten recuperarlo y deben volver a validarse después de su integración real.
+
+## Comprobaciones posteriores de la base mínima
+
+- verify-partial: 0/50, estado inicial correcto; sin algoritmos, escena ni reloj funcional.
+- Los 238 hashes de referencia siguen iguales; el reparto ahora es 90 archivos
+  comunes y 148 asignados, sin propietarios duplicados ni ciclos entre entregas.
+- Se revisaron las importaciones locales directas de los módulos asignados:
+  sus dependencias están contempladas en el manifiesto.
+- Ruff check/format, las 6 pruebas backend de salud, las 10 pruebas de herramientas,
+  ESLint, Prettier, TypeScript y build de la base: correctos.
+- La base frontend contiene 0 pruebas funcionales; el workflow lo informa y
+  ejecuta npm test en cuanto existen archivos de prueba desde Anita 01.
+- Con la referencia reconstruida y el manifiesto actualizado: verify-complete
+  informa 50/50 y Vitest aprueba las 59 pruebas originales. La prueba adicional
+  del primer ensayo ya no forma parte de la base ni del resultado final.
+- Las suites backend completas y E2E del primer ensayo no se repitieron por este
+  ajuste de propiedad/documentación: ningún archivo original de aplicación cambió.

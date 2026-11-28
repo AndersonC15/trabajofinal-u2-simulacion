@@ -19,7 +19,8 @@ terminado se reconstruye mediante las cincuenta entregas del manifiesto.
 | frontend/src/pages, components, charts | Interfaz, formularios, métricas y navegación | Anita |
 | frontend/src/services, schemas y store/workspaceStore.ts | Transporte HTTP y estado del proyecto | Anita |
 | frontend/src/simulation3d | Escena, vivienda, maquinaria, rutas y operarios | Anderson |
-| frontend/src/types, store/playbackStore.ts y utils/activityProgress.ts | Contratos y reloj comunes ya incluidos | Base compartida |
+| frontend/src/types | Tipos y contratos estáticos ya incluidos | Base compartida |
+| frontend/src/store/playbackStore.ts y utils/activityProgress.ts | Reloj y progreso incorporados en la entrega 03 | Anita |
 | contracts | OpenAPI, esquemas y ejemplos originales congelados | Base compartida |
 | tools | Reparto, restauración y verificación de archivos | Base compartida |
 | docs/progreso | Bitácora individual de cada entrega real | Cada propietario |

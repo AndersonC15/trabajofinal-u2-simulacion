@@ -50,7 +50,7 @@ Archivos de esta entrega:
 
 - `frontend/src/simulation3d/animations/constructionState.ts`
 
-Requisitos previos: anderson:01.
+Requisitos previos: anderson:01, anita:03 integrada en develop.
 
 ```bash
 python tools/team_workflow.py restore anderson 2 --reference ../ConstructSim-referencia
@@ -280,7 +280,7 @@ El E2E completo corresponde a la integración final con API real.
 La escena sigue siendo procedural de Three.js. No crear ni descargar BLEND/GLB,
 no alterar geometría, rutas o animaciones para hacer una versión diferente y no
 introducir físicas. La volqueta, excavadora y operarios deben quedar como en el original.
-El reloj y activityProgress pertenecen a la base; no modificarlos.
+El reloj y activityProgress pertenecen a Anita 03; esperar su PR y no modificarlos.
 
 Publicar la rama personal y abrir PR hacia develop:
 

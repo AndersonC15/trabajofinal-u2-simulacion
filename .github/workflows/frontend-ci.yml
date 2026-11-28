@@ -20,5 +20,13 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run lint
       - run: npm run format:check
-      - run: npm test
+      - name: Run tests when implementation is present
+        run: |
+          shopt -s globstar nullglob
+          constructsim_tests=(tests/**/*.test.ts tests/**/*.test.tsx)
+          if [ "${#constructsim_tests[@]}" -gt 0 ]; then
+            npm test
+          else
+            echo "Base inicial sin pruebas funcionales frontend; llegan desde Anita 01."
+          fi
       - run: npm run build

@@ -7,12 +7,12 @@ antes de incorporar cada entrega y la CI comprueba propiedad y fidelidad.
 
 | Paso de integración | Entregas | Qué desbloquea |
 | --- | --- | --- |
-| 1 | Anita 01; Pedro 01–06; Yandry 01–05; Anderson 01–03 | Esquemas frontend, dominio, grafo e interfaces. Son entregas independientes donde no se indica requisito. |
-| 2 | PR de Anita 01 y Pedro 01–06 hacia develop | Anderson puede ejecutar sus pruebas; Yandry y Steven reciben el dominio. |
-| 3 | Pedro 07–10; Yandry 06–10; Anderson 04–10; Steven 01–04 | PERT, muestreo, escena original y estadísticas. Integrar sus PR conforme completan cada bloque. |
+| 1 | Anita 01–03; Pedro 01–06; Yandry 01–05; Anderson 01 | Contratos frontend, estado/reloj visual, dominio y grafo. Steven espera el PR de Pedro 01–06. |
+| 2 | PR de Anita 01–03 y Pedro 01–06 hacia develop | Anderson puede continuar desde 02; Yandry y Steven reciben el dominio. |
+| 3 | Pedro 07–10; Yandry 06–10; Anderson 02–10; Steven 01–04 | PERT, muestreo, escena original y estadísticas. Integrar sus PR conforme completan cada bloque. |
 | 4 | PR de Pedro y Yandry completos | Steven puede ejecutar Monte Carlo con algoritmos reales. |
 | 5 | Steven 05–10 y su PR completo | API, jobs, PDF, pruebas backend y CI completo. |
-| 6 | Anita 02–09, actualizando con los PR requeridos | Cliente, interfaz y controles sobre escena y API existentes. |
+| 6 | Anita 04 puede avanzar; 05–09 requieren el PR de Anderson hasta 09 | Gráficos, controles y páginas originales. |
 | 7 | PR de Anderson completo y PR de Steven completo; Anita 10 | Composición de la aplicación y E2E final. |
 | 8 | PR final de Anita; revisión conjunta de develop | Verificación exacta de archivos, suite completa y aplicación original reconstruida. |
 

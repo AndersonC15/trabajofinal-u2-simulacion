@@ -43,11 +43,10 @@ python tools/team_workflow.py verify-partial
 
 La referencia congelada está en ConstrucSIM-Anderson, commit
 `b9724b2b0f6d336746963fba974b21c93ec63707`. La integración final comprueba hashes
-SHA-256 de los archivos del producto. Configuración, contratos y reloj visual son
-comunes e inmutables; los archivos de cada entrega tienen un único responsable.
+SHA-256 de los archivos del producto. Configuración y contratos son comunes e inmutables; el reloj visual
+lo incorpora Anita en su entrega 03; los archivos de cada entrega tienen un único responsable.
 
 Anderson conserva exactamente Three.js y su escena original. No hay ampliación
 de Blender, GLB, físicas, datos reales ni nuevos servicios. La licencia sigue pendiente.
 main conserva únicamente README y archivos generales; todos los PR de aplicación
-van a develop. La base compartida puede contener tipos, reloj y utilidades de
-intercambio: no contiene el simulador completo.
+van a develop. La base compartida contiene tipos y contratos de intercambio: no contiene el simulador completo.
