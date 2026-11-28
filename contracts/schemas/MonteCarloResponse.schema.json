@@ -1,0 +1,157 @@
+{
+  "$defs": {
+    "HistogramBin": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "minimum": 0,
+          "title": "Count",
+          "type": "integer"
+        },
+        "lower": {
+          "minimum": 0,
+          "title": "Lower",
+          "type": "number"
+        },
+        "upper": {
+          "minimum": 0,
+          "title": "Upper",
+          "type": "number"
+        }
+      },
+      "required": [
+        "lower",
+        "upper",
+        "count"
+      ],
+      "title": "HistogramBin",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "compliance_probability": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Compliance Probability",
+      "type": "number"
+    },
+    "criticality_index": {
+      "patternProperties": {
+        "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "title": "Criticality Index",
+      "type": "object"
+    },
+    "deterministic_critical_activity_ids": {
+      "items": {
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$",
+        "type": "string"
+      },
+      "title": "Deterministic Critical Activity Ids",
+      "type": "array"
+    },
+    "deterministic_critical_path": {
+      "items": {
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$",
+        "type": "string"
+      },
+      "title": "Deterministic Critical Path",
+      "type": "array"
+    },
+    "distribution": {
+      "enum": [
+        "triangular",
+        "beta_pert"
+      ],
+      "title": "Distribution",
+      "type": "string"
+    },
+    "expected_penalty": {
+      "minimum": 0,
+      "title": "Expected Penalty",
+      "type": "number"
+    },
+    "histogram": {
+      "items": {
+        "$ref": "#/$defs/HistogramBin"
+      },
+      "maxItems": 200,
+      "minItems": 1,
+      "title": "Histogram",
+      "type": "array"
+    },
+    "is_demo": {
+      "title": "Is Demo",
+      "type": "boolean"
+    },
+    "max_duration": {
+      "minimum": 0,
+      "title": "Max Duration",
+      "type": "number"
+    },
+    "mean_duration": {
+      "minimum": 0,
+      "title": "Mean Duration",
+      "type": "number"
+    },
+    "min_duration": {
+      "minimum": 0,
+      "title": "Min Duration",
+      "type": "number"
+    },
+    "noncompliance_probability": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Noncompliance Probability",
+      "type": "number"
+    },
+    "replications": {
+      "maximum": 50000,
+      "minimum": 2,
+      "title": "Replications",
+      "type": "integer"
+    },
+    "sample_variance": {
+      "minimum": 0,
+      "title": "Sample Variance",
+      "type": "number"
+    },
+    "seed": {
+      "maximum": 4294967295,
+      "minimum": 0,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "standard_deviation": {
+      "minimum": 0,
+      "title": "Standard Deviation",
+      "type": "number"
+    }
+  },
+  "required": [
+    "replications",
+    "seed",
+    "distribution",
+    "mean_duration",
+    "sample_variance",
+    "standard_deviation",
+    "min_duration",
+    "max_duration",
+    "compliance_probability",
+    "noncompliance_probability",
+    "expected_penalty",
+    "histogram",
+    "criticality_index",
+    "deterministic_critical_path",
+    "deterministic_critical_activity_ids",
+    "is_demo"
+  ],
+  "title": "MonteCarloResponse",
+  "type": "object"
+}

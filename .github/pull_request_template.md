@@ -1,18 +1,22 @@
 ## Problema y resultado
 
-Describe el problema concreto y el comportamiento que queda después del cambio.
+Describe el problema concreto, el comportamiento resultante y el issue relacionado si existe.
+
+## Módulos afectados
+
+Indica módulos, responsables y por qué son necesarios los cambios transversales.
 
 ## Validación
 
-Indica los comandos ejecutados y sus resultados. Si hay cambios visuales,
-incluye evidencia de la revisión de interfaz.
+Comandos ejecutados y resultados reales; evidencia visual si corresponde.
 
-## Contratos y documentación
+## Contratos y seguridad
 
-- [ ] Se actualizaron los contratos/documentos afectados, si corresponde.
-- [ ] Se distingue lo implementado de lo pendiente.
-- [ ] No se incluyen secretos ni archivos generados.
+- [ ] Se regeneraron contratos/tipos y se actualizaron Zod/ejemplos cuando corresponde.
+- [ ] Se actualizaron documentos y backlog afectados.
+- [ ] Se conservaron límites, unidades, reproducibilidad y criticidad con empates.
+- [ ] No se incluyen secretos, datos locales, dependencias instaladas ni builds.
 
 ## Riesgos o pendientes
 
-Describe únicamente las limitaciones relevantes del cambio.
+Describe las limitaciones relevantes y las comprobaciones no ejecutadas.

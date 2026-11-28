@@ -1,0 +1,154 @@
+{
+  "$defs": {
+    "ActivityResultSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "critical": {
+          "title": "Critical",
+          "type": "boolean"
+        },
+        "duration": {
+          "minimum": 0,
+          "title": "Duration",
+          "type": "number"
+        },
+        "end": {
+          "minimum": 0,
+          "title": "End",
+          "type": "number"
+        },
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "slack": {
+          "minimum": 0,
+          "title": "Slack",
+          "type": "number"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "number"
+        },
+        "visual_key": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Visual Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "visual_key",
+        "duration",
+        "start",
+        "end",
+        "slack",
+        "critical"
+      ],
+      "title": "ActivityResultSchema",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "activities": {
+      "items": {
+        "$ref": "#/$defs/ActivityResultSchema"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "title": "Activities",
+      "type": "array"
+    },
+    "compliant": {
+      "title": "Compliant",
+      "type": "boolean"
+    },
+    "critical_activity_ids": {
+      "items": {
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$",
+        "type": "string"
+      },
+      "title": "Critical Activity Ids",
+      "type": "array"
+    },
+    "deadline": {
+      "maximum": 1000000,
+      "minimum": 0,
+      "title": "Deadline",
+      "type": "number"
+    },
+    "delay_days": {
+      "minimum": 0,
+      "title": "Delay Days",
+      "type": "number"
+    },
+    "distribution": {
+      "enum": [
+        "triangular",
+        "beta_pert"
+      ],
+      "title": "Distribution",
+      "type": "string"
+    },
+    "is_demo": {
+      "title": "Is Demo",
+      "type": "boolean"
+    },
+    "penalty": {
+      "minimum": 0,
+      "title": "Penalty",
+      "type": "number"
+    },
+    "replication_index": {
+      "minimum": 0,
+      "title": "Replication Index",
+      "type": "integer"
+    },
+    "representative_critical_path": {
+      "items": {
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$",
+        "type": "string"
+      },
+      "title": "Representative Critical Path",
+      "type": "array"
+    },
+    "seed": {
+      "maximum": 4294967295,
+      "minimum": 0,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "total_duration": {
+      "minimum": 0,
+      "title": "Total Duration",
+      "type": "number"
+    }
+  },
+  "required": [
+    "total_duration",
+    "activities",
+    "critical_activity_ids",
+    "representative_critical_path",
+    "replication_index",
+    "seed",
+    "distribution",
+    "deadline",
+    "compliant",
+    "delay_days",
+    "penalty",
+    "is_demo"
+  ],
+  "title": "ReplicationResponse",
+  "type": "object"
+}

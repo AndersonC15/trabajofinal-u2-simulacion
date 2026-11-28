@@ -1,0 +1,806 @@
+{
+  "version": 1,
+  "team_repository": "https://github.com/AndersonC15/trabajofinal-u2-simulacion.git",
+  "reference_repository": "https://github.com/AndersonC15/ConstrucSIM-Anderson.git",
+  "reference_commit": "b9724b2b0f6d336746963fba974b21c93ec63707",
+  "reference_exclusions": {
+    "README.md": "README del equipo: describe la reconstrucción, no un producto ya integrado.",
+    "AGENTS.md": "Reglas del equipo y propiedad exclusiva de archivos actualizadas.",
+    "CONTRIBUTING.md": "Flujo nuevo de cincuenta entregas reales y PR hacia develop.",
+    "docs/git-workflow.md": "El flujo anterior se sustituye por docs/trabajo-en-equipo.",
+    "docs/responsibilities.md": "Reparto nuevo con nombres Anita/Yandry y manifiesto de propiedad.",
+    "docs/initialization-report.md": "Informe histórico anterior; no describe la preparación actual.",
+    "WhatsApp Image 2026-11-26 at 9.19.30 PM.jpeg": "Adjunto del usuario; no es necesario para ejecutar el producto."
+  },
+  "people": {
+    "anita": {
+      "branch": "feature/anita-frontend",
+      "worklog": "docs/progreso/anita.md",
+      "steps": [
+        {
+          "number": 1,
+          "title": "validar contratos y precisión visual",
+          "message": "feat(frontend): validar contratos y precisión visual",
+          "requires": [],
+          "files": {
+            "frontend/src/mocks/index.ts": "aa2c2e5f31353e1154673ce86428a4f93b21f9cf4ef616ea06e38e7fa93850f8",
+            "frontend/src/schemas/project.ts": "cd8cfa2e509a2f73ba90ce18f3b6d936e4b83211630bd383c3a3bc98b0424814",
+            "frontend/src/schemas/results.ts": "2fb7e6e5cbd2d3470fd6b779fbfb8e2b76b18b59e81879f7836fc3ebd45f8a36",
+            "frontend/src/utils/format.ts": "8cd8011353fbbfb2b897af10e8243cee51bf47bc231fa47eaee9e04fea221c6b",
+            "frontend/tests/contracts.test.ts": "f3afc634dbbe85194061ffa15583180c75f245411a8c37b13ad45a58811beb83",
+            "frontend/tests/format.test.ts": "59a465ca6d4b36b63d090a34a586b54d4740853acd1c07d3ca9e584eca283f10"
+          }
+        },
+        {
+          "number": 2,
+          "title": "incorporar el cliente HTTP",
+          "message": "feat(frontend): incorporar el cliente HTTP",
+          "requires": [
+            "anita:01"
+          ],
+          "files": {
+            "frontend/src/components/BackendStatus.tsx": "ebf595afab0664aab07d3f9627e103e0e445c06f8c196d2df8d09e0f6e9c424f",
+            "frontend/src/hooks/useBackendHealth.ts": "61cd8901ea6fc713d55e8beb9ade3e64ff47e8a4f475b1a3401cec9fcbf2a5f8",
+            "frontend/src/services/api.ts": "e8bc53b2cad2fa5f20f53f2f2fc5fff4f2de2991fec8a1da59848c78f7538c5b",
+            "frontend/tests/api.test.ts": "2fc15c3a4b8e267e4d79d6ffc5ca0a15349cd56d0ac81e82240af05ce57fa263"
+          }
+        },
+        {
+          "number": 3,
+          "title": "coordinar estado y simulaciones",
+          "message": "feat(frontend): coordinar estado y simulaciones",
+          "requires": [
+            "anita:02"
+          ],
+          "files": {
+            "frontend/src/services/simulationActions.ts": "c12c0ad6a400ed3a75e9ac6440add442fe5d98977d20891d80ecb52a85f37890",
+            "frontend/src/store/workspaceStore.ts": "73a830687ac6f50e4fbb427923aaa1890d16f3488867d950d85b130382800386",
+            "frontend/tests/playback.test.ts": "4ab4f2abcf70228acd8ad2e76d514d94f328bc3aec8a52d237d6af24e95c63d0"
+          }
+        },
+        {
+          "number": 4,
+          "title": "representar métricas y gráficos",
+          "message": "feat(frontend): representar métricas y gráficos",
+          "requires": [
+            "anita:03"
+          ],
+          "files": {
+            "frontend/src/charts/DurationHistogram.tsx": "edaf8e4e5a995fc0cc4e8ea7fb39a11633cc841e77530e42cb901d974f366070",
+            "frontend/src/charts/PertDiagram.tsx": "2d059a86fc1134fa3088864f22b9ca75e280ba0dda264a4c60a068fcb5901fb9",
+            "frontend/src/components/ui/CalculatedRiskCharts.tsx": "d7829a986918074fdc43eddaaccdef60816d69e68715b11b7d7896d5cf41b4e0",
+            "frontend/src/components/ui/EmptyState.tsx": "71ef73b8395310e45143a85b2565265906f6f0dfb49993599f2add65dab8530f",
+            "frontend/src/components/ui/MetricCards.tsx": "f573307449a19e5ca4f537b221e4c7ea15e3fa3d3afcc8e63d7265e4716693e5",
+            "frontend/src/components/ui/PendingFeature.tsx": "03990a71fe396acf4280a07c093aa1574fe453c7fb896dc10b45877f6a171fff",
+            "frontend/src/components/ui/PhaseStrip.tsx": "2b4b7b438f3696a43c43936312fb0e91fc794e94934f49555aaa53ad38a51460",
+            "frontend/src/components/ui/RiskCharts.tsx": "d9fdfdfedb4b6ffa39d60e3c8176f35ce57c5d5d2d4610c286fd4741c10d41b2"
+          }
+        },
+        {
+          "number": 5,
+          "title": "integrar controles del recorrido",
+          "message": "feat(frontend): integrar controles del recorrido",
+          "requires": [
+            "anderson:01",
+            "anderson:03",
+            "anderson:09",
+            "anita:04"
+          ],
+          "files": {
+            "frontend/src/components/ui/PlaybackControls.tsx": "c37036696df44a426ecb8322b6976ddbcd36d62e2fc963a833a81f1d9376e06e",
+            "frontend/src/components/ui/ScenePanel.tsx": "f14bafd62968195c1e807fb14e41cb9e009d78a0da76b9c79f7b3576c02126ad"
+          }
+        },
+        {
+          "number": 6,
+          "title": "incorporar tablero y resultados",
+          "message": "feat(frontend): incorporar tablero y resultados",
+          "requires": [
+            "anita:05"
+          ],
+          "files": {
+            "frontend/src/components/layout/AppLayout.tsx": "d8eda01d44d102becfa27dd6b5e8bb23584ae0daa7b13bdf0c79b52d75c89405",
+            "frontend/src/pages/DashboardPage.tsx": "de27b346a3cd35fda42fc7c9ba5e3edbe7c5a8acf2a313c5493a490e95cc8052",
+            "frontend/src/pages/HomePage.tsx": "7ebe09058476d35a97b1c4475656e7ce83bba64615e3e9605aa175337a5a751f",
+            "frontend/src/pages/PertPage.tsx": "0521f0679a2a0ccf02ca7099e22950173075ec58d9363ce21fffbc875f4f610a",
+            "frontend/src/pages/ResultsPage.tsx": "d2ec1daa2d625f095ff36e0359137a833ba51809626d2f49972706f68da6f813",
+            "frontend/src/pages/SimulationPage.tsx": "1ec65d9a00c8d2f8bd994e27dcbd8410314432e03edb13735fe568456a906f67"
+          }
+        },
+        {
+          "number": 7,
+          "title": "editar actividades y validar muestras",
+          "message": "feat(frontend): editar actividades y validar muestras",
+          "requires": [
+            "anita:06"
+          ],
+          "files": {
+            "frontend/src/pages/ConfigurationPage.tsx": "029b56552743b3cc4054e36f19191959f8e80ede0fa0da567f39624c116af95f",
+            "frontend/src/pages/ValidationPage.tsx": "c02d20f17c9905bf76fca3754d209990036c8c8b9107268230bba3cae1507bd8"
+          }
+        },
+        {
+          "number": 8,
+          "title": "gestionar escenarios",
+          "message": "feat(frontend): gestionar escenarios",
+          "requires": [
+            "anita:07"
+          ],
+          "files": {
+            "frontend/src/pages/ScenariosPage.tsx": "5d229e9ecff17dc24ac58b965557306f558763e2ebeb00eb890f499d0269e8dd"
+          }
+        },
+        {
+          "number": 9,
+          "title": "descargar PDF y resultados JSON",
+          "message": "feat(frontend): descargar PDF y resultados JSON",
+          "requires": [
+            "anita:08"
+          ],
+          "files": {
+            "frontend/src/pages/ReportPage.tsx": "351db5d0748569a7e48945b8b0aab0029a59dfe93314f013a8c286c552c76483"
+          }
+        },
+        {
+          "number": 10,
+          "title": "componer navegación y verificar el frontend",
+          "message": "feat(frontend): componer navegación y verificar el frontend",
+          "requires": [
+            "anderson:10",
+            "anita:09",
+            "steven:10"
+          ],
+          "files": {
+            ".github/workflows/frontend-ci.yml": "4db720b29c12ce230dba98c6da96ce35a4a4d93326357d3d6caaafa608ddb171",
+            "frontend/e2e/application.spec.ts": "a04ce6b596f2a0a47144435dfc32022a0a22f684a0703a1ed3129aeee502493a",
+            "frontend/src/App.tsx": "a7dd10005bcb9ab9ac01d6704d1f18226b98d33031f88ad0c86369df8059acb4",
+            "frontend/src/routes.tsx": "527514cd6e936e44a04242cfd690558826f788cd1c3f8be16973f201c9a87313",
+            "frontend/src/styles.css": "6ecc18f184e48ce2a1051c7d45564f07a4f7f9e243e148a56422aa9ddbc09ec9",
+            "frontend/tests/construction.test.tsx": "8e56e93aae0ec5592319ac224ae944073a8bf4eb30c6cdf8b1b91f675fa9a467",
+            "frontend/tests/navigation.test.tsx": "2375a1eaebee5f42fbdcc04a8746d34ff998a76347cb8614370be496742ae281"
+          }
+        }
+      ]
+    },
+    "yandry": {
+      "branch": "feature/yandry-aleatoriedad",
+      "worklog": "docs/progreso/yandry.md",
+      "steps": [
+        {
+          "number": 1,
+          "title": "definir la interfaz aleatoria",
+          "message": "feat(random): definir la interfaz aleatoria",
+          "requires": [],
+          "files": {
+            "backend/app/core/random/random_generator.py": "1de20920dc4db83d51943eb7164495ff29f1f55135330d6cecb4aee4d2958ca1"
+          }
+        },
+        {
+          "number": 2,
+          "title": "incorporar el LCG reproducible",
+          "message": "feat(random): incorporar el LCG reproducible",
+          "requires": [
+            "yandry:01"
+          ],
+          "files": {
+            "backend/app/core/random/lcg.py": "f7edd86bb747b0d70d27607f23607e8f092eb85623e25d8037d8bed32d0a5ac8"
+          }
+        },
+        {
+          "number": 3,
+          "title": "incorporar inversa y CDF triangular",
+          "message": "feat(random): incorporar inversa y CDF triangular",
+          "requires": [
+            "yandry:02"
+          ],
+          "files": {
+            "backend/app/core/distributions/inverse_transform.py": "f1835f22e4225f6bf0441ea26b2e26794d24348398206c2582ef60b028a96bec"
+          }
+        },
+        {
+          "number": 4,
+          "title": "componer la estrategia triangular",
+          "message": "feat(random): componer la estrategia triangular",
+          "requires": [
+            "yandry:03"
+          ],
+          "files": {
+            "backend/app/core/distributions/distribution_strategy.py": "5e85169b6edb0ab7c5ce326d46b3d3c4a8aa677332221d6535a20aec0cc50ce6",
+            "backend/app/core/distributions/triangular_strategy.py": "0f953fada6788e0639c052bfff610253e1df353517c28a7ed998dd8fcbc66cae"
+          }
+        },
+        {
+          "number": 5,
+          "title": "derivar la envolvente Beta-PERT",
+          "message": "feat(random): derivar la envolvente Beta-PERT",
+          "requires": [
+            "yandry:04"
+          ],
+          "files": {
+            "backend/app/core/distributions/acceptance_rejection.py": "f0937128be3b32d9effb4eb6135a423216ede2e8cc3f3b5707ac2ef25a42c6bf"
+          }
+        },
+        {
+          "number": 6,
+          "title": "incorporar aceptación-rechazo Beta",
+          "message": "feat(random): incorporar aceptación-rechazo Beta",
+          "requires": [
+            "pedro:04",
+            "yandry:05"
+          ],
+          "files": {
+            "backend/app/core/distributions/beta_pert_strategy.py": "a9e72dccb8e311f318755d5dad6036dac2510a00b8bd5ee8f92cf4af651caf5c"
+          }
+        },
+        {
+          "number": 7,
+          "title": "incorporar Chi-cuadrado",
+          "message": "feat(random): incorporar Chi-cuadrado",
+          "requires": [
+            "pedro:04",
+            "yandry:06"
+          ],
+          "files": {
+            "backend/app/core/validation/chi_square.py": "7f1f58ac7e5cd1799c7e71f291e0947880e6886a8a1c207cba2b696a5e699304",
+            "backend/app/core/validation/common.py": "605ef7bb5a7ed95aab3272b6eb1a02b243666d65f8e075ddb4d987c5cdede3cc"
+          }
+        },
+        {
+          "number": 8,
+          "title": "incorporar Kolmogorov-Smirnov",
+          "message": "feat(random): incorporar Kolmogorov-Smirnov",
+          "requires": [
+            "yandry:07"
+          ],
+          "files": {
+            "backend/app/core/validation/kolmogorov_smirnov.py": "68dabdb92dfd9f69b4b0d50bc71482562d3deb3327d3eaf47da44c62a30cc935"
+          }
+        },
+        {
+          "number": 9,
+          "title": "incorporar la prueba de rachas",
+          "message": "feat(random): incorporar la prueba de rachas",
+          "requires": [
+            "yandry:08"
+          ],
+          "files": {
+            "backend/app/core/validation/runs_test.py": "ea9153aabdcd9a95c69e4aca58b2120e44018c09706482e07669aa921847a30d"
+          }
+        },
+        {
+          "number": 10,
+          "title": "componer distribuciones y deducciones",
+          "message": "feat(random): componer distribuciones y deducciones",
+          "requires": [
+            "pedro:04",
+            "yandry:09"
+          ],
+          "files": {
+            "backend/app/core/distributions/distribution_factory.py": "1596805415f0f2730986081b5238beb04eb868d9ac0f39b554bcc62a5e05a3ab",
+            "docs/mathematical-model.md": "c878bc7075df44b0eb1b31e36a91143e9c240df84bb2dff7ab3b763e1d4006c8"
+          }
+        }
+      ]
+    },
+    "pedro": {
+      "branch": "feature/pedro-pert",
+      "worklog": "docs/progreso/pedro.md",
+      "steps": [
+        {
+          "number": 1,
+          "title": "modelar actividades",
+          "message": "feat(pert): modelar actividades",
+          "requires": [],
+          "files": {
+            "backend/app/models/activity.py": "4756c1d87048adf4cd127ebe55a0f277ddece284fa1d0fd2bbe166f67f61ec3a"
+          }
+        },
+        {
+          "number": 2,
+          "title": "modelar el contrato",
+          "message": "feat(pert): modelar el contrato",
+          "requires": [
+            "pedro:01"
+          ],
+          "files": {
+            "backend/app/models/contract.py": "128434e2b85f131a1e5eba7b130e9582b6942c052ccd22358e3a27e1bf636afa"
+          }
+        },
+        {
+          "number": 3,
+          "title": "modelar el proyecto",
+          "message": "feat(pert): modelar el proyecto",
+          "requires": [
+            "pedro:01",
+            "pedro:02"
+          ],
+          "files": {
+            "backend/app/models/project.py": "ba810d8dad087172e44b82ae7a24a0db754f9bdf53698d6a2e51baba00bb3de2"
+          }
+        },
+        {
+          "number": 4,
+          "title": "definir resultados de dominio",
+          "message": "feat(pert): definir resultados de dominio",
+          "requires": [
+            "pedro:03"
+          ],
+          "files": {
+            "backend/app/models/simulation_result.py": "0828ca4b454276960641be7d2902dd4688ecabcaf20fbe4f74814dd158926229"
+          }
+        },
+        {
+          "number": 5,
+          "title": "validar el grafo de actividades",
+          "message": "feat(pert): validar el grafo de actividades",
+          "requires": [
+            "pedro:04"
+          ],
+          "files": {
+            "backend/app/core/scheduling/activity_graph.py": "037bc909ece75a127d16ef9bc380d8bb7347921859d469a5999c3c3a932ab077"
+          }
+        },
+        {
+          "number": 6,
+          "title": "ordenar topológicamente la red",
+          "message": "feat(pert): ordenar topológicamente la red",
+          "requires": [
+            "pedro:05"
+          ],
+          "files": {
+            "backend/app/core/scheduling/topological_sort.py": "5b9ef15202781d35613b183be7edfd611a485df8e3e131684c190b1ecd1cbecf"
+          }
+        },
+        {
+          "number": 7,
+          "title": "calcular PERT y holguras",
+          "message": "feat(pert): calcular PERT y holguras",
+          "requires": [
+            "pedro:04",
+            "pedro:05",
+            "pedro:06"
+          ],
+          "files": {
+            "backend/app/core/scheduling/pert.py": "827b6b285090e61beb78733c8e8fd627301ed04ce46832fc010dcb09c38667a0"
+          }
+        },
+        {
+          "number": 8,
+          "title": "enumerar rutas críticas empatadas",
+          "message": "feat(pert): enumerar rutas críticas empatadas",
+          "requires": [
+            "pedro:07"
+          ],
+          "files": {
+            "backend/app/core/scheduling/critical_path.py": "a7fb1437cf9ca02e460bbaf0b29797826d0b4d4542ddc5d7bb01b40149ef1ec9"
+          }
+        },
+        {
+          "number": 9,
+          "title": "incorporar actividades del ejemplo",
+          "message": "feat(pert): incorporar actividades del ejemplo",
+          "requires": [
+            "pedro:08"
+          ],
+          "files": {
+            "data/activities.example.json": "901b200e06879f55c731944d97a805398b873095735419200ab09669971c53f1"
+          }
+        },
+        {
+          "number": 10,
+          "title": "incorporar el proyecto de 17 actividades",
+          "message": "feat(pert): incorporar el proyecto de 17 actividades",
+          "requires": [
+            "pedro:09"
+          ],
+          "files": {
+            "data/project.example.json": "daab567ce1c78d85a7f74113cfb6283db4363d76a661e1f3cb0d921467b7305c"
+          }
+        }
+      ]
+    },
+    "steven": {
+      "branch": "feature/steven-monte-carlo-api",
+      "worklog": "docs/progreso/steven.md",
+      "steps": [
+        {
+          "number": 1,
+          "title": "definir los esquemas HTTP",
+          "message": "feat(simulation): definir los esquemas HTTP",
+          "requires": [
+            "pedro:06"
+          ],
+          "files": {
+            "backend/app/schemas/activity_schema.py": "a92f871c72e7b5fc5cb5ea3f2660cf4520752cf1461bc2f8f1eedf0d4a5e77f7",
+            "backend/app/schemas/error_schema.py": "4cdd2fe640787a40e91bdfb95c4aa2d6fb6b48c4973ccda959acd35bad97808d",
+            "backend/app/schemas/job_schema.py": "99b60f8f27fe407206b207ce1d5181775f8a40fc70fe7058c3acc061bae2d261",
+            "backend/app/schemas/project_schema.py": "b236f6687129bf40a4ea5324ef052864b229793d1cf00ed87f4aa21eecdf9ca0",
+            "backend/app/schemas/scenario_schema.py": "5f3217edaaef1aba1200d16d98587d69d22ebbf29c5546e46f713f218fa15927",
+            "backend/app/schemas/simulation_request.py": "3fa2dcfb6a2846bb4cc6e919ecc59804cc348c6d237e2f3ad04c1dbbed392c3a",
+            "backend/app/schemas/simulation_response.py": "9f4a56a50c447a1db63b2c03d2e430d44e8d2ce0a8d711bf1527b8f2d2da9dd9"
+          }
+        },
+        {
+          "number": 2,
+          "title": "aplicar seguridad y límites",
+          "message": "feat(simulation): aplicar seguridad y límites",
+          "requires": [
+            "steven:01"
+          ],
+          "files": {
+            "backend/app/security/middleware.py": "e24af39292484ad6ff22b41ac1aaf2dc9bf92891137cce62e6549e9112d1b97b",
+            "backend/app/security/rate_limit.py": "7ac58b2308f1d2842949b69476d21c112e5d5ce8b7dc27cbda77a75ea5ec9cf4",
+            "backend/app/security/resource_limits.py": "e52fbc90e58583ac6ac44b1dfc3f805c02f8925759bb430469ac35142dab398d"
+          }
+        },
+        {
+          "number": 3,
+          "title": "persistir proyectos y escenarios",
+          "message": "feat(simulation): persistir proyectos y escenarios",
+          "requires": [
+            "steven:02"
+          ],
+          "files": {
+            "backend/app/repositories/json_project_repository.py": "2960b851a4768d931024f933fd6f852e1724435a8c193c63e8be1ae1cf8167b1",
+            "backend/app/repositories/project_repository.py": "de96a192a1b1edabc8a2a55931ed326852c7a5fb1f31ba138b5e2d914aa67f81",
+            "backend/app/repositories/scenario_repository.py": "43af0155856764785115ae3a1816acad80a667617a0a9ad05d4f0f283d880d78",
+            "backend/app/services/project_service.py": "f24b55c72a89c98073f5a095d166b3d12924253078e169c29be0fe23e473d0d1"
+          }
+        },
+        {
+          "number": 4,
+          "title": "calcular estadísticas y riesgo",
+          "message": "feat(simulation): calcular estadísticas y riesgo",
+          "requires": [
+            "steven:03"
+          ],
+          "files": {
+            "backend/app/core/statistics/criticality.py": "bef5b1b5e43399e3c053f3350428be86ddd8d020ba65b1ee24535a673c2589aa",
+            "backend/app/core/statistics/descriptive.py": "9a01f3bb168694506e0014cbeaede1231bf5881111df44434f1d10f01df41180",
+            "backend/app/core/statistics/penalties.py": "e6ff3124500330448971c1021a5b960963b0db1d0e64630f03697222f4b5c524",
+            "backend/app/core/statistics/probability.py": "871f88ba45e25210da8149a32884c3ba770e61909fb089dd730abcaafa4505db"
+          }
+        },
+        {
+          "number": 5,
+          "title": "ejecutar réplica y Monte Carlo",
+          "message": "feat(simulation): ejecutar réplica y Monte Carlo",
+          "requires": [
+            "pedro:08",
+            "steven:04",
+            "yandry:10"
+          ],
+          "files": {
+            "backend/app/core/simulation/monte_carlo.py": "859210515cbe9461888d9e00073ce89fea7b0ef083de27c1903ed004437d14f0",
+            "backend/app/core/simulation/replication.py": "1f4b894d81ac159ec6fbd0deec933901f332deeeff6a85ca448c2a2e65245a88"
+          }
+        },
+        {
+          "number": 6,
+          "title": "componer fachada y validación",
+          "message": "feat(simulation): componer fachada y validación",
+          "requires": [
+            "steven:05"
+          ],
+          "files": {
+            "backend/app/services/simulation_facade.py": "62d957cfe986f1be0b7ca79192f3725d3411f81ede896c935922143b82c622c7",
+            "backend/app/services/validation_service.py": "9cbb8f4b797a3cdb968a1eb2fb037b78081872f6c28c7b51bb5ebebdc55719cc"
+          }
+        },
+        {
+          "number": 7,
+          "title": "gestionar trabajos aislados",
+          "message": "feat(simulation): gestionar trabajos aislados",
+          "requires": [
+            "steven:06"
+          ],
+          "files": {
+            "backend/app/controllers/dependencies.py": "f4a31f3025c4b5704105a6fa60cbb8af0a202e99829016c59488e8d612cb9d57",
+            "backend/app/services/job_manager.py": "c53be1ac3200d05adbae4d697129b18d14d0c7c6aad4cffba625b500390dfe52"
+          }
+        },
+        {
+          "number": 8,
+          "title": "generar el informe matemático",
+          "message": "feat(simulation): generar el informe matemático",
+          "requires": [
+            "steven:07"
+          ],
+          "files": {
+            "backend/app/services/report_service.py": "c3e9253c6b31239c9426e4e88d83b724001ab7dfa6f5a27f593699a5c52d0110"
+          }
+        },
+        {
+          "number": 9,
+          "title": "conectar rutas y herramientas de ejecución",
+          "message": "feat(simulation): conectar rutas y herramientas de ejecución",
+          "requires": [
+            "pedro:10",
+            "steven:08"
+          ],
+          "files": {
+            "backend/app/controllers/pert_controller.py": "d0f5d1ccef9cd67b72bf6f342e58405df3b3ca2887e835fdef9abc8873e742f0",
+            "backend/app/controllers/project_controller.py": "aae8e734aaf0815d0ad3cd89115b5d520d84c05bb67fcc3d0af736871dc2c2ab",
+            "backend/app/controllers/report_controller.py": "37fee99ea86309a31263c362517885531fa080ca4845ba25565b125e526e0e6d",
+            "backend/app/controllers/scenario_controller.py": "676f9f110bae712a856268e36ce14b0026cb0ecc6cad7b4db84321ed2e471417",
+            "backend/app/controllers/simulation_controller.py": "b899ed12d0e7b30ee09e650ce934edd87eb7e3a7c1e0b978a8270b02d0d931e0",
+            "backend/app/controllers/validation_controller.py": "c36a65cdcddeb42a10e227f8dff65f57992e4d588702fc182bcfed70e37b88af",
+            "backend/app/main.py": "9af582fa77bd27cab01d92c307eca24cacfa853f86f8ff9f63e651d8075b3c1f",
+            "scripts/benchmark_backend.py": "aeadd64755a1f02044efe78a266c1134704431883604884b8bae1c0ccee5ed96",
+            "scripts/e2e_backend.py": "e4086a4b37a0cbb3d8e42da84850780056bf6d7fb21c2a178e6458c1cd30dba9",
+            "scripts/export_contracts.py": "c9d1adcf39da19b739d11b6e6fba781b299986934a3940a65ac28b54ecf62016",
+            "scripts/smoke_backend.py": "2f15ad5efb3392b61b62227a4e284326ecff41c1e4e399557578e4060a7d87c2"
+          }
+        },
+        {
+          "number": 10,
+          "title": "verificar el backend y documentar la integración",
+          "message": "feat(simulation): verificar el backend y documentar la integración",
+          "requires": [
+            "steven:09"
+          ],
+          "files": {
+            ".github/workflows/backend-ci.yml": "6e88ec9b630b33743f3c13b482a09d599aae12d446033461ba5a31cbbaaf286e",
+            "SECURITY.md": "6abc42d184b249a0f59176766b0e6f916d81b4c683a9d4be4e5ed0d45908f606",
+            "backend/tests/conftest.py": "a1a71310a9dd5b433c27af6af1f5a9e089536dd53686a9b07aeadebe895de928",
+            "backend/tests/fixtures/fakes.py": "b14ab6f4f346d7bea84946bbdc5627ab843a4f0272cc2122abd3c1065a9668f0",
+            "backend/tests/integration/test_api.py": "fba4eac9ed21527d63f140137f809078118580ffcc5ab6f7a93f1c9bdfb2bf79",
+            "backend/tests/integration/test_jobs_and_scenarios.py": "ab83e9715629dddfd451af1b3588facecc27874a1bdc9d821a525d0067f0d08f",
+            "backend/tests/security/test_limits.py": "9e8ee81fc07b136b48e27216a570b53e27763d81f5c27f3e02807428a51508c6",
+            "backend/tests/unit/test_contracts.py": "be9b2db5978269f52ed2ff681106e907a4c627efe10219de4d4a44e3d4bba0c6",
+            "backend/tests/unit/test_mathematics.py": "85348fe24ce42ea8562c61b36ceedc2746260f701ade188865604308f85a1129",
+            "backend/tests/unit/test_reports.py": "4d617cb5a5e3c1d28fbb2f43068dc2362328ee79831975b8d630c6acd6c97cd5",
+            "docs/api-contract.md": "f7539ad1d1005a87e79903b27373defde1b76dbc5b13a24eeb12a820088d330b",
+            "docs/architecture.md": "8e7b983e58259ef892b4910b7e3dee9bbc246a193888edd302bb4bbdac8bda87",
+            "docs/backlog.md": "007fd173e2b00066ed4b60e72555beef73d53396d29f5413c97696169a38fb47",
+            "docs/cloudflare-sharing.md": "e29ac5f06ca273c8f050174a445cbe555de04cb8caf36f8e9c7a65e062e22528",
+            "docs/database.md": "f5c130c757321ffcb1f92691709b7cafb00ca8b6f6fcc4138cd497d2b162c5ab",
+            "docs/deployment.md": "dc384ccbde1af46e4df7e62eb8ada36cfa19e6d61021e48fae01c482440c236b",
+            "docs/design-patterns.md": "040fc8cf2d6920354d13643a11b5eadd0901ee3e147d6718554f9c33f751ae1d",
+            "docs/examples/ConstructSim-informe-ejemplo.pdf": "1337ec6d89194ca119e8df2d173733e61b3778ba50927cdb0eff6dcb9af80da4",
+            "docs/examples/ConstructSim-resultados-ejemplo.json": "47b4423cdaf63a538803ca8edc8e7574af7e66cac40d845270f472702554936c",
+            "docs/images/dashboard-mobile.png": "8aa78d537c10f646c04bb56a7570ffcde06147777a652c55bb3028be779ecd6c",
+            "docs/images/dashboard.png": "b821f3c46c86d1bfbe86df14b0279f18f5f345e8bb0ab305fea86ef275606acd",
+            "docs/images/house-completed.png": "a63911670ea1c763702a02e31e5af66d86f06bd23d41302f243960787250ffcd",
+            "docs/images/house-excavation.png": "d87b0c528341c0cd9f7ea2aabeaac9a7c64a0fd41bb64baafcfd0e3fa64d74cb",
+            "docs/images/personal-salida.png": "adfcb5853f76be5108922ce0b7d2b882f416a9c0fe7e488dba7cdb081caee8f8",
+            "docs/images/volqueta-carga.png": "3e063eae5687393bef7fd009b300d441a5045a4e5454a536bfd217617f8415dd",
+            "docs/images/volqueta-regreso.png": "7e6af093efbb9fd3e3de1b770e78d30768707a5a2ddef2f076223b1538c4ce34",
+            "docs/requirements.md": "b0c754faaa62ba7fe4233418727c07ed21642e493c5714fb9515b76698e069ed",
+            "docs/security.md": "484aa6848bb55d366a9bf9a946926c70036f97ad7156dfed18865e33ba590d20",
+            "docs/testing.md": "1908bcc2352e482deef26bd042b2a56f5a03c2cf03c2ae2c436e5f57f5c6ef6a",
+            "docs/threat-model.md": "53ee8c1a8dc00119c89f7ef2fa85685032fbfd81190e03ebbb06c4a99ded0a02",
+            "docs/verification-report.md": "e9f10d138c121d7a91089e3f99a3ced2051e98f7be2152144b39718ffe4b9b4d"
+          }
+        }
+      ]
+    },
+    "anderson": {
+      "branch": "feature/anderson-3d",
+      "worklog": "docs/progreso/anderson.md",
+      "steps": [
+        {
+          "number": 1,
+          "title": "definir adaptación y fallback de escena",
+          "message": "feat(3d): definir adaptación y fallback de escena",
+          "requires": [],
+          "files": {
+            "frontend/src/simulation3d/adapters/VisualModelAdapter.ts": "c34b5f7ffd30fd2771359e19612276b1491c135b6d3b294e87f9c7616c7715d5",
+            "frontend/src/simulation3d/scene/SceneErrorBoundary.tsx": "9922c60af3d40fda47ed9f66527d29c48baac4c499d1027a02f59c8dfd5828e4"
+          }
+        },
+        {
+          "number": 2,
+          "title": "sincronizar progreso y excavación",
+          "message": "feat(3d): sincronizar progreso y excavación",
+          "requires": [
+            "anderson:01"
+          ],
+          "files": {
+            "frontend/src/simulation3d/animations/constructionState.ts": "48836b6570ddb455b0c744d8f25c64fd374a647ff015be98f6bf94f2b2cf206e"
+          }
+        },
+        {
+          "number": 3,
+          "title": "calcular rutas y logística",
+          "message": "feat(3d): calcular rutas y logística",
+          "requires": [
+            "anderson:02"
+          ],
+          "files": {
+            "frontend/src/simulation3d/animations/siteLogistics.ts": "96729d5c196a04c15600b6d853d5220e36fd67800058ea4c8ba2c73d67126131"
+          }
+        },
+        {
+          "number": 4,
+          "title": "incorporar primitivas visuales",
+          "message": "feat(3d): incorporar primitivas visuales",
+          "requires": [
+            "anderson:03"
+          ],
+          "files": {
+            "frontend/src/simulation3d/scene/primitives.tsx": "28f9955d0bd55c406d6f0f7d31c71282c0031be3b7afc1552b0ec901b5198881"
+          }
+        },
+        {
+          "number": 5,
+          "title": "incorporar la vivienda original",
+          "message": "feat(3d): incorporar la vivienda original",
+          "requires": [
+            "anderson:04"
+          ],
+          "files": {
+            "frontend/src/simulation3d/building/House.tsx": "3da4fb431c1b8673e336bbe5b23ca60d4a8d6db8bf5e0374fcf76802e34ad82e"
+          }
+        },
+        {
+          "number": 6,
+          "title": "incorporar excavadora y terreno",
+          "message": "feat(3d): incorporar excavadora y terreno",
+          "requires": [
+            "anderson:05"
+          ],
+          "files": {
+            "frontend/src/simulation3d/machinery/Excavator.tsx": "bd3b7ee566848ea2c01671fb7d39dab007dfd8cab16112ab9969f3efaa78d7ba",
+            "frontend/src/simulation3d/scene/ExcavationTerrain.tsx": "086ab329cc3fb58237edc15517826aec775eb473628d66db83bdfb207a50c063"
+          }
+        },
+        {
+          "number": 7,
+          "title": "incorporar viajes de volqueta",
+          "message": "feat(3d): incorporar viajes de volqueta",
+          "requires": [
+            "anderson:06"
+          ],
+          "files": {
+            "frontend/src/simulation3d/machinery/Truck.tsx": "8edec018e281c33b9c7720a174f4cbd83345d90cd272b5c427dad565bde3ab6d",
+            "frontend/src/simulation3d/scene/SiteAccess.tsx": "824af570beadc3b066ba5b94e9262393ad7d12fe12762124538e29e1b0aff6fb"
+          }
+        },
+        {
+          "number": 8,
+          "title": "incorporar movimiento de operarios",
+          "message": "feat(3d): incorporar movimiento de operarios",
+          "requires": [
+            "anderson:07"
+          ],
+          "files": {
+            "frontend/src/simulation3d/workers/Worker.tsx": "fd7204659b6d01d5ac99441787a55635f6fd6639f91a6c66a903b551d11921c6"
+          }
+        },
+        {
+          "number": 9,
+          "title": "componer la escena original",
+          "message": "feat(3d): componer la escena original",
+          "requires": [
+            "anderson:08"
+          ],
+          "files": {
+            "frontend/src/simulation3d/scene/ConstructionScene.tsx": "f22c6add8223b85eb6603923e487c96b21e8242fc6e6c5596eb329d140b0e329",
+            "frontend/src/simulation3d/scene/InfrastructureScene.tsx": "0a8b021497e97c9eee925e448e5d935bed80249d6c593a76b3fa9731f22324ae"
+          }
+        },
+        {
+          "number": 10,
+          "title": "verificar logística y documentar recursos",
+          "message": "feat(3d): verificar logística y documentar recursos",
+          "requires": [
+            "anderson:09",
+            "anita:01"
+          ],
+          "files": {
+            "assets/licenses/README.md": "3f4ff5bc3bd3bbf924878555e49006d63da9e9ee9bb9b8bee80cb91ad949c6ef",
+            "docs/3d-guidelines.md": "36289c2520f3abd178c9454efa3a0f38f25202fb74359d016199229979f6051b",
+            "frontend/tests/siteLogistics.test.ts": "0c6f666c50df5ef8ec7f9c68b712ace0d468082b760e21d347858b3f369173d4"
+          }
+        }
+      ]
+    }
+  },
+  "base_reference_files": {
+    ".editorconfig": "71589501b7a5dd84d122c08a34d94001034ec89843a90e2e790a65087c8a4fcc",
+    ".env.example": "58f78626f63cd9c2cec96aba8b4890a720ece717a78bde84f1d2198f74aab3bf",
+    ".gitattributes": "37c9df392f90ec0b5f3278fda34c49650dc567d46c98d27acea40577fe3bb225",
+    ".github/ISSUE_TEMPLATE/bug_report.md": "2e8c9ce4076cb1409a7faadf7cee55230a4cc71250fe5e61c0d10492971a8ce9",
+    ".github/ISSUE_TEMPLATE/feature_request.md": "3318969778a79429fad01d4234543b0fc704db81701089315021f48656a9c04b",
+    ".github/dependabot.yml": "b26b04193c9708f8114259fe775594850f979bbcce50730c8c24ede14d314302",
+    ".github/pull_request_template.md": "46ea254881c8d565055d147e5e57e3833810387cad6a541ef715e39e02f229e2",
+    ".gitignore": "3595ebec9babf4d6c7f90955415012bb678d4e6d2e144690d585eb4176210ce8",
+    "LICENSE": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "assets/blender/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "assets/licenses/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/.env.example": "be46d4ac7a5319d95bd418d8fe61c1ec519d524e8944855c543b84613ce586bf",
+    "backend/app/__init__.py": "9f0d0905d9f035ad08d878cc882da6aeb7c1a84b47aeeef9597c26ff843d4335",
+    "backend/app/config/__init__.py": "3c611cb94d27251dcd9cf83aef2656dc6eef852eeb30f448481d1082b7f32eb1",
+    "backend/app/config/logging_config.py": "1d1cd17cc287eee31cfc56d9b47956ae3b7f90fa494ed2431212490ceac724b8",
+    "backend/app/config/settings.py": "42847d57646d0922c15f3430a5b51e911acccc2fe9c9f0c9891a45721a77a0d2",
+    "backend/app/controllers/__init__.py": "209ab47435a66a64a6f7b4fa19a2208aa39ed7faf028343edddcda28845c10ad",
+    "backend/app/controllers/health.py": "228a1faa610f3bb2bc41db7e75bbb56591598e080d2ed2d7a96c810012770af1",
+    "backend/app/core/__init__.py": "a5e2922f7a78c39af6e61d859b8a9d710ea2031ff43c261724f11d979d76c53d",
+    "backend/app/core/distributions/__init__.py": "20c00004ece34748992eeffec6d2ded522a136d50f77cc8288cc48f890ad2e5f",
+    "backend/app/core/random/__init__.py": "0dd632a53d8f0640c532fd4524580a9d5fee1041864b8a4990ebc855fa3b0495",
+    "backend/app/core/scheduling/__init__.py": "68ec6a43e3dff2e5f589935baf2da3ea31371697b510f91ae1a65a12a52c6e05",
+    "backend/app/core/simulation/__init__.py": "75af5f0458e8ec940d5eb45cf9a34914d027027e69f29478c9f1a862b97fd974",
+    "backend/app/core/statistics/__init__.py": "3e058301f0845b3c5a883402ae8e828eac514a77a00ac54b285fc48017dd492e",
+    "backend/app/core/validation/__init__.py": "4012b241c5627e3f6fd5ebbf36e462bd268f1f6079ee8420c9af3cb44e4ae31c",
+    "backend/app/exceptions/__init__.py": "080e8c34c43c60f6ff35607acbe7c71ac5e260ad601ee77861acb89c9b08da6d",
+    "backend/app/models/__init__.py": "f0e67d193f1b4d31d65c216b01fbf508a7a5caf21470cdab62ed86b013d0b203",
+    "backend/app/repositories/__init__.py": "eb5e25bb288827ee0974b08c89c32d84cbca5437da3bec0f3e6ca5a7d1d2b7ee",
+    "backend/app/schemas/__init__.py": "9bf9e5c69171a598fb336c5ee7daf74cd82b1681d97f97331d7ed8733d2883b8",
+    "backend/app/schemas/health.py": "ba97cb82db1c6104a5ee39c25da95e31f05f1f2c6d54e71327549466d44ff67d",
+    "backend/app/security/__init__.py": "8bd96fac3ef2bb25d89ffcb76617b5b7ef866f494e9c811b5cb7a6a733be015e",
+    "backend/app/services/__init__.py": "85fd7be4a3bf6137a5bb5e0558b89fee6c7790d0f58d18133a4e05e573d3ce43",
+    "backend/pyproject.toml": "2fd64bd86f1f51cf415815696b353bd4c3f189aa00f743514cd68509de40bd8a",
+    "backend/requirements-dev.in": "510edaef2c002fe63f276231cd23729f7c190acb433103a41c4f0279a5507dbc",
+    "backend/requirements-dev.txt": "5aa1184ab03003b3341762aed818fe1fbc04b7e1f4ee08f019e6b3470f4684c1",
+    "backend/requirements.in": "8c74a9892e08bcf53d248c39e9bcd5d175128c9b04b8c4efb44b8e17580e705e",
+    "backend/requirements.txt": "ecc6392440c63d6a7e99f96660cdd63836428cca130ac3f177132f15746aee47",
+    "backend/tests/fixtures/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/tests/integration/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/tests/security/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/tests/test_health.py": "2a0deda4c15faffc048d2455442b35ed252b747cf83b76c620cf1516b05f433d",
+    "backend/tests/unit/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "contracts/examples/error.json": "0c0a04986230b2bd0e7d78112e44da5445a2610447c47bb1c6abffaa47fff52e",
+    "contracts/examples/monte-carlo.demo.json": "824e71b434c088b71aa914f13995b158b6ff3541235168698fd7cfcc323748f3",
+    "contracts/examples/project.json": "daab567ce1c78d85a7f74113cfb6283db4363d76a661e1f3cb0d921467b7305c",
+    "contracts/examples/replication.demo.json": "ddf7d758be549151acb0770aa060f271f7e1fb51dd4eee8ad56ce692bca81ad1",
+    "contracts/examples/simulation-request.json": "deabeca46fe4855f9e98152d187764de9b2246eb00541f7cb6db21f3fb483e48",
+    "contracts/openapi.json": "753ef618e3ca92fbc5107f129a608267f709cb06cbe4943e3e6731b5a3eaac4d",
+    "contracts/schemas/ActivitySchema.schema.json": "7c3fb6addeb8981efe83bb36d522c2767850657f8762068ad75a1f6257f4f1e3",
+    "contracts/schemas/ErrorResponse.schema.json": "f6a36a434f2a0e69b4ba8c4ebc840db488f849e7fd92a0c9ef4ce5a497adc570",
+    "contracts/schemas/MonteCarloResponse.schema.json": "e322294b70314b731fb479f0b43aaa7ccae124191cc20e4b8973973e55b634ab",
+    "contracts/schemas/ProjectSchema.schema.json": "1a18951dd0b847772e304a3c06e1646389a5218cf78a52f61c88d2c60247ec0c",
+    "contracts/schemas/ReplicationResponse.schema.json": "e8d90a900129d8aab93c05baebeab10c84800146ceadaa9616cabd3875ee20fc",
+    "contracts/schemas/SimulationRequest.schema.json": "76886e12571a637d3c3fb595e0142c273d03fe7c43501eea8cabe1276e45c13e",
+    "frontend/.env.example": "247df4b13e0c540b9cefaae1d847d9b34a1a88f191dd5f75177eb1fc68df4692",
+    "frontend/.nvmrc": "68ca3fba3b7e864770cb61aeb306d4bd4354b68ab4dd38450860c5d823e42a53",
+    "frontend/.prettierignore": "c57f62079ac6532fd7542fb0e54fdd79d4e0f720b6527ec1558befb483a3b930",
+    "frontend/.prettierrc.json": "85378d4d734cb7d35641c44ffdf322fe0bc76a3b12841927f20aa5f0eba12695",
+    "frontend/e2e/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend/eslint.config.js": "dd8a2c527a9cc2691151f92c01a2cb711ac6777c9298101c55b684e75cdad066",
+    "frontend/index.html": "3d146e78557ea2c4bc3143dbdeec4cf36856ee82c90b60345a86615c7cfaeeeb",
+    "frontend/package-lock.json": "425d7b84930ff926910d44ffe3674d5a3878654b35ee3067c4f3b02a39d40b38",
+    "frontend/package.json": "a8594f9d6431dc309d089d42c27911c729710d7971feab394df4792bdee4c8a5",
+    "frontend/playwright.config.ts": "70ee14922d2b7fb403b91d2c9b64e4d8671ff47f826e7b9e0d471679c69114ec",
+    "frontend/public/models/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend/public/textures/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend/src/charts/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend/src/components/forms/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend/src/components/ui/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend/src/main.tsx": "311efb03fcc8a82befdf26dc400b7d87d410c793131bcfe3f95f34a31a777150",
+    "frontend/src/mocks/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend/src/schemas/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend/src/simulation3d/adapters/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend/src/simulation3d/animations/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend/src/simulation3d/building/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend/src/simulation3d/machinery/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend/src/simulation3d/scene/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend/src/simulation3d/workers/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend/src/store/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend/src/store/playbackStore.ts": "9134939d0d093654880ae229bf30792da29c1c49d701f431dd4badcbed3510c9",
+    "frontend/src/styles/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend/src/types/api.ts": "edaac501a52be081f0f6db543cdcd2bd224cb80fb6ef5337e8c1c7cdf887b93f",
+    "frontend/src/types/domain.ts": "d8bef74786d70734575368382ecde0bed24582e6f3684b176b77856c3ed298b1",
+    "frontend/src/types/generated-api.d.ts": "b358489062638fe02f3c64a093eaf3850b44d8b747fe7c8ee9ad106d9343f050",
+    "frontend/src/utils/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend/src/utils/activityProgress.ts": "94bfd2aec1076c64e1929f7dc2521afa02800261e0425b1d42301a06559695d9",
+    "frontend/src/vite-env.d.ts": "e79457c127e3b26ff5941f2460e590be0deddc9735256d101be0a33fa1267143",
+    "frontend/tests/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frontend/tests/setup.ts": "1e6012593b81c9d46a7d18149fdd0266cab5269a32ad43aa7dea4f17b8b17be4",
+    "frontend/tsconfig.json": "688eef61d4078d8c95cf69a03953d9d3cd74a2b4f9303a5fa02d6db53d654c6f",
+    "frontend/vite.config.ts": "5207aa3f45e7910b9da8c421029b52ca0ab8028f0d14d059f9c67220b22021f8",
+    "scripts/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "protected_files": [
+    "tools/team-manifest.json",
+    "tools/team_workflow.py",
+    "tools/tests/test_team_workflow.py"
+  ],
+  "scaffold_variants": {
+    "backend/app/main.py": "87a15fd4309dccacb92a7b54e7fc17d547bb0bfe54ee2727bbcbc0f147ec9e85",
+    "frontend/src/App.tsx": "165b7be17d9e825da8bee49841d13616d83e6193bf981136f93423a66c7cf7ed",
+    "frontend/src/styles.css": "0652e9fa6b4c9d9a39da06e60164821c7c606e4127e87ca8d67adaef55be30b3",
+    ".github/workflows/backend-ci.yml": "09c05f3cb564cff0e67280251a78cdf7871325cb9110bcd2d00c7795b446e8d8",
+    ".github/workflows/frontend-ci.yml": "3586bad9013b25c55331bd048d3c24c35dc48cbfb46a0f75fcb8e119bf343d67"
+  }
+}

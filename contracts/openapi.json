@@ -1,0 +1,3000 @@
+{
+  "components": {
+    "schemas": {
+      "ActivityResultSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "critical": {
+            "title": "Critical",
+            "type": "boolean"
+          },
+          "duration": {
+            "minimum": 0.0,
+            "title": "Duration",
+            "type": "number"
+          },
+          "end": {
+            "minimum": 0.0,
+            "title": "End",
+            "type": "number"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "slack": {
+            "minimum": 0.0,
+            "title": "Slack",
+            "type": "number"
+          },
+          "start": {
+            "minimum": 0.0,
+            "title": "Start",
+            "type": "number"
+          },
+          "visual_key": {
+            "pattern": "^[a-z][a-z0-9_]{0,63}$",
+            "title": "Visual Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "visual_key",
+          "duration",
+          "start",
+          "end",
+          "slack",
+          "critical"
+        ],
+        "title": "ActivityResultSchema",
+        "type": "object"
+      },
+      "ActivitySchema": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "most_likely": {
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Most Likely",
+            "type": "number"
+          },
+          "name": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "optimistic": {
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Optimistic",
+            "type": "number"
+          },
+          "pessimistic": {
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Pessimistic",
+            "type": "number"
+          },
+          "predecessors": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Predecessors",
+            "type": "array"
+          },
+          "visual_key": {
+            "pattern": "^[a-z][a-z0-9_]{0,63}$",
+            "title": "Visual Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "optimistic",
+          "most_likely",
+          "pessimistic",
+          "predecessors",
+          "visual_key"
+        ],
+        "title": "ActivitySchema",
+        "type": "object"
+      },
+      "CdfPoint": {
+        "additionalProperties": false,
+        "properties": {
+          "duration": {
+            "minimum": 0.0,
+            "title": "Duration",
+            "type": "number"
+          },
+          "probability": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Probability",
+            "type": "number"
+          }
+        },
+        "required": [
+          "duration",
+          "probability"
+        ],
+        "title": "CdfPoint",
+        "type": "object"
+      },
+      "DistributionValidationRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "distribution": {
+            "enum": [
+              "triangular",
+              "beta_pert"
+            ],
+            "title": "Distribution",
+            "type": "string"
+          },
+          "most_likely": {
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Most Likely",
+            "type": "number"
+          },
+          "optimistic": {
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Optimistic",
+            "type": "number"
+          },
+          "pessimistic": {
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Pessimistic",
+            "type": "number"
+          },
+          "samples": {
+            "maximum": 50000.0,
+            "minimum": 20.0,
+            "title": "Samples",
+            "type": "integer"
+          },
+          "seed": {
+            "maximum": 4294967295.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "significance": {
+            "exclusiveMaximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Significance",
+            "type": "number"
+          }
+        },
+        "required": [
+          "seed",
+          "samples",
+          "significance",
+          "distribution",
+          "optimistic",
+          "most_likely",
+          "pessimistic"
+        ],
+        "title": "DistributionValidationRequest",
+        "type": "object"
+      },
+      "ErrorDetail": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "minLength": 1,
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "minLength": 1,
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorDetail",
+        "type": "object"
+      },
+      "ErrorResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorDetail"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse",
+        "type": "object"
+      },
+      "HealthResponse": {
+        "properties": {
+          "service": {
+            "const": "constructsim-api",
+            "title": "Service",
+            "type": "string"
+          },
+          "status": {
+            "const": "ok",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "service"
+        ],
+        "title": "HealthResponse",
+        "type": "object"
+      },
+      "HistogramBin": {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "minimum": 0.0,
+            "title": "Count",
+            "type": "integer"
+          },
+          "lower": {
+            "minimum": 0.0,
+            "title": "Lower",
+            "type": "number"
+          },
+          "upper": {
+            "minimum": 0.0,
+            "title": "Upper",
+            "type": "number"
+          }
+        },
+        "required": [
+          "lower",
+          "upper",
+          "count"
+        ],
+        "title": "HistogramBin",
+        "type": "object"
+      },
+      "JobResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "completed": {
+            "minimum": 0.0,
+            "title": "Completed",
+            "type": "integer"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RunResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "running",
+              "completed",
+              "failed",
+              "cancelled"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "total": {
+            "minimum": 0.0,
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "completed",
+          "total",
+          "result",
+          "error"
+        ],
+        "title": "JobResponse",
+        "type": "object"
+      },
+      "LcgValidationRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "samples": {
+            "maximum": 50000.0,
+            "minimum": 20.0,
+            "title": "Samples",
+            "type": "integer"
+          },
+          "seed": {
+            "maximum": 4294967295.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "significance": {
+            "exclusiveMaximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Significance",
+            "type": "number"
+          }
+        },
+        "required": [
+          "seed",
+          "samples",
+          "significance"
+        ],
+        "title": "LcgValidationRequest",
+        "type": "object"
+      },
+      "MonteCarloRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "activities": {
+            "items": {
+              "$ref": "#/components/schemas/ActivitySchema"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Activities",
+            "type": "array"
+          },
+          "daily_penalty": {
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Daily Penalty",
+            "type": "number"
+          },
+          "deadline": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 1000000.0,
+            "title": "Deadline",
+            "type": "number"
+          },
+          "distribution": {
+            "enum": [
+              "triangular",
+              "beta_pert"
+            ],
+            "title": "Distribution",
+            "type": "string"
+          },
+          "replications": {
+            "maximum": 50000.0,
+            "minimum": 2.0,
+            "title": "Replications",
+            "type": "integer"
+          },
+          "seed": {
+            "maximum": 4294967295.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "seed",
+          "distribution",
+          "replications",
+          "deadline",
+          "daily_penalty",
+          "activities"
+        ],
+        "title": "MonteCarloRequest",
+        "type": "object"
+      },
+      "MonteCarloResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "compliance_probability": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Compliance Probability",
+            "type": "number"
+          },
+          "criticality_index": {
+            "patternProperties": {
+              "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$": {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              }
+            },
+            "title": "Criticality Index",
+            "type": "object"
+          },
+          "deterministic_critical_activity_ids": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$",
+              "type": "string"
+            },
+            "title": "Deterministic Critical Activity Ids",
+            "type": "array"
+          },
+          "deterministic_critical_path": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$",
+              "type": "string"
+            },
+            "title": "Deterministic Critical Path",
+            "type": "array"
+          },
+          "distribution": {
+            "enum": [
+              "triangular",
+              "beta_pert"
+            ],
+            "title": "Distribution",
+            "type": "string"
+          },
+          "expected_penalty": {
+            "minimum": 0.0,
+            "title": "Expected Penalty",
+            "type": "number"
+          },
+          "histogram": {
+            "items": {
+              "$ref": "#/components/schemas/HistogramBin"
+            },
+            "maxItems": 200,
+            "minItems": 1,
+            "title": "Histogram",
+            "type": "array"
+          },
+          "is_demo": {
+            "title": "Is Demo",
+            "type": "boolean"
+          },
+          "max_duration": {
+            "minimum": 0.0,
+            "title": "Max Duration",
+            "type": "number"
+          },
+          "mean_duration": {
+            "minimum": 0.0,
+            "title": "Mean Duration",
+            "type": "number"
+          },
+          "min_duration": {
+            "minimum": 0.0,
+            "title": "Min Duration",
+            "type": "number"
+          },
+          "noncompliance_probability": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Noncompliance Probability",
+            "type": "number"
+          },
+          "replications": {
+            "maximum": 50000.0,
+            "minimum": 2.0,
+            "title": "Replications",
+            "type": "integer"
+          },
+          "sample_variance": {
+            "minimum": 0.0,
+            "title": "Sample Variance",
+            "type": "number"
+          },
+          "seed": {
+            "maximum": 4294967295.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "standard_deviation": {
+            "minimum": 0.0,
+            "title": "Standard Deviation",
+            "type": "number"
+          }
+        },
+        "required": [
+          "replications",
+          "seed",
+          "distribution",
+          "mean_duration",
+          "sample_variance",
+          "standard_deviation",
+          "min_duration",
+          "max_duration",
+          "compliance_probability",
+          "noncompliance_probability",
+          "expected_penalty",
+          "histogram",
+          "criticality_index",
+          "deterministic_critical_path",
+          "deterministic_critical_activity_ids",
+          "is_demo"
+        ],
+        "title": "MonteCarloResponse",
+        "type": "object"
+      },
+      "PertRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "activities": {
+            "items": {
+              "$ref": "#/components/schemas/ActivitySchema"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Activities",
+            "type": "array"
+          },
+          "distribution": {
+            "enum": [
+              "triangular",
+              "beta_pert"
+            ],
+            "title": "Distribution",
+            "type": "string"
+          }
+        },
+        "required": [
+          "distribution",
+          "activities"
+        ],
+        "title": "PertRequest",
+        "type": "object"
+      },
+      "ProjectSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "activities": {
+            "items": {
+              "$ref": "#/components/schemas/ActivitySchema"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Activities",
+            "type": "array"
+          },
+          "daily_penalty": {
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Daily Penalty",
+            "type": "number"
+          },
+          "deadline": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 1000000.0,
+            "title": "Deadline",
+            "type": "number"
+          },
+          "description": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Description",
+            "type": "string"
+          },
+          "id": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$",
+            "title": "Id",
+            "type": "string"
+          },
+          "is_demo": {
+            "title": "Is Demo",
+            "type": "boolean"
+          },
+          "name": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "description",
+          "is_demo",
+          "deadline",
+          "daily_penalty",
+          "activities"
+        ],
+        "title": "ProjectSchema",
+        "type": "object"
+      },
+      "ReplayRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "activities": {
+            "items": {
+              "$ref": "#/components/schemas/ActivitySchema"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Activities",
+            "type": "array"
+          },
+          "daily_penalty": {
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Daily Penalty",
+            "type": "number"
+          },
+          "deadline": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 1000000.0,
+            "title": "Deadline",
+            "type": "number"
+          },
+          "distribution": {
+            "enum": [
+              "triangular",
+              "beta_pert"
+            ],
+            "title": "Distribution",
+            "type": "string"
+          },
+          "replication_index": {
+            "maximum": 49999.0,
+            "minimum": 0.0,
+            "title": "Replication Index",
+            "type": "integer"
+          },
+          "replications": {
+            "maximum": 50000.0,
+            "minimum": 2.0,
+            "title": "Replications",
+            "type": "integer"
+          },
+          "seed": {
+            "maximum": 4294967295.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "seed",
+          "distribution",
+          "replications",
+          "deadline",
+          "daily_penalty",
+          "activities",
+          "replication_index"
+        ],
+        "title": "ReplayRequest",
+        "type": "object"
+      },
+      "ReplicationResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "activities": {
+            "items": {
+              "$ref": "#/components/schemas/ActivityResultSchema"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Activities",
+            "type": "array"
+          },
+          "compliant": {
+            "title": "Compliant",
+            "type": "boolean"
+          },
+          "critical_activity_ids": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$",
+              "type": "string"
+            },
+            "title": "Critical Activity Ids",
+            "type": "array"
+          },
+          "deadline": {
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Deadline",
+            "type": "number"
+          },
+          "delay_days": {
+            "minimum": 0.0,
+            "title": "Delay Days",
+            "type": "number"
+          },
+          "distribution": {
+            "enum": [
+              "triangular",
+              "beta_pert"
+            ],
+            "title": "Distribution",
+            "type": "string"
+          },
+          "is_demo": {
+            "title": "Is Demo",
+            "type": "boolean"
+          },
+          "penalty": {
+            "minimum": 0.0,
+            "title": "Penalty",
+            "type": "number"
+          },
+          "replication_index": {
+            "minimum": 0.0,
+            "title": "Replication Index",
+            "type": "integer"
+          },
+          "representative_critical_path": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$",
+              "type": "string"
+            },
+            "title": "Representative Critical Path",
+            "type": "array"
+          },
+          "seed": {
+            "maximum": 4294967295.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "total_duration": {
+            "minimum": 0.0,
+            "title": "Total Duration",
+            "type": "number"
+          }
+        },
+        "required": [
+          "total_duration",
+          "activities",
+          "critical_activity_ids",
+          "representative_critical_path",
+          "replication_index",
+          "seed",
+          "distribution",
+          "deadline",
+          "compliant",
+          "delay_days",
+          "penalty",
+          "is_demo"
+        ],
+        "title": "ReplicationResponse",
+        "type": "object"
+      },
+      "RunResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "algorithm_version": {
+            "title": "Algorithm Version",
+            "type": "string"
+          },
+          "cdf": {
+            "items": {
+              "$ref": "#/components/schemas/CdfPoint"
+            },
+            "title": "Cdf",
+            "type": "array"
+          },
+          "confidence_interval": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              }
+            ],
+            "title": "Confidence Interval",
+            "type": "array"
+          },
+          "deterministic": {
+            "$ref": "#/components/schemas/ScheduleResponse"
+          },
+          "elapsed_seconds": {
+            "minimum": 0.0,
+            "title": "Elapsed Seconds",
+            "type": "number"
+          },
+          "percentiles": {
+            "additionalProperties": {
+              "minimum": 0.0,
+              "type": "number"
+            },
+            "title": "Percentiles",
+            "type": "object"
+          },
+          "replication": {
+            "$ref": "#/components/schemas/ReplicationResponse"
+          },
+          "rng_final_state": {
+            "maximum": 4294967295.0,
+            "minimum": 0.0,
+            "title": "Rng Final State",
+            "type": "integer"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/MonteCarloResponse"
+          }
+        },
+        "required": [
+          "summary",
+          "deterministic",
+          "replication",
+          "cdf",
+          "percentiles",
+          "confidence_interval",
+          "elapsed_seconds",
+          "algorithm_version",
+          "rng_final_state"
+        ],
+        "title": "RunResponse",
+        "type": "object"
+      },
+      "ScenarioInput": {
+        "additionalProperties": false,
+        "properties": {
+          "configuration": {
+            "$ref": "#/components/schemas/MonteCarloRequest"
+          },
+          "description": {
+            "default": "",
+            "maxLength": 1000,
+            "title": "Description",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "configuration"
+        ],
+        "title": "ScenarioInput",
+        "type": "object"
+      },
+      "ScenarioResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "configuration": {
+            "$ref": "#/components/schemas/MonteCarloRequest"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "description": {
+            "default": "",
+            "maxLength": 1000,
+            "title": "Description",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "configuration",
+          "id",
+          "created_at"
+        ],
+        "title": "ScenarioResponse",
+        "type": "object"
+      },
+      "ScheduleResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "activities": {
+            "items": {
+              "$ref": "#/components/schemas/ActivityResultSchema"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Activities",
+            "type": "array"
+          },
+          "critical_activity_ids": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$",
+              "type": "string"
+            },
+            "title": "Critical Activity Ids",
+            "type": "array"
+          },
+          "representative_critical_path": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$",
+              "type": "string"
+            },
+            "title": "Representative Critical Path",
+            "type": "array"
+          },
+          "total_duration": {
+            "minimum": 0.0,
+            "title": "Total Duration",
+            "type": "number"
+          }
+        },
+        "required": [
+          "total_duration",
+          "activities",
+          "critical_activity_ids",
+          "representative_critical_path"
+        ],
+        "title": "ScheduleResponse",
+        "type": "object"
+      },
+      "SingleSimulationRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "activities": {
+            "items": {
+              "$ref": "#/components/schemas/ActivitySchema"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Activities",
+            "type": "array"
+          },
+          "daily_penalty": {
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Daily Penalty",
+            "type": "number"
+          },
+          "deadline": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 1000000.0,
+            "title": "Deadline",
+            "type": "number"
+          },
+          "distribution": {
+            "enum": [
+              "triangular",
+              "beta_pert"
+            ],
+            "title": "Distribution",
+            "type": "string"
+          },
+          "replications": {
+            "maximum": 1.0,
+            "minimum": 1.0,
+            "title": "Replications",
+            "type": "integer"
+          },
+          "seed": {
+            "maximum": 4294967295.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "seed",
+          "distribution",
+          "replications",
+          "deadline",
+          "daily_penalty",
+          "activities"
+        ],
+        "title": "SingleSimulationRequest",
+        "type": "object"
+      },
+      "StatisticalTestResult": {
+        "additionalProperties": false,
+        "properties": {
+          "details": {
+            "title": "Details",
+            "type": "string"
+          },
+          "name": {
+            "enum": [
+              "chi_square",
+              "kolmogorov_smirnov",
+              "runs"
+            ],
+            "title": "Name",
+            "type": "string"
+          },
+          "p_value": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P Value"
+          },
+          "rejected": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rejected"
+          },
+          "statistic": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Statistic"
+          },
+          "status": {
+            "enum": [
+              "computed",
+              "not_applicable"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "statistic",
+          "p_value",
+          "rejected",
+          "status",
+          "details"
+        ],
+        "title": "StatisticalTestResult",
+        "type": "object"
+      },
+      "ValidationResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "distribution": {
+            "title": "Distribution",
+            "type": "string"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "sample_max": {
+            "minimum": 0.0,
+            "title": "Sample Max",
+            "type": "number"
+          },
+          "sample_mean": {
+            "minimum": 0.0,
+            "title": "Sample Mean",
+            "type": "number"
+          },
+          "sample_min": {
+            "minimum": 0.0,
+            "title": "Sample Min",
+            "type": "number"
+          },
+          "sample_variance": {
+            "minimum": 0.0,
+            "title": "Sample Variance",
+            "type": "number"
+          },
+          "samples": {
+            "maximum": 50000.0,
+            "minimum": 20.0,
+            "title": "Samples",
+            "type": "integer"
+          },
+          "seed": {
+            "maximum": 4294967295.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          },
+          "significance": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Significance",
+            "type": "number"
+          },
+          "tests": {
+            "items": {
+              "$ref": "#/components/schemas/StatisticalTestResult"
+            },
+            "maxItems": 3,
+            "minItems": 1,
+            "title": "Tests",
+            "type": "array"
+          }
+        },
+        "required": [
+          "seed",
+          "samples",
+          "tests",
+          "sample_mean",
+          "sample_variance",
+          "sample_min",
+          "sample_max",
+          "significance",
+          "distribution",
+          "note"
+        ],
+        "title": "ValidationResponse",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Simulación PERT estocástica con LCG, Monte Carlo y reproducción 3D.",
+    "title": "ConstructSim API",
+    "version": "0.2.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/pert/analyze": {
+      "post": {
+        "operationId": "analyze_pert_api_v1_pert_analyze_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PertRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScheduleResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Solicitud o cabecera inválida"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Recurso no encontrado"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "El resultado todavía no está disponible"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "El cuerpo supera el límite permitido"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Tipo de contenido no admitido"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Campos, límites o precedencias inválidos"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Límite de tasa o capacidad excedido"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Error interno"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Proyecto de ejemplo no disponible"
+          }
+        },
+        "summary": "Analyze Pert",
+        "tags": [
+          "pert"
+        ]
+      }
+    },
+    "/api/v1/projects/default": {
+      "get": {
+        "operationId": "get_default_api_v1_projects_default_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectSchema"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Solicitud o cabecera inválida"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Recurso no encontrado"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "El resultado todavía no está disponible"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "El cuerpo supera el límite permitido"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Tipo de contenido no admitido"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Campos, límites o precedencias inválidos"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Límite de tasa o capacidad excedido"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Error interno"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Proyecto de ejemplo no disponible"
+          }
+        },
+        "summary": "Get Default",
+        "tags": [
+          "projects"
+        ]
+      }
+    },
+    "/api/v1/reports/{job_id}.pdf": {
+      "get": {
+        "operationId": "get_report_api_v1_reports__job_id__pdf_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/pdf": {}
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Solicitud o cabecera inválida"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Recurso no encontrado"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "El resultado todavía no está disponible"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "El cuerpo supera el límite permitido"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Tipo de contenido no admitido"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Campos, límites o precedencias inválidos"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Límite de tasa o capacidad excedido"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Error interno"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Proyecto de ejemplo no disponible"
+          }
+        },
+        "summary": "Get Report",
+        "tags": [
+          "reports"
+        ]
+      }
+    },
+    "/api/v1/scenarios": {
+      "get": {
+        "operationId": "list_scenarios_api_v1_scenarios_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ScenarioResponse"
+                  },
+                  "title": "Response List Scenarios Api V1 Scenarios Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Solicitud o cabecera inválida"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Recurso no encontrado"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "El resultado todavía no está disponible"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "El cuerpo supera el límite permitido"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Tipo de contenido no admitido"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Campos, límites o precedencias inválidos"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Límite de tasa o capacidad excedido"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Error interno"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Proyecto de ejemplo no disponible"
+          }
+        },
+        "summary": "List Scenarios",
+        "tags": [
+          "scenarios"
+        ]
+      },
+      "post": {
+        "operationId": "save_scenario_api_v1_scenarios_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScenarioInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScenarioResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Solicitud o cabecera inválida"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Recurso no encontrado"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "El resultado todavía no está disponible"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "El cuerpo supera el límite permitido"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Tipo de contenido no admitido"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Campos, límites o precedencias inválidos"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Límite de tasa o capacidad excedido"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Error interno"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Proyecto de ejemplo no disponible"
+          }
+        },
+        "summary": "Save Scenario",
+        "tags": [
+          "scenarios"
+        ]
+      }
+    },
+    "/api/v1/scenarios/{scenario_id}": {
+      "delete": {
+        "operationId": "delete_scenario_api_v1_scenarios__scenario_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "scenario_id",
+            "required": true,
+            "schema": {
+              "title": "Scenario Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Solicitud o cabecera inválida"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Recurso no encontrado"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "El resultado todavía no está disponible"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "El cuerpo supera el límite permitido"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Tipo de contenido no admitido"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Campos, límites o precedencias inválidos"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Límite de tasa o capacidad excedido"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Error interno"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Proyecto de ejemplo no disponible"
+          }
+        },
+        "summary": "Delete Scenario",
+        "tags": [
+          "scenarios"
+        ]
+      },
+      "get": {
+        "operationId": "get_scenario_api_v1_scenarios__scenario_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "scenario_id",
+            "required": true,
+            "schema": {
+              "title": "Scenario Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScenarioResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Solicitud o cabecera inválida"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Recurso no encontrado"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "El resultado todavía no está disponible"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "El cuerpo supera el límite permitido"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Tipo de contenido no admitido"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Campos, límites o precedencias inválidos"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Límite de tasa o capacidad excedido"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Error interno"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Proyecto de ejemplo no disponible"
+          }
+        },
+        "summary": "Get Scenario",
+        "tags": [
+          "scenarios"
+        ]
+      }
+    },
+    "/api/v1/simulations/jobs": {
+      "post": {
+        "operationId": "create_job_api_v1_simulations_jobs_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MonteCarloRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Solicitud o cabecera inválida"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Recurso no encontrado"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "El resultado todavía no está disponible"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "El cuerpo supera el límite permitido"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Tipo de contenido no admitido"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Campos, límites o precedencias inválidos"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Límite de tasa o capacidad excedido"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Error interno"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Proyecto de ejemplo no disponible"
+          }
+        },
+        "summary": "Create Job",
+        "tags": [
+          "simulations"
+        ]
+      }
+    },
+    "/api/v1/simulations/jobs/{job_id}": {
+      "delete": {
+        "operationId": "cancel_job_api_v1_simulations_jobs__job_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Solicitud o cabecera inválida"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Recurso no encontrado"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "El resultado todavía no está disponible"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "El cuerpo supera el límite permitido"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Tipo de contenido no admitido"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Campos, límites o precedencias inválidos"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Límite de tasa o capacidad excedido"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Error interno"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Proyecto de ejemplo no disponible"
+          }
+        },
+        "summary": "Cancel Job",
+        "tags": [
+          "simulations"
+        ]
+      },
+      "get": {
+        "operationId": "get_job_api_v1_simulations_jobs__job_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Solicitud o cabecera inválida"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Recurso no encontrado"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "El resultado todavía no está disponible"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "El cuerpo supera el límite permitido"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Tipo de contenido no admitido"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Campos, límites o precedencias inválidos"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Límite de tasa o capacidad excedido"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Error interno"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Proyecto de ejemplo no disponible"
+          }
+        },
+        "summary": "Get Job",
+        "tags": [
+          "simulations"
+        ]
+      }
+    },
+    "/api/v1/simulations/monte-carlo": {
+      "post": {
+        "operationId": "run_monte_carlo_api_v1_simulations_monte_carlo_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MonteCarloRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MonteCarloResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Solicitud o cabecera inválida"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Recurso no encontrado"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "El resultado todavía no está disponible"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "El cuerpo supera el límite permitido"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Tipo de contenido no admitido"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Campos, límites o precedencias inválidos"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Límite de tasa o capacidad excedido"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Error interno"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Proyecto de ejemplo no disponible"
+          }
+        },
+        "summary": "Run Monte Carlo",
+        "tags": [
+          "simulations"
+        ]
+      }
+    },
+    "/api/v1/simulations/replay": {
+      "post": {
+        "operationId": "replay_api_v1_simulations_replay_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReplayRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReplicationResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Solicitud o cabecera inválida"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Recurso no encontrado"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "El resultado todavía no está disponible"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "El cuerpo supera el límite permitido"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Tipo de contenido no admitido"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Campos, límites o precedencias inválidos"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Límite de tasa o capacidad excedido"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Error interno"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Proyecto de ejemplo no disponible"
+          }
+        },
+        "summary": "Replay",
+        "tags": [
+          "simulations"
+        ]
+      }
+    },
+    "/api/v1/simulations/single": {
+      "post": {
+        "operationId": "run_single_api_v1_simulations_single_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SingleSimulationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReplicationResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Solicitud o cabecera inválida"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Recurso no encontrado"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "El resultado todavía no está disponible"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "El cuerpo supera el límite permitido"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Tipo de contenido no admitido"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Campos, límites o precedencias inválidos"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Límite de tasa o capacidad excedido"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Error interno"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Proyecto de ejemplo no disponible"
+          }
+        },
+        "summary": "Run Single",
+        "tags": [
+          "simulations"
+        ]
+      }
+    },
+    "/api/v1/validation/distributions": {
+      "post": {
+        "operationId": "validate_distributions_api_v1_validation_distributions_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DistributionValidationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Solicitud o cabecera inválida"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Recurso no encontrado"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "El resultado todavía no está disponible"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "El cuerpo supera el límite permitido"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Tipo de contenido no admitido"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Campos, límites o precedencias inválidos"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Límite de tasa o capacidad excedido"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Error interno"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Proyecto de ejemplo no disponible"
+          }
+        },
+        "summary": "Validate Distributions",
+        "tags": [
+          "validation"
+        ]
+      }
+    },
+    "/api/v1/validation/lcg": {
+      "post": {
+        "operationId": "validate_lcg_api_v1_validation_lcg_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LcgValidationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Solicitud o cabecera inválida"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Recurso no encontrado"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "El resultado todavía no está disponible"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "El cuerpo supera el límite permitido"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Tipo de contenido no admitido"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Campos, límites o precedencias inválidos"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Límite de tasa o capacidad excedido"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Error interno"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Proyecto de ejemplo no disponible"
+          }
+        },
+        "summary": "Validate Lcg",
+        "tags": [
+          "validation"
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "get_health_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Health",
+        "tags": [
+          "health"
+        ]
+      }
+    }
+  }
+}

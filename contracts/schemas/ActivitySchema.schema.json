@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "most_likely": {
+      "maximum": 1000000,
+      "minimum": 0,
+      "title": "Most Likely",
+      "type": "number"
+    },
+    "name": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "optimistic": {
+      "maximum": 1000000,
+      "minimum": 0,
+      "title": "Optimistic",
+      "type": "number"
+    },
+    "pessimistic": {
+      "maximum": 1000000,
+      "minimum": 0,
+      "title": "Pessimistic",
+      "type": "number"
+    },
+    "predecessors": {
+      "items": {
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$",
+        "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Predecessors",
+      "type": "array"
+    },
+    "visual_key": {
+      "pattern": "^[a-z][a-z0-9_]{0,63}$",
+      "title": "Visual Key",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "optimistic",
+    "most_likely",
+    "pessimistic",
+    "predecessors",
+    "visual_key"
+  ],
+  "title": "ActivitySchema",
+  "type": "object"
+}

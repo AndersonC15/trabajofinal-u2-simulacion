@@ -1,0 +1,25 @@
+name: Team ownership
+on:
+  pull_request:
+    branches: [develop]
+permissions:
+  contents: read
+jobs:
+  ownership:
+    runs-on: ubuntu-latest
+    env:
+      TEAM_HEAD_BRANCH: ${{ github.head_ref }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Run trusted guard from base branch
+        run: |
+          git show origin/develop:tools/team_workflow.py > "$RUNNER_TEMP/team_workflow.py"
+          git show origin/develop:tools/team-manifest.json > "$RUNNER_TEMP/team-manifest.json"
+          python "$RUNNER_TEMP/team_workflow.py" --root "$GITHUB_WORKSPACE" --manifest "$RUNNER_TEMP/team-manifest.json" check-owner --branch "$TEAM_HEAD_BRANCH"
+          python "$RUNNER_TEMP/team_workflow.py" --root "$GITHUB_WORKSPACE" --manifest "$RUNNER_TEMP/team-manifest.json" verify-partial
+      - run: python -m unittest discover -s tools/tests -v

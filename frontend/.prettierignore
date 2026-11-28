@@ -1,0 +1,6 @@
+node_modules
+dist
+package-lock.json
+src/types/generated-api.d.ts
+playwright-report
+test-results

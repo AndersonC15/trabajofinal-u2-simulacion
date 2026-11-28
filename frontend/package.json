@@ -1,26 +1,61 @@
 {
   "name": "constructsim-frontend",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "engines": {
-    "node": ">=24.0.0 <25"
+    "node": ">=24.15.0 <25"
   },
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit",
     "build": "npm run typecheck && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "contracts:generate": "openapi-typescript ../contracts/openapi.json -o src/types/generated-api.d.ts",
+    "audit": "npm audit --audit-level=low"
   },
   "dependencies": {
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "three": "0.187.0",
+    "@react-three/fiber": "9.8.2",
+    "@react-three/drei": "10.7.9",
+    "zustand": "5.1.0",
+    "recharts": "3.11.1",
+    "@xyflow/react": "13.0.3",
+    "lucide-react": "1.81.0",
+    "zod": "4.6.7",
+    "react-router-dom": "7.18.7"
   },
   "devDependencies": {
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.0",
-    "typescript": "7.0.2",
-    "vite": "8.4.0"
+    "typescript": "5.9.3",
+    "vite": "8.4.0",
+    "@types/three": "0.187.0",
+    "tailwindcss": "4.3.5",
+    "@tailwindcss/vite": "4.3.5",
+    "vitest": "5.1.2",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/user-event": "14.6.13",
+    "jsdom": "31.0.1",
+    "eslint": "10.15.0",
+    "@eslint/js": "10.0.1",
+    "typescript-eslint": "8.74.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-react-refresh": "0.5.8",
+    "prettier": "3.10.1",
+    "@playwright/test": "1.65.1",
+    "openapi-typescript": "7.13.0",
+    "@types/node": "24.19.4",
+    "@testing-library/dom": "10.4.2"
   }
 }

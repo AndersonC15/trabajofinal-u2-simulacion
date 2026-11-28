@@ -1,0 +1,214 @@
+{
+  "total_duration": 66,
+  "activities": [
+    {
+      "id": "A",
+      "name": "Preparación del terreno",
+      "visual_key": "site_preparation",
+      "duration": 2,
+      "start": 0,
+      "end": 2,
+      "slack": 0,
+      "critical": true
+    },
+    {
+      "id": "B",
+      "name": "Excavación",
+      "visual_key": "excavation",
+      "duration": 8,
+      "start": 2,
+      "end": 10,
+      "slack": 0,
+      "critical": true
+    },
+    {
+      "id": "C",
+      "name": "Cimentación",
+      "visual_key": "foundation",
+      "duration": 9,
+      "start": 10,
+      "end": 19,
+      "slack": 0,
+      "critical": true
+    },
+    {
+      "id": "D",
+      "name": "Construcción de columnas",
+      "visual_key": "columns",
+      "duration": 6,
+      "start": 19,
+      "end": 25,
+      "slack": 0,
+      "critical": true
+    },
+    {
+      "id": "E",
+      "name": "Construcción de vigas",
+      "visual_key": "beams",
+      "duration": 5,
+      "start": 25,
+      "end": 30,
+      "slack": 0,
+      "critical": true
+    },
+    {
+      "id": "F",
+      "name": "Construcción de paredes",
+      "visual_key": "walls",
+      "duration": 10,
+      "start": 30,
+      "end": 40,
+      "slack": 0,
+      "critical": true
+    },
+    {
+      "id": "G",
+      "name": "Construcción del techo",
+      "visual_key": "roof",
+      "duration": 9,
+      "start": 30,
+      "end": 39,
+      "slack": 6,
+      "critical": false
+    },
+    {
+      "id": "H",
+      "name": "Instalaciones eléctricas",
+      "visual_key": "electrical",
+      "duration": 5,
+      "start": 40,
+      "end": 45,
+      "slack": 0,
+      "critical": true
+    },
+    {
+      "id": "I",
+      "name": "Instalaciones sanitarias",
+      "visual_key": "plumbing",
+      "duration": 5,
+      "start": 40,
+      "end": 45,
+      "slack": 0,
+      "critical": true
+    },
+    {
+      "id": "J",
+      "name": "Enlucido de paredes",
+      "visual_key": "plastering",
+      "duration": 6,
+      "start": 45,
+      "end": 51,
+      "slack": 0,
+      "critical": true
+    },
+    {
+      "id": "K",
+      "name": "Instalación de pisos",
+      "visual_key": "flooring",
+      "duration": 5,
+      "start": 51,
+      "end": 56,
+      "slack": 0,
+      "critical": true
+    },
+    {
+      "id": "L",
+      "name": "Instalación de puertas",
+      "visual_key": "doors",
+      "duration": 3,
+      "start": 51,
+      "end": 54,
+      "slack": 2,
+      "critical": false
+    },
+    {
+      "id": "M",
+      "name": "Instalación de ventanas",
+      "visual_key": "windows",
+      "duration": 3,
+      "start": 51,
+      "end": 54,
+      "slack": 2,
+      "critical": false
+    },
+    {
+      "id": "N",
+      "name": "Pintura",
+      "visual_key": "painting",
+      "duration": 6,
+      "start": 56,
+      "end": 62,
+      "slack": 0,
+      "critical": true
+    },
+    {
+      "id": "O",
+      "name": "Instalación de accesorios",
+      "visual_key": "accessories",
+      "duration": 2,
+      "start": 62,
+      "end": 64,
+      "slack": 0,
+      "critical": true
+    },
+    {
+      "id": "P",
+      "name": "Inspección final",
+      "visual_key": "inspection",
+      "duration": 2,
+      "start": 64,
+      "end": 66,
+      "slack": 0,
+      "critical": true
+    },
+    {
+      "id": "Q",
+      "name": "Entrega de la vivienda",
+      "visual_key": "handover",
+      "duration": 0,
+      "start": 66,
+      "end": 66,
+      "slack": 0,
+      "critical": true
+    }
+  ],
+  "critical_activity_ids": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "H",
+    "I",
+    "J",
+    "K",
+    "N",
+    "O",
+    "P",
+    "Q"
+  ],
+  "representative_critical_path": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "H",
+    "J",
+    "K",
+    "N",
+    "O",
+    "P",
+    "Q"
+  ],
+  "replication_index": 0,
+  "seed": 12345,
+  "distribution": "triangular",
+  "deadline": 120,
+  "compliant": true,
+  "delay_days": 0,
+  "penalty": 0,
+  "is_demo": true
+}

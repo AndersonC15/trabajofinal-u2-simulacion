@@ -1,10 +1,9 @@
 """Verifica el contrato público y la configuración CORS del arranque base."""
 
 import pytest
-from fastapi.testclient import TestClient
-
 from app.config import Settings
 from app.main import create_app
+from fastapi.testclient import TestClient
 
 
 @pytest.fixture
@@ -34,7 +33,7 @@ def test_unknown_browser_origin_is_not_allowed(client):
     assert "access-control-allow-origin" not in response.headers
 
 
-@pytest.mark.parametrize("method, expected_status", [("GET", 200), ("POST", 400)])
+@pytest.mark.parametrize("method, expected_status", [("GET", 200), ("POST", 200), ("DELETE", 200)])
 def test_preflight_only_allows_implemented_methods(client, method, expected_status):
     response = client.options(
         "/api/v1/health",

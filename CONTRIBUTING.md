@@ -1,49 +1,14 @@
-# Contribuir a ConstructSim
+# Contribuir al proyecto del equipo
 
-## Ramas y cambios
+Leer AGENTS.md y docs/trabajo-en-equipo/README.md. Crear la rama personal desde
+develop. Cada integrante realiza diez entregas, con revisión, validación y bitácora.
+Publicar solo la rama personal y abrir PR hacia develop. Un compañero revisa antes
+de integrar con merge commit, conservando los commits individuales.
 
-- `main`: rama de referencia para entregas revisadas.
-- `develop`: integración del desarrollo.
-- Crear ramas de trabajo desde `develop`, por ejemplo `feat/activity-validation`
-  o `fix/health-status`, y abrir el pull request hacia `develop`.
+No modificar archivos ajenos ni los contratos compartidos. El manifiesto define
+propiedad y dependencias por entrega. Los cambios son reintegración de una referencia
+existente, no una ampliación. La escena de Anderson sigue siendo la original de Three.js.
 
-Este flujo es una convención del repositorio; no configura reglas de protección
-en GitHub ni asigna personas a la revisión.
-
-## Preparación
-
-Seguir la instalación de [README.md](README.md). Usar el entorno virtual y las
-versiones declaradas de las dependencias. Mantener `package-lock.json` actualizado
-mediante npm; CI instala con `npm ci --ignore-scripts`.
-
-## Límites entre módulos
-
-Leer [docs/architecture.md](docs/architecture.md) antes de introducir lógica.
-Los controladores manejan HTTP, los servicios coordinan casos de uso y `core`
-concentra los cálculos. El frontend consulta contratos publicados por la API.
-Los directorios reservados no implican que su funcionalidad ya exista.
-
-Antes de añadir algoritmos de simulación, documentar entradas, unidades,
-supuestos, restricciones y resultados esperados. Antes de añadir persistencia o
-autenticación, acordar el contrato y actualizar la documentación correspondiente.
-
-## Comprobaciones antes de un pull request
-
-En `backend/`, con el entorno virtual activado:
-
-```bash
-python -m ruff check app tests
-python -m ruff format --check app tests
-python -m pytest
-```
-
-En `frontend/`:
-
-```bash
-npm run build
-```
-
-Añadir pruebas cuando el cambio introduzca comportamiento que deba verificarse.
-Describir en el pull request el problema, el comportamiento resultante y las
-comprobaciones ejecutadas. Actualizar los contratos si cambian entradas o salidas.
-Mantener `.env`, secretos, entornos virtuales y artefactos generados fuera de Git.
+No desactivar controles, falsificar resultados o atribuir trabajo a otra persona.
+No usar force push ni descartar cambios locales. Conservar los archivos de la
+referencia y ejecutar la validación final completa antes de afirmar que funciona igual.
