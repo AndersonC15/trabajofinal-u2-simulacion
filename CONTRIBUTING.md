@@ -1,49 +1,10 @@
-# Contribuir a ConstructSim
+# Participación del equipo
 
-## Ramas y cambios
+La rama main conserva únicamente la presentación y archivos generales.
+El desarrollo parte de develop y se integra mediante pull requests hacia develop.
+Consulta README en develop y docs/trabajo-en-equipo para el reparto, las diez
+entregas por integrante y sus dependencias.
 
-- `main`: rama de referencia para entregas revisadas.
-- `develop`: integración del desarrollo.
-- Crear ramas de trabajo desde `develop`, por ejemplo `feat/activity-validation`
-  o `fix/health-status`, y abrir el pull request hacia `develop`.
-
-Este flujo es una convención del repositorio; no configura reglas de protección
-en GitHub ni asigna personas a la revisión.
-
-## Preparación
-
-Seguir la instalación de [README.md](README.md). Usar el entorno virtual y las
-versiones declaradas de las dependencias. Mantener `package-lock.json` actualizado
-mediante npm; CI instala con `npm ci --ignore-scripts`.
-
-## Límites entre módulos
-
-Leer [docs/architecture.md](docs/architecture.md) antes de introducir lógica.
-Los controladores manejan HTTP, los servicios coordinan casos de uso y `core`
-concentra los cálculos. El frontend consulta contratos publicados por la API.
-Los directorios reservados no implican que su funcionalidad ya exista.
-
-Antes de añadir algoritmos de simulación, documentar entradas, unidades,
-supuestos, restricciones y resultados esperados. Antes de añadir persistencia o
-autenticación, acordar el contrato y actualizar la documentación correspondiente.
-
-## Comprobaciones antes de un pull request
-
-En `backend/`, con el entorno virtual activado:
-
-```bash
-python -m ruff check app tests
-python -m ruff format --check app tests
-python -m pytest
-```
-
-En `frontend/`:
-
-```bash
-npm run build
-```
-
-Añadir pruebas cuando el cambio introduzca comportamiento que deba verificarse.
-Describir en el pull request el problema, el comportamiento resultante y las
-comprobaciones ejecutadas. Actualizar los contratos si cambian entradas o salidas.
-Mantener `.env`, secretos, entornos virtuales y artefactos generados fuera de Git.
+Cada integrante utiliza su identidad real, revisa el código de referencia y
+documenta las comprobaciones ejecutadas. No usar force push ni commits vacíos.
+No incorporar secretos, entornos virtuales, dependencias instaladas ni builds.
