@@ -1,0 +1,194 @@
+{
+  "is_demo": true,
+  "activities": [
+    {
+      "id": "A",
+      "name": "Preparación del terreno",
+      "predecessors": [],
+      "optimistic": 1,
+      "most_likely": 2,
+      "pessimistic": 3,
+      "visual_key": "site_preparation"
+    },
+    {
+      "id": "B",
+      "name": "Excavación",
+      "predecessors": [
+        "A"
+      ],
+      "optimistic": 5,
+      "most_likely": 8,
+      "pessimistic": 15,
+      "visual_key": "excavation"
+    },
+    {
+      "id": "C",
+      "name": "Cimentación",
+      "predecessors": [
+        "B"
+      ],
+      "optimistic": 6,
+      "most_likely": 9,
+      "pessimistic": 14,
+      "visual_key": "foundation"
+    },
+    {
+      "id": "D",
+      "name": "Construcción de columnas",
+      "predecessors": [
+        "C"
+      ],
+      "optimistic": 4,
+      "most_likely": 6,
+      "pessimistic": 10,
+      "visual_key": "columns"
+    },
+    {
+      "id": "E",
+      "name": "Construcción de vigas",
+      "predecessors": [
+        "D"
+      ],
+      "optimistic": 3,
+      "most_likely": 5,
+      "pessimistic": 8,
+      "visual_key": "beams"
+    },
+    {
+      "id": "F",
+      "name": "Construcción de paredes",
+      "predecessors": [
+        "E"
+      ],
+      "optimistic": 7,
+      "most_likely": 10,
+      "pessimistic": 16,
+      "visual_key": "walls"
+    },
+    {
+      "id": "G",
+      "name": "Construcción del techo",
+      "predecessors": [
+        "E"
+      ],
+      "optimistic": 6,
+      "most_likely": 9,
+      "pessimistic": 14,
+      "visual_key": "roof"
+    },
+    {
+      "id": "H",
+      "name": "Instalaciones eléctricas",
+      "predecessors": [
+        "F"
+      ],
+      "optimistic": 3,
+      "most_likely": 5,
+      "pessimistic": 8,
+      "visual_key": "electrical"
+    },
+    {
+      "id": "I",
+      "name": "Instalaciones sanitarias",
+      "predecessors": [
+        "F"
+      ],
+      "optimistic": 3,
+      "most_likely": 5,
+      "pessimistic": 8,
+      "visual_key": "plumbing"
+    },
+    {
+      "id": "J",
+      "name": "Enlucido de paredes",
+      "predecessors": [
+        "G",
+        "H",
+        "I"
+      ],
+      "optimistic": 4,
+      "most_likely": 6,
+      "pessimistic": 10,
+      "visual_key": "plastering"
+    },
+    {
+      "id": "K",
+      "name": "Instalación de pisos",
+      "predecessors": [
+        "J"
+      ],
+      "optimistic": 3,
+      "most_likely": 5,
+      "pessimistic": 9,
+      "visual_key": "flooring"
+    },
+    {
+      "id": "L",
+      "name": "Instalación de puertas",
+      "predecessors": [
+        "J"
+      ],
+      "optimistic": 2,
+      "most_likely": 3,
+      "pessimistic": 5,
+      "visual_key": "doors"
+    },
+    {
+      "id": "M",
+      "name": "Instalación de ventanas",
+      "predecessors": [
+        "J"
+      ],
+      "optimistic": 2,
+      "most_likely": 3,
+      "pessimistic": 5,
+      "visual_key": "windows"
+    },
+    {
+      "id": "N",
+      "name": "Pintura",
+      "predecessors": [
+        "K",
+        "L",
+        "M"
+      ],
+      "optimistic": 4,
+      "most_likely": 6,
+      "pessimistic": 9,
+      "visual_key": "painting"
+    },
+    {
+      "id": "O",
+      "name": "Instalación de accesorios",
+      "predecessors": [
+        "N"
+      ],
+      "optimistic": 1,
+      "most_likely": 2,
+      "pessimistic": 4,
+      "visual_key": "accessories"
+    },
+    {
+      "id": "P",
+      "name": "Inspección final",
+      "predecessors": [
+        "O"
+      ],
+      "optimistic": 1,
+      "most_likely": 2,
+      "pessimistic": 3,
+      "visual_key": "inspection"
+    },
+    {
+      "id": "Q",
+      "name": "Entrega de la vivienda",
+      "predecessors": [
+        "P"
+      ],
+      "optimistic": 0,
+      "most_likely": 0,
+      "pessimistic": 0,
+      "visual_key": "handover"
+    }
+  ]
+}

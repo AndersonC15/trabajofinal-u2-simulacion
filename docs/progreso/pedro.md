@@ -180,3 +180,29 @@ Se recuperó y revisó la función `find_critical_paths`, encargada de encontrar
 **Límites:**
 
 Esta entrega enumera las rutas críticas hasta el límite establecido. No realiza nuevamente los cálculos PERT ni las holguras, ya que esas responsabilidades corresponden a la entrega 07.
+
+## Entrega 09: Incorporar actividades del ejemplo
+
+**Archivo revisado:** `data/activities.example.json`
+
+**Descripción del trabajo:**
+
+Se recuperó y revisó el archivo de ejemplo que contiene las 17 actividades correspondientes a la construcción de una vivienda. Se analizaron sus duraciones optimistas, más probables y pesimistas, así como las relaciones de precedencia que determinan el orden de ejecución del proyecto.
+
+**Decisiones:**
+- Se conserva la estructura original de la referencia.
+- Se utilizan identificadores desde A hasta Q para las actividades.
+- Se definen las duraciones optimistas, más probables y pesimistas.
+- Se establecen las relaciones de precedencia entre las actividades.
+- Se incluyen actividades que pueden ejecutarse en paralelo.
+- Se conserva `visual_key` para identificar visualmente cada actividad.
+- Se mantiene la actividad Q con duración cero como hito de entrega.
+- Se conserva `is_demo` para identificar el archivo como ejemplo.
+
+**Comprobaciones realizadas:**
+- Comando: `python tools/team_workflow.py check-step pedro 9`
+- Resultado: Entrega y dependencias coinciden con la referencia fijada.
+
+**Límites:**
+
+Este archivo proporciona los datos de ejemplo para el proyecto. No realiza cálculos PERT ni simulaciones por sí mismo.
