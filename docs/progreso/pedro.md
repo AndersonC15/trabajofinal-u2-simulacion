@@ -60,3 +60,25 @@ Se recuperó y revisó el modelo `Project`, encargado de representar un proyecto
 
 **Límites:**
 Esta entrega define la estructura del proyecto y sus relaciones. No realiza la validación de actividades ni los cálculos de planificación.
+
+## Entrega 04: Definir resultados de dominio
+
+**Archivo revisado:** `backend/app/models/simulation_result.py`
+
+**Descripción del trabajo:**
+
+Se recuperó y revisó el archivo que contiene las estructuras de intercambio de resultados del proyecto. Se identificaron las clases que representan los resultados de actividades, planificación, configuración de simulaciones, repeticiones, histogramas, resultados generales de Monte Carlo y pruebas estadísticas.
+
+**Decisiones:**
+- Se conserva la implementación original de la referencia.
+- Se reutiliza `Activity` para representar las actividades de la simulación.
+- Se utiliza `Literal` para limitar las distribuciones a `triangular` y `beta_pert`.
+- Se mantienen las estructuras como `dataclass`, con `frozen=True` y `slots=True`.
+
+**Comprobaciones realizadas:**
+- Comando: `python tools/team_workflow.py check-step pedro 4`
+- Resultado: Entrega y dependencias coinciden con la referencia fijada.
+
+**Límites:**
+
+Esta entrega define las estructuras para almacenar e intercambiar resultados. No ejecuta las simulaciones ni realiza por sí misma los cálculos estadísticos.
