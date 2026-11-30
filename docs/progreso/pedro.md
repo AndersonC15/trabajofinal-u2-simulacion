@@ -20,3 +20,23 @@ Se recuperó y revisó el modelo `Activity`, encargado de representar las activi
 
 **Límites:**
 Esta entrega define únicamente la estructura de una actividad. No realiza cálculos PERT ni validaciones de dependencias; esas responsabilidades corresponden a entregas posteriores.
+
+## Entrega 02: Modelar el contrato
+
+**Archivo revisado:** `backend/app/models/contract.py`
+
+**Descripción del trabajo:**
+Se recuperó y revisó el modelo `Contract`, encargado de representar las condiciones del contrato de un proyecto. Se identificaron sus atributos: plazo máximo de ejecución (`deadline`) y penalización económica diaria (`daily_penalty`).
+
+**Decisiones:**
+- Se conserva la implementación original de la referencia.
+- Se utiliza `dataclass` para representar los datos.
+- Se mantiene `frozen=True` para evitar modificaciones de los atributos.
+- Se mantiene `slots=True` para limitar los atributos declarados.
+
+**Comprobaciones realizadas:**
+- Comando: `python tools/team_workflow.py check-step pedro 2`
+- Resultado: Entrega y dependencias coinciden con la referencia fijada.
+
+**Límites:**
+Esta entrega define únicamente la estructura de los datos del contrato. No calcula penalizaciones ni determina retrasos del proyecto.
