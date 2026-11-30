@@ -155,3 +155,28 @@ Se recuperó y revisó la implementación del motor PERT/CPM, encargado de calcu
 **Límites:**
 
 Esta entrega calcula la planificación y una ruta crítica representativa. No enumera todas las rutas críticas empatadas, ya que esa responsabilidad corresponde a la entrega 08.
+
+## Entrega 08: Enumerar rutas críticas empatadas
+
+**Archivo revisado:** `backend/app/core/scheduling/critical_path.py`
+
+**Descripción del trabajo:**
+
+Se recuperó y revisó la función `find_critical_paths`, encargada de encontrar todas las rutas críticas de un proyecto. Se analizó cómo identifica las actividades críticas, construye sus conexiones y utiliza recursividad para enumerar las diferentes rutas con la misma duración total.
+
+**Decisiones:**
+- Se conserva la implementación original de la referencia.
+- Se reutiliza el grafo de precedencias y el orden topológico.
+- Se identifican las actividades críticas mediante los resultados de PERT.
+- Se utiliza una tolerancia numérica para comparar los tiempos.
+- Se construyen las conexiones entre actividades críticas consecutivas.
+- Se utiliza recursividad para enumerar las rutas posibles.
+- Se establece un límite máximo de 1000 rutas por defecto para controlar la enumeración.
+
+**Comprobaciones realizadas:**
+- Comando: `python tools/team_workflow.py check-step pedro 8`
+- Resultado: Entrega y dependencias coinciden con la referencia fijada.
+
+**Límites:**
+
+Esta entrega enumera las rutas críticas hasta el límite establecido. No realiza nuevamente los cálculos PERT ni las holguras, ya que esas responsabilidades corresponden a la entrega 07.
