@@ -1,5 +1,22 @@
 # Bitácora de Pedro
 
-Todavía no se han registrado entregas personales.
+## Entrega 01: Modelar actividades
 
-En cada entrega registrar archivos revisados, decisiones, comandos/resultados y límites reales.
+**Archivo revisado:** `backend/app/models/activity.py`
+
+**Descripción del trabajo:**
+Se recuperó y revisó el modelo `Activity`, encargado de representar las actividades de un proyecto. Se identificaron sus atributos: identificador, nombre, tiempos optimista, más probable y pesimista, actividades predecesoras y clave visual.
+
+**Decisiones:**
+- Se conserva la implementación original de la referencia.
+- Se utiliza `dataclass` para representar los datos.
+- Se mantiene `frozen=True` para evitar modificaciones de los atributos.
+- Se mantiene `slots=True` para limitar los atributos declarados.
+
+**Comprobaciones realizadas:**
+
+- Comando: `python tools/team_workflow.py check-step pedro 1`
+- Resultado: Entrega y dependencias coinciden con la referencia fijada.
+
+**Límites:**
+Esta entrega define únicamente la estructura de una actividad. No realiza cálculos PERT ni validaciones de dependencias; esas responsabilidades corresponden a entregas posteriores.
