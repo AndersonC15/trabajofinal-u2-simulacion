@@ -106,3 +106,26 @@ Se recuperó y revisó la función `build_activity_graph`, encargada de construi
 **Límites:**
 
 Esta entrega construye y valida la estructura básica del grafo. No realiza la ordenación topológica ni el cálculo de rutas críticas.
+
+## Entrega 06: Ordenar topológicamente la red
+
+**Archivo revisado:** `backend/app/core/scheduling/topological_sort.py`
+
+**Descripción del trabajo:**
+
+Se recuperó y revisó la función `topological_sort`, que utiliza el algoritmo de Kahn para establecer un orden de ejecución de las actividades respetando sus relaciones de precedencia.
+
+**Decisiones:**
+- Se conserva la implementación original de la referencia.
+- Se utiliza `heapq` para seleccionar de forma estable las actividades disponibles.
+- Se calculan los grados de entrada de cada actividad.
+- Se construyen las relaciones entre actividades sucesoras.
+- Se detectan las predecesoras inexistentes y los ciclos de precedencias.
+
+**Comprobaciones realizadas:**
+- Comando: `python tools/team_workflow.py check-step pedro 6`
+- Resultado: Entrega y dependencias coinciden con la referencia fijada.
+
+**Límites:**
+
+Esta entrega determina el orden topológico de las actividades y detecta ciclos. No calcula las duraciones, holguras ni rutas críticas del proyecto.
