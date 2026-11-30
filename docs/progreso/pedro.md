@@ -129,3 +129,29 @@ Se recuperó y revisó la función `topological_sort`, que utiliza el algoritmo 
 **Límites:**
 
 Esta entrega determina el orden topológico de las actividades y detecta ciclos. No calcula las duraciones, holguras ni rutas críticas del proyecto.
+
+## Entrega 07: Calcular PERT y holguras
+
+**Archivo revisado:** `backend/app/core/scheduling/pert.py`
+
+**Descripción del trabajo:**
+
+Se recuperó y revisó la implementación del motor PERT/CPM, encargado de calcular la planificación de las actividades del proyecto. Se analizaron los recorridos hacia adelante y hacia atrás para obtener los tiempos tempranos, tardíos, las holguras y las actividades críticas.
+
+**Decisiones:**
+- Se conserva la implementación original de la referencia.
+- Se utiliza una clase abstracta `SchedulingEngine` como contrato del motor de planificación.
+- Se prepara la red de actividades mediante `PreparedNetwork`.
+- Se utiliza el orden topológico para calcular los tiempos de las actividades.
+- Se calculan los tiempos de inicio y finalización tempranos y tardíos.
+- Se obtiene la holgura para identificar las actividades críticas.
+- Se implementa `PertEngine` para analizar la planificación.
+- Se incluyen las fórmulas de duración determinista triangular y Beta-PERT.
+
+**Comprobaciones realizadas:**
+- Comando: `python tools/team_workflow.py check-step pedro 7`
+- Resultado: Entrega y dependencias coinciden con la referencia fijada.
+
+**Límites:**
+
+Esta entrega calcula la planificación y una ruta crítica representativa. No enumera todas las rutas críticas empatadas, ya que esa responsabilidad corresponde a la entrega 08.
