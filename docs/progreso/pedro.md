@@ -82,3 +82,27 @@ Se recuperó y revisó el archivo que contiene las estructuras de intercambio de
 **Límites:**
 
 Esta entrega define las estructuras para almacenar e intercambiar resultados. No ejecuta las simulaciones ni realiza por sí misma los cálculos estadísticos.
+
+## Entrega 05: Validar el grafo de actividades
+
+**Archivo revisado:** `backend/app/core/scheduling/activity_graph.py`
+
+**Descripción del trabajo:**
+
+Se recuperó y revisó la función `build_activity_graph`, encargada de construir la red de precedencias entre actividades. Se analizaron las validaciones que permiten comprobar que la estructura del grafo sea correcta.
+
+**Decisiones:**
+- Se conserva la implementación original de la referencia.
+- Se utiliza `Activity` para representar las actividades.
+- Se comprueba que el proyecto tenga al menos una actividad.
+- Se validan los identificadores únicos.
+- Se evitan las autodependencias y las predecesoras repetidas.
+- Se comprueba que todas las actividades predecesoras existan.
+
+**Comprobaciones realizadas:**
+- Comando: `python tools/team_workflow.py check-step pedro 5`
+- Resultado: Entrega y dependencias coinciden con la referencia fijada.
+
+**Límites:**
+
+Esta entrega construye y valida la estructura básica del grafo. No realiza la ordenación topológica ni el cálculo de rutas críticas.
