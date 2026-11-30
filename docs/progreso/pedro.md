@@ -40,3 +40,23 @@ Se recuperó y revisó el modelo `Contract`, encargado de representar las condic
 
 **Límites:**
 Esta entrega define únicamente la estructura de los datos del contrato. No calcula penalizaciones ni determina retrasos del proyecto.
+
+## Entrega 03: Modelar el proyecto
+
+**Archivo revisado:** `backend/app/models/project.py`
+
+**Descripción del trabajo:**
+Se recuperó y revisó el modelo `Project`, encargado de representar un proyecto completo. Se identificaron sus atributos: identificador, nombre, conjunto de actividades, contrato asociado e indicador de proyecto de demostración.
+
+**Decisiones:**
+- Se conserva la implementación original de la referencia.
+- Se reutiliza `Activity` para representar las actividades del proyecto.
+- Se reutiliza `Contract` para asociar las condiciones contractuales.
+- Se mantiene `dataclass`, `frozen=True` y `slots=True`.
+
+**Comprobaciones realizadas:**
+- Comando: `python tools/team_workflow.py check-step pedro 3`
+- Resultado: Entrega y dependencias coinciden con la referencia fijada.
+
+**Límites:**
+Esta entrega define la estructura del proyecto y sus relaciones. No realiza la validación de actividades ni los cálculos de planificación.
