@@ -1,5 +1,131 @@
 # Bitácora de Pedro
 
-Todavía no se han registrado entregas personales.
+## Entrega 01: Modelar actividades
 
-En cada entrega registrar archivos revisados, decisiones, comandos/resultados y límites reales.
+**Archivo revisado:** `backend/app/models/activity.py`
+
+**Descripción del trabajo:**
+Se recuperó y revisó el modelo `Activity`, encargado de representar las actividades de un proyecto. Se identificaron sus atributos: identificador, nombre, tiempos optimista, más probable y pesimista, actividades predecesoras y clave visual.
+
+**Decisiones:**
+- Se conserva la implementación original de la referencia.
+- Se utiliza `dataclass` para representar los datos.
+- Se mantiene `frozen=True` para evitar modificaciones de los atributos.
+- Se mantiene `slots=True` para limitar los atributos declarados.
+
+**Comprobaciones realizadas:**
+
+- Comando: `python tools/team_workflow.py check-step pedro 1`
+- Resultado: Entrega y dependencias coinciden con la referencia fijada.
+
+**Límites:**
+Esta entrega define únicamente la estructura de una actividad. No realiza cálculos PERT ni validaciones de dependencias; esas responsabilidades corresponden a entregas posteriores.
+
+## Entrega 02: Modelar el contrato
+
+**Archivo revisado:** `backend/app/models/contract.py`
+
+**Descripción del trabajo:**
+Se recuperó y revisó el modelo `Contract`, encargado de representar las condiciones del contrato de un proyecto. Se identificaron sus atributos: plazo máximo de ejecución (`deadline`) y penalización económica diaria (`daily_penalty`).
+
+**Decisiones:**
+- Se conserva la implementación original de la referencia.
+- Se utiliza `dataclass` para representar los datos.
+- Se mantiene `frozen=True` para evitar modificaciones de los atributos.
+- Se mantiene `slots=True` para limitar los atributos declarados.
+
+**Comprobaciones realizadas:**
+- Comando: `python tools/team_workflow.py check-step pedro 2`
+- Resultado: Entrega y dependencias coinciden con la referencia fijada.
+
+**Límites:**
+Esta entrega define únicamente la estructura de los datos del contrato. No calcula penalizaciones ni determina retrasos del proyecto.
+
+## Entrega 03: Modelar el proyecto
+
+**Archivo revisado:** `backend/app/models/project.py`
+
+**Descripción del trabajo:**
+Se recuperó y revisó el modelo `Project`, encargado de representar un proyecto completo. Se identificaron sus atributos: identificador, nombre, conjunto de actividades, contrato asociado e indicador de proyecto de demostración.
+
+**Decisiones:**
+- Se conserva la implementación original de la referencia.
+- Se reutiliza `Activity` para representar las actividades del proyecto.
+- Se reutiliza `Contract` para asociar las condiciones contractuales.
+- Se mantiene `dataclass`, `frozen=True` y `slots=True`.
+
+**Comprobaciones realizadas:**
+- Comando: `python tools/team_workflow.py check-step pedro 3`
+- Resultado: Entrega y dependencias coinciden con la referencia fijada.
+
+**Límites:**
+Esta entrega define la estructura del proyecto y sus relaciones. No realiza la validación de actividades ni los cálculos de planificación.
+
+## Entrega 04: Definir resultados de dominio
+
+**Archivo revisado:** `backend/app/models/simulation_result.py`
+
+**Descripción del trabajo:**
+
+Se recuperó y revisó el archivo que contiene las estructuras de intercambio de resultados del proyecto. Se identificaron las clases que representan los resultados de actividades, planificación, configuración de simulaciones, repeticiones, histogramas, resultados generales de Monte Carlo y pruebas estadísticas.
+
+**Decisiones:**
+- Se conserva la implementación original de la referencia.
+- Se reutiliza `Activity` para representar las actividades de la simulación.
+- Se utiliza `Literal` para limitar las distribuciones a `triangular` y `beta_pert`.
+- Se mantienen las estructuras como `dataclass`, con `frozen=True` y `slots=True`.
+
+**Comprobaciones realizadas:**
+- Comando: `python tools/team_workflow.py check-step pedro 4`
+- Resultado: Entrega y dependencias coinciden con la referencia fijada.
+
+**Límites:**
+
+Esta entrega define las estructuras para almacenar e intercambiar resultados. No ejecuta las simulaciones ni realiza por sí misma los cálculos estadísticos.
+
+## Entrega 05: Validar el grafo de actividades
+
+**Archivo revisado:** `backend/app/core/scheduling/activity_graph.py`
+
+**Descripción del trabajo:**
+
+Se recuperó y revisó la función `build_activity_graph`, encargada de construir la red de precedencias entre actividades. Se analizaron las validaciones que permiten comprobar que la estructura del grafo sea correcta.
+
+**Decisiones:**
+- Se conserva la implementación original de la referencia.
+- Se utiliza `Activity` para representar las actividades.
+- Se comprueba que el proyecto tenga al menos una actividad.
+- Se validan los identificadores únicos.
+- Se evitan las autodependencias y las predecesoras repetidas.
+- Se comprueba que todas las actividades predecesoras existan.
+
+**Comprobaciones realizadas:**
+- Comando: `python tools/team_workflow.py check-step pedro 5`
+- Resultado: Entrega y dependencias coinciden con la referencia fijada.
+
+**Límites:**
+
+Esta entrega construye y valida la estructura básica del grafo. No realiza la ordenación topológica ni el cálculo de rutas críticas.
+
+## Entrega 06: Ordenar topológicamente la red
+
+**Archivo revisado:** `backend/app/core/scheduling/topological_sort.py`
+
+**Descripción del trabajo:**
+
+Se recuperó y revisó la función `topological_sort`, que utiliza el algoritmo de Kahn para establecer un orden de ejecución de las actividades respetando sus relaciones de precedencia.
+
+**Decisiones:**
+- Se conserva la implementación original de la referencia.
+- Se utiliza `heapq` para seleccionar de forma estable las actividades disponibles.
+- Se calculan los grados de entrada de cada actividad.
+- Se construyen las relaciones entre actividades sucesoras.
+- Se detectan las predecesoras inexistentes y los ciclos de precedencias.
+
+**Comprobaciones realizadas:**
+- Comando: `python tools/team_workflow.py check-step pedro 6`
+- Resultado: Entrega y dependencias coinciden con la referencia fijada.
+
+**Límites:**
+
+Esta entrega determina el orden topológico de las actividades y detecta ciclos. No calcula las duraciones, holguras ni rutas críticas del proyecto.
