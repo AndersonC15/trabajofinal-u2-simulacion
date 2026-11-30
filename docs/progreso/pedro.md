@@ -206,3 +206,29 @@ Se recuperó y revisó el archivo de ejemplo que contiene las 17 actividades cor
 **Límites:**
 
 Este archivo proporciona los datos de ejemplo para el proyecto. No realiza cálculos PERT ni simulaciones por sí mismo.
+
+## Entrega 10: Incorporar el proyecto de 17 actividades
+
+**Archivo revisado:** `data/project.example.json`
+
+**Descripción del trabajo:**
+
+Se recuperó y revisó el archivo que configura el proyecto académico de construcción de una vivienda. Se analizaron sus datos generales, el plazo contractual de 74 días, la penalización diaria de 500 y la incorporación de las 17 actividades definidas en la entrega 09.
+
+**Decisiones:**
+- Se conserva la estructura original de la referencia.
+- Se mantiene el identificador `academic-demo`.
+- Se define el nombre y la descripción del proyecto.
+- Se conserva `is_demo` para identificarlo como ejemplo demostrativo.
+- Se establece un plazo contractual de 74 días.
+- Se establece una penalización diaria de 500.
+- Se incorporan las 17 actividades con sus duraciones y precedencias.
+- Se mantiene la actividad Q como hito de entrega con duración cero.
+
+**Comprobaciones realizadas:**
+- Comando: `python tools/team_workflow.py check-step pedro 10`
+- Resultado: Entrega y dependencias coinciden con la referencia fijada.
+
+**Límites:**
+
+Este archivo define los datos y condiciones del proyecto. No ejecuta por sí mismo los cálculos PERT ni las simulaciones.
