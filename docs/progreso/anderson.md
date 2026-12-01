@@ -93,3 +93,13 @@ externo según las cargas entregadas.
 Ambos archivos coinciden con la referencia. En la copia temporal con Anita
 01–03 pasaron las pruebas de carga, salida, descarga, retorno vacío y
 continuidad de la ruta.
+
+## Entrega 08
+
+Se incorpora Worker.tsx. Revisé cómo el recorrido se prepara por cronograma y
+cómo la pose controla orientación, animación de piernas y brazos, visibilidad
+y salida escalonada. El desplazamiento depende del tiempo de la réplica.
+
+El archivo coincide con la referencia. En la copia temporal con Anita 01–03
+pasaron las pruebas de salida de los operarios, ascenso y descenso del andamio
+y reconstrucción de la misma postura al volver al mismo instante.
