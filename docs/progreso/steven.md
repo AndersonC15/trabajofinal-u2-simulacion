@@ -13,3 +13,13 @@ Reintegré los siete esquemas HTTP. `activity_schema.py` valida duraciones, iden
 - `python -m unittest discover -s tools/tests -v` pasó 9 de 10 casos. Windows devolvió `WinError 1314` al crear el enlace simbólico, también fuera del sandbox.
 
 La verificación OpenAPI completa queda pendiente hasta integrar las rutas originales.
+
+## Entrega 02
+
+Reintegré `middleware.py`, `rate_limit.py` y `resource_limits.py`. El middleware exige JSON cuando corresponde y comprueba tanto el tamaño declarado como los bytes recibidos. Añade cabeceras de seguridad y devuelve un 500 genérico si la respuesta aún no ha empezado. El limitador usa una ventana fija por cliente, con memoria acotada por proceso. Las constantes fijan los máximos de actividades, réplicas y semilla. El cupo de CPU se incorporará con el gestor de trabajos.
+
+- `python tools/team_workflow.py restore steven 2 --reference ../ConstructSim-referencia` y `python tools/team_workflow.py check-step steven 2` confirmaron la coincidencia con la referencia.
+- Ruff `check` pasó y `format --check` confirmó 42 archivos con el formato esperado. `python -m pytest backend/tests -q -p no:cacheprovider` pasó las 6 pruebas de salud y CORS.
+- Con `python -` y `TestClient`, monté el middleware sobre una aplicación ASGI local. Comprobé que conserva el cuerpo JSON válido, aplica las cabeceras de seguridad y responde con 400, 413, 415, 429 y 500 en los casos correspondientes. Verifiqué también `Retry-After`, la exclusión de salud, el límite de clientes rastreados y que el mensaje interno de la excepción no llega a la respuesta.
+
+La conexión del middleware con la API original queda pendiente hasta la entrega 09.
