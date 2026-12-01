@@ -64,3 +64,10 @@ En cada entrega registrar archivos revisados, decisiones, comandos/resultados y 
 - Revisión: la prueba separa los valores sobre y bajo la mediana, omite empates y cuenta los cambios de signo en el orden original. Para hasta 50 observaciones sin empate usa un valor p condicional exacto; para más usa aproximación normal corregida. Si falta uno de los grupos o la varianza es nula devuelve `not_applicable`.
 - Comprobaciones: `python tools/team_workflow.py check-step yandry 9` pasó. Un primer ensayo comparó 2 y 20 rachas y falló una aserción sobre estadísticos distintos: ambos extremos están a igual distancia absoluta de la media. Corregí el caso de comparación a 2 frente a 12 rachas; el script pasó y además confirmó `not_applicable` para valores constantes y rechazo de `NaN`.
 - Límite: el contraste evalúa el orden respecto a la mediana y no sustituye pruebas de uniformidad o independencia más amplias.
+
+## Entrega 10
+
+- Archivos revisados: `backend/app/core/distributions/distribution_factory.py` y `docs/mathematical-model.md`.
+- Revisión: `DistributionFactory` selecciona las estrategias `triangular` y `beta_pert`, inyecta la instancia recibida del generador y rechaza nombres desconocidos. Leí las deducciones de LCG, inversa triangular, envolvente Beta-PERT, PERT y las hipótesis de los tres contrastes, así como los límites de Monte Carlo descritos en el documento original.
+- Comprobaciones: `python tools/team_workflow.py check-step yandry 10` pasó. Un script Python comprobó la selección de ambas estrategias, la identidad del generador inyectado y el rechazo de una distribución desconocida.
+- Límite: las pruebas analíticas y regresiones numéricas de Steven aún no están integradas en esta rama; no se declaran aprobadas. La fidelidad y las pruebas disponibles se comprueban al cierre.
