@@ -41,3 +41,14 @@ El archivo coincide con la referencia. El verificador espera Anita 03, que aport
 playbackStore y activityProgress. Reproduje ambos errores TS2307 con la entrega
 02 sola. En una copia temporal con Anita 01–03 pasaron las pruebas de pausa,
 salto de tiempo, finalización e hitos del reloj.
+
+## Entrega 03
+
+Se incorpora siteLogistics.ts. Las rutas se muestrean por distancia acumulada
+y calculan posición y giro en función del instante. Revisé los estados de
+carga, salida, descarga, retorno y retirada, y la separación de rutas del
+vehículo y los peatones.
+
+El archivo coincide con la referencia. En la copia temporal con las
+dependencias de Anita, las pruebas de logística comprobaron continuidad de
+posición y ruedas, las fases de transporte y el caso sin excavación.
