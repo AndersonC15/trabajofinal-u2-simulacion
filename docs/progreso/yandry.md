@@ -50,3 +50,10 @@ En cada entrega registrar archivos revisados, decisiones, comandos/resultados y 
 - Revisión: `validate_sample()` exige muestra finita y significancia entre 0 y 1. Chi-cuadrado exige al menos diez valores en `[0,1]`, cuenta intervalos equiprobables, calcula la suma de Pearson y obtiene el valor p de la cola Chi-cuadrado con `bins-1` grados de libertad; `rejected` compara el valor p con la significancia.
 - Comprobaciones: `python tools/team_workflow.py check-step yandry 7` pasó. Un script Python confirmó estadístico 0 y valor p 1 para diez valores equilibrados, estadístico 60 y rechazo para veinte ceros, y rechazo de una muestra de nueve valores.
 - Límite: rechazar o no la hipótesis en una muestra no certifica aleatoriedad universal; el uso de intervalos supone frecuencias esperadas apropiadas para la interpretación del contraste.
+
+## Entrega 08
+
+- Archivo revisado: `backend/app/core/validation/kolmogorov_smirnov.py`.
+- Revisión: la prueba ordena la muestra y calcula la mayor distancia bilateral entre la CDF empírica y la uniforme teórica mediante `D+` y `D-`. Usa `kstwo.sf` para el valor p y decide con la significancia indicada; exige al menos dos valores finitos en `[0,1]` mediante la validación común.
+- Comprobaciones: `python tools/team_workflow.py check-step yandry 8` pasó. Un script Python comprobó distancia `0.25` para `[0.75,0.25]`, distancia `1` y rechazo para veinte ceros, y rechazo de un valor fuera de rango.
+- Límite: el valor p supone una CDF continua conocida y parámetros no estimados con la misma muestra; el contraste no garantiza aleatoriedad universal.
