@@ -23,3 +23,13 @@ Reintegré `middleware.py`, `rate_limit.py` y `resource_limits.py`. El middlewar
 - Con `python -` y `TestClient`, monté el middleware sobre una aplicación ASGI local. Comprobé que conserva el cuerpo JSON válido, aplica las cabeceras de seguridad y responde con 400, 413, 415, 429 y 500 en los casos correspondientes. Verifiqué también `Retry-After`, la exclusión de salud, el límite de clientes rastreados y que el mensaje interno de la excepción no llega a la respuesta.
 
 La conexión del middleware con la API original queda pendiente hasta la entrega 09.
+
+## Entrega 03
+
+Reintegré `project_repository.py`, `json_project_repository.py`, `scenario_repository.py` y `project_service.py`. El servicio delega la carga en el repositorio de solo lectura, que valida el proyecto JSON y lo convierte al dominio. Los escenarios guardan configuración validada bajo un ID hexadecimal generado por el servidor. Se escriben primero a un temporal y luego se reemplaza el archivo de destino. El bloqueo es local a la instancia y el límite es de 100 escenarios.
+
+- `python tools/team_workflow.py restore steven 3 --reference ../ConstructSim-referencia` y `python tools/team_workflow.py check-step steven 3` confirmaron la coincidencia con la referencia.
+- Ruff `check` pasó y `format --check` confirmó 46 archivos con el formato esperado. `python -m pytest backend/tests -q -p no:cacheprovider` pasó las 6 pruebas de salud y CORS.
+- Con `python -` y directorios temporales, cargué el proyecto original de 17 actividades y verifiqué el plazo y la multa. Comprobé que un JSON inválido o ausente produce `ProjectDataError`. Guardé, reabrí, listé y borré un escenario. Verifiqué que se rechazan IDs inválidos, que no quedan temporales tras guardar y que no se admite un escenario 101.
+
+Las rutas HTTP de proyectos y escenarios quedan pendientes hasta la entrega 09.
