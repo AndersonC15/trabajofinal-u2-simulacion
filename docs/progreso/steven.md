@@ -33,3 +33,13 @@ Reintegré `project_repository.py`, `json_project_repository.py`, `scenario_repo
 - Con `python -` y directorios temporales, cargué el proyecto original de 17 actividades y verifiqué el plazo y la multa. Comprobé que un JSON inválido o ausente produce `ProjectDataError`. Guardé, reabrí, listé y borré un escenario. Verifiqué que se rechazan IDs inválidos, que no quedan temporales tras guardar y que no se admite un escenario 101.
 
 Las rutas HTTP de proyectos y escenarios quedan pendientes hasta la entrega 09.
+
+## Entrega 04
+
+Reintegré `descriptive.py`, `probability.py`, `penalties.py` y `criticality.py`. El resumen calcula la media en días, la varianza muestral en días cuadrados y la desviación en días. El cumplimiento incluye duraciones iguales al plazo y el intervalo de Wilson es bilateral al 95 %. La multa media usa el atraso sin redondear y el índice de criticidad cuenta todas las actividades críticas de cada cronograma, incluidos los empates.
+
+- `python tools/team_workflow.py restore steven 4 --reference ../ConstructSim-referencia` y `python tools/team_workflow.py check-step steven 4` confirmaron la coincidencia con la referencia.
+- Ruff `check` pasó y `format --check` confirmó 50 archivos con el formato esperado. `python -m pytest backend/tests -q -p no:cacheprovider` pasó las 6 pruebas de salud y CORS.
+- Con `python -` verifiqué que las duraciones de 1, 2, 5 y 8 días tienen media 4 y varianza muestral 10. Con plazo de 5 días y 10 USD por día de atraso, obtuve 0,75 de cumplimiento y una multa media de 7,50 USD. También comprobé el intervalo de Wilson, muestras constantes e inválidas, criticidad con empates y rechazo de cronogramas de redes distintas.
+
+Los cuantiles del agregado y la ejecución de réplicas quedan pendientes hasta la entrega 05.
