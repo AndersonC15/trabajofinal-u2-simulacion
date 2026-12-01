@@ -15,3 +15,10 @@ En cada entrega registrar archivos revisados, decisiones, comandos/resultados y 
 - Revisión: `LCG` valida una semilla entera de 32 bits, actualiza el estado con `(1664525 * estado + 1013904223) % 2**32` y entrega el cociente entre el estado nuevo y `2**32`. Dos instancias con la misma semilla reproducen la secuencia y mantienen estados independientes.
 - Comprobaciones: `python tools/team_workflow.py check-step yandry 2` confirmó la referencia y la dependencia 01. Un script Python ejecutado por entrada estándar comprobó la primera recurrencia, `get_state()`, seis valores reproducibles y el rechazo de la semilla `-1`; todas las aserciones pasaron.
 - Límite: es un generador seudoaleatorio académico, no una fuente criptográfica ni una prueba de aleatoriedad por sí mismo.
+
+## Entrega 03
+
+- Archivo revisado: `backend/app/core/distributions/inverse_transform.py`.
+- Revisión: la inversa triangular usa la raíz del tramo ascendente hasta `(m-a)/(b-a)` y la del descendente después. La CDF aplica los tramos correspondientes; se validan parámetros finitos y ordenados. `_root_product` evita desbordamiento o pérdida del producto intermedio en escalas extremas.
+- Comprobaciones: `python tools/team_workflow.py check-step yandry 3` pasó. Un script Python comprobó `CDF(inversa(u)) ≈ u` para siete valores de `u` en cuatro configuraciones, incluidos modos en ambos extremos y escala `1e-200`; también comprobó el caso constante. Todas las aserciones pasaron.
+- Límite: son funciones de transformación y CDF; todavía no componen una estrategia que consuma el generador.
