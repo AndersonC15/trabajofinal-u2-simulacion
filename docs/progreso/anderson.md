@@ -1,5 +1,31 @@
 # Bitácora de Anderson
 
-Todavía no se han registrado entregas personales.
+## Entrega 01
 
-En cada entrega registrar archivos revisados, decisiones, comandos/resultados y límites reales.
+Se reintegraron dos archivos de la referencia congelada
+b9724b2b0f6d336746963fba974b21c93ec63707.
+
+- VisualModelAdapter.ts define las operaciones update, reset y dispose. Consume
+  VisualSimulationState como tipo y deja la implementación a cada modelo visual.
+- SceneErrorBoundary.tsx renderiza sus hijos mientras funcionan. Si captura un
+  error de renderizado, cambia a una alerta accesible con role="alert". En la
+  referencia, ScenePanel envuelve la escena dentro del límite y el resto del
+  tablero queda fuera de ese subárbol.
+
+### Comprobaciones
+
+- check-step anderson 1 y verify-partial confirmaron los hashes del manifiesto.
+- Con Node 24.15.0, pasaron npm ci --ignore-scripts, npm run lint, npm run
+  format:check, npm run typecheck y npm run build. Vitest se ejecutó con
+  --passWithNoTests. En esta base todavía no hay archivos de pruebas frontend.
+- Una comprobación puntual con React y jsdom confirmó que se muestra el hijo
+  sano. Al provocar un error de renderizado, apareció el texto esperado en
+  role="alert" y siguió visible la navegación colocada fuera del límite.
+- python -m unittest discover -s tools/tests -v ejecutó diez pruebas. Pasaron
+  nueve. La prueba de enlaces simbólicos se detuvo con WinError 1314 por falta
+  de privilegios de Windows para crear el enlace, también al repetirla fuera
+  del aislamiento.
+
+La prueba puntual ejercita el límite de React en el DOM. La verificación del
+tablero integrado y de WebGL queda para cuando esté disponible la escena
+completa. La entrega 02 requiere que Anita 03 esté integrada en develop.
