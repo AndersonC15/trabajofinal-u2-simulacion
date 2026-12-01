@@ -54,3 +54,32 @@ La segunda entrega superó todas las validaciones ejecutadas y se comprobó el f
 **Límites:**
 
 Se revisó el código y se ejecutaron pruebas automatizadas. No se documenta una prueba de integración real contra un backend en ejecución.
+
+## Entrega 03: Coordinar estado y simulaciones
+
+**Archivos incorporados y revisados:**
+- `frontend/src/store/playbackStore.ts`
+- `frontend/src/utils/activityProgress.ts`
+- `frontend/src/services/simulationActions.ts`
+- `frontend/src/store/workspaceStore.ts`
+- `frontend/tests/playback.test.ts`
+
+**Actividades realizadas:**
+
+Incorporamos y revisamos los archivos encargados de administrar el estado de las simulaciones y su reproducción visual. Implementamos la gestión del tiempo, la reproducción, pausa, reinicio y velocidad de ejecución. También revisamos el cálculo del progreso de las actividades, la ejecución y cancelación de simulaciones, y la administración de la configuración y los resultados mediante Zustand.
+
+**Validaciones ejecutadas:**
+- `python tools/team_workflow.py check-step anita 3`: correcto.
+- `npm test`: 36 pruebas aprobadas.
+- `npm run lint`: sin errores.
+- `npm run format:check`: formato correcto.
+- `npm run typecheck`: sin errores.
+- `npm run build`: compilación exitosa.
+
+**Resultado:**
+
+La tercera entrega superó todas las validaciones ejecutadas. Las pruebas automatizadas comprobaron el comportamiento de la reproducción, el control del tiempo, el progreso de las actividades y las restricciones del modo demostración.
+
+**Límites:**
+
+Se verificó el funcionamiento mediante pruebas automatizadas y compilación del frontend. No se documenta una prueba de integración completa de las simulaciones contra un backend en ejecución.
