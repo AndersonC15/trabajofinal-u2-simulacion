@@ -114,3 +114,15 @@ se reproduce se usa render continuo y al pausar se renderiza bajo demanda.
 Ambos archivos coinciden con la referencia y TypeScript compiló en la copia
 temporal con Anita 01–03. Falta verificar la escena montada en el tablero y
 renderizada con WebGL.
+
+## Entrega 10
+
+Se incorporan las pruebas de logística, la guía 3D y el registro de recursos.
+Los tres archivos coinciden con la referencia. El verificador sigue esperando
+Anita 01 y el esquema de resultados que usa la prueba.
+
+En una copia temporal con los archivos de Anita 01–03, las suites de logística
+y reproducción aprobaron 22 pruebas. Al ejecutar todo Vitest aprobaron 49
+pruebas y también pasó la compilación. Los archivos de Anita se usaron en esa
+copia de pruebas. La rama personal contiene los archivos de Anderson y sigue
+pendiente de integrar esas dependencias y verificar el tablero con WebGL.
