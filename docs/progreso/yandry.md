@@ -36,3 +36,10 @@ En cada entrega registrar archivos revisados, decisiones, comandos/resultados y 
 - Revisión: `beta_parameters()` deriva `alpha` y `beta` a partir de los tres tiempos. Calcula la densidad Beta en logaritmos y usa su máximo en `(alpha-1)/(alpha+beta-2)` como envolvente de una propuesta uniforme, con margen `1e-12`. `sample_beta_pert()` propone pares uniformes y acepta según la razón de densidades; tiene límite de 10000 propuestas.
 - Comprobaciones: `python tools/team_workflow.py check-step yandry 5` pasó. Un script Python comprobó que la envolvente cubre 1001 puntos de una malla en tres configuraciones, incluidos modos extremos, y que una duración constante no se trata como densidad continua; todas las aserciones pasaron.
 - Límite: la malla es una comprobación numérica, no una demostración exhaustiva; la estrategia de consumo se incorpora en la entrega 06.
+
+## Entrega 06
+
+- Archivo revisado: `backend/app/core/distributions/beta_pert_strategy.py`.
+- Revisión: `BetaPertStrategy` implementa el contrato de estrategia y delega a `sample_beta_pert()` con el generador inyectado. Cada propuesta consume dos uniformes: uno para la duración candidata y otro para aceptación. La duración constante retorna sin consumir valores.
+- Comprobaciones: `python tools/team_workflow.py check-step yandry 6` pasó con `pedro:04` integrado. Un script Python obtuvo diez muestras reproducibles y dentro de `[1,5]` con la misma semilla; contó 22 propuestas para diez aceptaciones y cero consumos para el caso constante.
+- Límite: este ensayo comprueba reproducción, rango y consumo; las pruebas estadísticas de la secuencia se incorporan en las entregas siguientes.
