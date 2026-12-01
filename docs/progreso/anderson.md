@@ -103,3 +103,14 @@ y salida escalonada. El desplazamiento depende del tiempo de la réplica.
 El archivo coincide con la referencia. En la copia temporal con Anita 01–03
 pasaron las pruebas de salida de los operarios, ascenso y descenso del andamio
 y reconstrucción de la misma postura al volver al mismo instante.
+
+## Entrega 09
+
+Se incorporan ConstructionScene.tsx e InfrastructureScene.tsx. Revisé la
+composición de cámara, iluminación, terreno, vivienda, maquinaria y operarios,
+y cómo el reloj invalida el Canvas al pausar o saltar en el tiempo. Mientras
+se reproduce se usa render continuo y al pausar se renderiza bajo demanda.
+
+Ambos archivos coinciden con la referencia y TypeScript compiló en la copia
+temporal con Anita 01–03. Falta verificar la escena montada en el tablero y
+renderizada con WebGL.
