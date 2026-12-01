@@ -83,3 +83,13 @@ excavación y cimentación. Acopio y señalización se retiran al finalizar.
 Ambos archivos coinciden con la referencia. En la copia temporal con Anita
 01–03 pasaron las pruebas que comprueban la espera de la excavadora y que el
 avance del suelo se mantiene durante el transporte y la descarga.
+
+## Entrega 07
+
+Se incorporan Truck.tsx y SiteAccess.tsx. Revisé cómo la pose controla las
+ruedas, la caja y la compuerta, y cómo el acceso representa la vía y el acopio
+externo según las cargas entregadas.
+
+Ambos archivos coinciden con la referencia. En la copia temporal con Anita
+01–03 pasaron las pruebas de carga, salida, descarga, retorno vacío y
+continuidad de la ruta.
