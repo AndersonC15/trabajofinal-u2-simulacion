@@ -52,3 +52,13 @@ vehículo y los peatones.
 El archivo coincide con la referencia. En la copia temporal con las
 dependencias de Anita, las pruebas de logística comprobaron continuidad de
 posición y ruedas, las fases de transporte y el caso sin excavación.
+
+## Entrega 04
+
+Se incorpora primitives.tsx. Revisé las cajas y vigas compartidas, la rotación
+de una viga entre dos puntos y el plano de recorte de ProgressGroup. El grupo
+revela las mallas por avance y mantiene sus dimensiones.
+
+El archivo coincide con la referencia y TypeScript compiló en la copia
+temporal con Anita 01–03. La comprobación visual de los materiales y los
+recortes corresponde al tablero con WebGL.
