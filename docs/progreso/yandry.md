@@ -29,3 +29,10 @@ En cada entrega registrar archivos revisados, decisiones, comandos/resultados y 
 - Revisión: `DistributionStrategy` recibe un `RandomGenerator` inyectado y define `sample()`. `TriangularStrategy` valida las duraciones; si son constantes devuelve el valor sin consumir el generador, y en otro caso aplica la inversa triangular al siguiente uniforme.
 - Comprobaciones: `python tools/team_workflow.py check-step yandry 4` pasó. Un script Python confirmó que `sample(3,3,3)` deja intacto el estado LCG y que una muestra variable coincide con `inverse_triangular()` usando el primer uniforme; ambas aserciones pasaron.
 - Límite: esta estrategia solo cubre la distribución triangular, no Beta-PERT.
+
+## Entrega 05
+
+- Archivo revisado: `backend/app/core/distributions/acceptance_rejection.py`.
+- Revisión: `beta_parameters()` deriva `alpha` y `beta` a partir de los tres tiempos. Calcula la densidad Beta en logaritmos y usa su máximo en `(alpha-1)/(alpha+beta-2)` como envolvente de una propuesta uniforme, con margen `1e-12`. `sample_beta_pert()` propone pares uniformes y acepta según la razón de densidades; tiene límite de 10000 propuestas.
+- Comprobaciones: `python tools/team_workflow.py check-step yandry 5` pasó. Un script Python comprobó que la envolvente cubre 1001 puntos de una malla en tres configuraciones, incluidos modos extremos, y que una duración constante no se trata como densidad continua; todas las aserciones pasaron.
+- Límite: la malla es una comprobación numérica, no una demostración exhaustiva; la estrategia de consumo se incorpora en la entrega 06.
