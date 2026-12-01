@@ -57,3 +57,10 @@ En cada entrega registrar archivos revisados, decisiones, comandos/resultados y 
 - Revisión: la prueba ordena la muestra y calcula la mayor distancia bilateral entre la CDF empírica y la uniforme teórica mediante `D+` y `D-`. Usa `kstwo.sf` para el valor p y decide con la significancia indicada; exige al menos dos valores finitos en `[0,1]` mediante la validación común.
 - Comprobaciones: `python tools/team_workflow.py check-step yandry 8` pasó. Un script Python comprobó distancia `0.25` para `[0.75,0.25]`, distancia `1` y rechazo para veinte ceros, y rechazo de un valor fuera de rango.
 - Límite: el valor p supone una CDF continua conocida y parámetros no estimados con la misma muestra; el contraste no garantiza aleatoriedad universal.
+
+## Entrega 09
+
+- Archivo revisado: `backend/app/core/validation/runs_test.py`.
+- Revisión: la prueba separa los valores sobre y bajo la mediana, omite empates y cuenta los cambios de signo en el orden original. Para hasta 50 observaciones sin empate usa un valor p condicional exacto; para más usa aproximación normal corregida. Si falta uno de los grupos o la varianza es nula devuelve `not_applicable`.
+- Comprobaciones: `python tools/team_workflow.py check-step yandry 9` pasó. Un primer ensayo comparó 2 y 20 rachas y falló una aserción sobre estadísticos distintos: ambos extremos están a igual distancia absoluta de la media. Corregí el caso de comparación a 2 frente a 12 rachas; el script pasó y además confirmó `not_applicable` para valores constantes y rechazo de `NaN`.
+- Límite: el contraste evalúa el orden respecto a la mediana y no sustituye pruebas de uniformidad o independencia más amplias.
