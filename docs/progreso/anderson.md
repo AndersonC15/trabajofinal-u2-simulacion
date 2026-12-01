@@ -62,3 +62,14 @@ revela las mallas por avance y mantiene sus dimensiones.
 El archivo coincide con la referencia y TypeScript compiló en la copia
 temporal con Anita 01–03. La comprobación visual de los materiales y los
 recortes corresponde al tablero con WebGL.
+
+## Entrega 05
+
+Se incorpora House.tsx. Revisé la cimentación, columnas, vigas, fachadas,
+cubierta y acabados organizados por actividad. Las paredes comparten las
+aberturas entre ladrillo, enlucido y pintura. Los paneles usan ladrillos
+instanciados.
+
+El archivo coincide con la referencia y TypeScript compiló en la copia
+temporal con Anita 01–03. Queda pendiente observar las etapas de la vivienda
+en el tablero integrado.
