@@ -8,3 +8,10 @@ En cada entrega registrar archivos revisados, decisiones, comandos/resultados y 
 - Revisión: `RandomGenerator` define `random()` para consumir un uniforme en `[0, 1)` y `get_state()` para recuperar el estado. Es una interfaz abstracta; cada ejecución debe recibir su propia instancia y configuración, sin un generador Singleton compartido.
 - Comprobaciones: `python tools/team_workflow.py check-step yandry 1` confirmó archivo y dependencias contra la referencia; `python -m py_compile backend/app/core/random/random_generator.py` terminó sin errores.
 - Límite: esta entrega solo define el contrato; todavía no genera valores ni demuestra propiedades estadísticas.
+
+## Entrega 02
+
+- Archivo revisado: `backend/app/core/random/lcg.py`.
+- Revisión: `LCG` valida una semilla entera de 32 bits, actualiza el estado con `(1664525 * estado + 1013904223) % 2**32` y entrega el cociente entre el estado nuevo y `2**32`. Dos instancias con la misma semilla reproducen la secuencia y mantienen estados independientes.
+- Comprobaciones: `python tools/team_workflow.py check-step yandry 2` confirmó la referencia y la dependencia 01. Un script Python ejecutado por entrada estándar comprobó la primera recurrencia, `get_state()`, seis valores reproducibles y el rechazo de la semilla `-1`; todas las aserciones pasaron.
+- Límite: es un generador seudoaleatorio académico, no una fuente criptográfica ni una prueba de aleatoriedad por sí mismo.
