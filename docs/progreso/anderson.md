@@ -29,3 +29,15 @@ b9724b2b0f6d336746963fba974b21c93ec63707.
 La prueba puntual ejercita el límite de React en el DOM. La verificación del
 tablero integrado y de WebGL queda para cuando esté disponible la escena
 completa. La entrega 02 requiere que Anita 03 esté integrada en develop.
+
+## Entrega 02
+
+Se incorpora constructionState.ts como borrador. Calcula el progreso a partir
+del cronograma y el día seleccionado. Promedia las actividades de una misma
+clave visual y da una vista previa cuando no hay cronograma. La postura del
+brazo se obtiene por interpolación y cinemática inversa a partir del progreso.
+
+El archivo coincide con la referencia. El verificador espera Anita 03, que aporta
+playbackStore y activityProgress. Reproduje ambos errores TS2307 con la entrega
+02 sola. En una copia temporal con Anita 01–03 pasaron las pruebas de pausa,
+salto de tiempo, finalización e hitos del reloj.
