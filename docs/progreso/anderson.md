@@ -73,3 +73,13 @@ instanciados.
 El archivo coincide con la referencia y TypeScript compiló en la copia
 temporal con Anita 01–03. Queda pendiente observar las etapas de la vivienda
 en el tablero integrado.
+
+## Entrega 06
+
+Se incorporan Excavator.tsx y ExcavationTerrain.tsx. Revisé cómo la excavadora
+lee la fase de acarreo y cómo la altura del terreno responde a los avances de
+excavación y cimentación. Acopio y señalización se retiran al finalizar.
+
+Ambos archivos coinciden con la referencia. En la copia temporal con Anita
+01–03 pasaron las pruebas que comprueban la espera de la excavadora y que el
+avance del suelo se mantiene durante el transporte y la descarga.
