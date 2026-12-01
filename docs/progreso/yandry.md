@@ -22,3 +22,10 @@ En cada entrega registrar archivos revisados, decisiones, comandos/resultados y 
 - Revisión: la inversa triangular usa la raíz del tramo ascendente hasta `(m-a)/(b-a)` y la del descendente después. La CDF aplica los tramos correspondientes; se validan parámetros finitos y ordenados. `_root_product` evita desbordamiento o pérdida del producto intermedio en escalas extremas.
 - Comprobaciones: `python tools/team_workflow.py check-step yandry 3` pasó. Un script Python comprobó `CDF(inversa(u)) ≈ u` para siete valores de `u` en cuatro configuraciones, incluidos modos en ambos extremos y escala `1e-200`; también comprobó el caso constante. Todas las aserciones pasaron.
 - Límite: son funciones de transformación y CDF; todavía no componen una estrategia que consuma el generador.
+
+## Entrega 04
+
+- Archivos revisados: `backend/app/core/distributions/distribution_strategy.py` y `triangular_strategy.py`.
+- Revisión: `DistributionStrategy` recibe un `RandomGenerator` inyectado y define `sample()`. `TriangularStrategy` valida las duraciones; si son constantes devuelve el valor sin consumir el generador, y en otro caso aplica la inversa triangular al siguiente uniforme.
+- Comprobaciones: `python tools/team_workflow.py check-step yandry 4` pasó. Un script Python confirmó que `sample(3,3,3)` deja intacto el estado LCG y que una muestra variable coincide con `inverse_triangular()` usando el primer uniforme; ambas aserciones pasaron.
+- Límite: esta estrategia solo cubre la distribución triangular, no Beta-PERT.
