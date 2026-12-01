@@ -43,3 +43,10 @@ En cada entrega registrar archivos revisados, decisiones, comandos/resultados y 
 - Revisión: `BetaPertStrategy` implementa el contrato de estrategia y delega a `sample_beta_pert()` con el generador inyectado. Cada propuesta consume dos uniformes: uno para la duración candidata y otro para aceptación. La duración constante retorna sin consumir valores.
 - Comprobaciones: `python tools/team_workflow.py check-step yandry 6` pasó con `pedro:04` integrado. Un script Python obtuvo diez muestras reproducibles y dentro de `[1,5]` con la misma semilla; contó 22 propuestas para diez aceptaciones y cero consumos para el caso constante.
 - Límite: este ensayo comprueba reproducción, rango y consumo; las pruebas estadísticas de la secuencia se incorporan en las entregas siguientes.
+
+## Entrega 07
+
+- Archivos revisados: `backend/app/core/validation/chi_square.py` y `common.py`.
+- Revisión: `validate_sample()` exige muestra finita y significancia entre 0 y 1. Chi-cuadrado exige al menos diez valores en `[0,1]`, cuenta intervalos equiprobables, calcula la suma de Pearson y obtiene el valor p de la cola Chi-cuadrado con `bins-1` grados de libertad; `rejected` compara el valor p con la significancia.
+- Comprobaciones: `python tools/team_workflow.py check-step yandry 7` pasó. Un script Python confirmó estadístico 0 y valor p 1 para diez valores equilibrados, estadístico 60 y rechazo para veinte ceros, y rechazo de una muestra de nueve valores.
+- Límite: rechazar o no la hipótesis en una muestra no certifica aleatoriedad universal; el uso de intervalos supone frecuencias esperadas apropiadas para la interpretación del contraste.
