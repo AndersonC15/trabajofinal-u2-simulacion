@@ -83,3 +83,35 @@ La tercera entrega superó todas las validaciones ejecutadas. Las pruebas automa
 **Límites:**
 
 Se verificó el funcionamiento mediante pruebas automatizadas y compilación del frontend. No se documenta una prueba de integración completa de las simulaciones contra un backend en ejecución.
+
+## Entrega 04: Representar métricas y gráficos
+
+**Archivos incorporados y revisados:**
+- `frontend/src/charts/DurationHistogram.tsx`
+- `frontend/src/charts/PertDiagram.tsx`
+- `frontend/src/components/ui/CalculatedRiskCharts.tsx`
+- `frontend/src/components/ui/EmptyState.tsx`
+- `frontend/src/components/ui/MetricCards.tsx`
+- `frontend/src/components/ui/PendingFeature.tsx`
+- `frontend/src/components/ui/PhaseStrip.tsx`
+- `frontend/src/components/ui/RiskCharts.tsx`
+
+**Actividades realizadas:**
+
+Incorporamos y revisamos los componentes encargados de representar las métricas y los gráficos del proyecto. Analizamos la visualización del histograma de duración y el diagrama PERT, así como las gráficas estadísticas relacionadas con la probabilidad de cumplimiento y el riesgo de retraso. También revisamos las tarjetas de métricas, la navegación por las fases de construcción, los estados vacíos y los avisos de funcionalidades pendientes.
+
+**Validaciones ejecutadas:**
+- `python tools/team_workflow.py check-step anita 4`: correcto.
+- `npm test`: 36 pruebas aprobadas.
+- `npm run lint`: sin errores.
+- `npm run format:check`: formato correcto.
+- `npm run typecheck`: sin errores.
+- `npm run build`: compilación exitosa.
+
+**Resultado:**
+
+La cuarta entrega superó todas las validaciones ejecutadas. Se comprobó que el frontend mantiene sus pruebas automatizadas, cumple las reglas de calidad y formato, y genera correctamente la compilación de producción.
+
+**Límites:**
+
+Se revisó el código de los componentes y se ejecutaron las pruebas automatizadas existentes. No se documenta una validación visual completa de todos los gráficos con resultados provenientes de una simulación real contra el backend en ejecución.
