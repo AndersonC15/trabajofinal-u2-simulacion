@@ -114,4 +114,28 @@ La cuarta entrega superó todas las validaciones ejecutadas. Se comprobó que el
 
 **Límites:**
 
-Se revisó el código de los componentes y se ejecutaron las pruebas automatizadas existentes. No se documenta una validación visual completa de todos los gráficos con resultados provenientes de una simulación real contra el backend en ejecución.
+Se revisó el código de los componentes y se ejecutaron las pruebas automatizadas existentes. No se documenta una validación visual completa de todos los gráficos con resultados provenientes de una simulación real contra el backend en ejecución.## Entrega 05: Integrar controles del recorrido
+
+**Archivos incorporados y revisados:**
+- `frontend/src/components/ui/PlaybackControls.tsx`
+- `frontend/src/components/ui/ScenePanel.tsx`
+
+**Actividades realizadas:**
+
+Incorporamos y revisamos los controles de reproducción de la simulación y el panel de la escena de construcción. Analizamos las funciones para reproducir, pausar, reiniciar, avanzar cinco días, modificar la velocidad y desplazarse por la línea de tiempo. También revisamos la presentación del avance de la obra, las fases, el plazo pactado, el estado de la volqueta y del personal, los accesos rápidos a momentos relevantes y la carga diferida de la escena 3D.
+
+**Validaciones ejecutadas:**
+- `python tools/team_workflow.py check-step anita 5`: correcto.
+- `npm test`: 49 pruebas aprobadas en 5 archivos.
+- `npm run lint`: sin errores.
+- `npm run format:check`: formato correcto.
+- `npm run typecheck`: sin errores.
+- `npm run build`: compilación exitosa.
+
+**Resultado:**
+
+La quinta entrega superó las validaciones automatizadas ejecutadas. Los componentes de control del recorrido y del panel de escena quedaron incorporados y el frontend compiló correctamente para producción.
+
+**Límites:**
+
+Se revisó el código y se ejecutaron las pruebas automatizadas y validaciones de calidad. No se documenta una prueba visual manual completa de la escena 3D ni una validación de integración con una simulación real conectada al backend.
