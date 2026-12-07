@@ -139,3 +139,33 @@ La quinta entrega superó las validaciones automatizadas ejecutadas. Los compone
 **Límites:**
 
 Se revisó el código y se ejecutaron las pruebas automatizadas y validaciones de calidad. No se documenta una prueba visual manual completa de la escena 3D ni una validación de integración con una simulación real conectada al backend.
+
+## Entrega 06: Incorporar tablero y resultados
+
+**Archivos incorporados y revisados:**
+- `frontend/src/components/layout/AppLayout.tsx`
+- `frontend/src/pages/DashboardPage.tsx`
+- `frontend/src/pages/HomePage.tsx`
+- `frontend/src/pages/PertPage.tsx`
+- `frontend/src/pages/ResultsPage.tsx`
+- `frontend/src/pages/SimulationPage.tsx`
+
+**Actividades realizadas:**
+
+Incorporamos y revisamos la estructura principal de navegacion del frontend, el tablero general y las paginas de actividades PERT, simulacion y resultados. Analizamos la carga del proyecto predeterminado, los controles para ejecutar y cancelar simulaciones, la representacion de metricas y estadisticas, el analisis de actividades y la comparacion de resultados de simulacion.
+
+**Validaciones ejecutadas:**
+- `python tools/team_workflow.py check-step anita 6`: correcto.
+- `npm test`: 49 pruebas aprobadas en 5 archivos.
+- `npm run lint`: sin errores.
+- `npm run format:check`: formato correcto.
+- `npm run typecheck`: sin errores.
+- `npm run build`: compilacion exitosa.
+
+**Resultado:**
+
+La sexta entrega supero todas las validaciones ejecutadas. Los componentes del tablero, navegacion y paginas de resultados quedaron incorporados y el frontend compilo correctamente para produccion.
+
+**Limites:**
+
+Se reviso el codigo y se ejecutaron las pruebas automatizadas y validaciones de calidad. No se documenta una prueba completa de integracion de las simulaciones contra un backend en ejecucion.
