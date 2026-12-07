@@ -43,3 +43,55 @@ Reintegré `descriptive.py`, `probability.py`, `penalties.py` y `criticality.py`
 - Con `python -` verifiqué que las duraciones de 1, 2, 5 y 8 días tienen media 4 y varianza muestral 10. Con plazo de 5 días y 10 USD por día de atraso, obtuve 0,75 de cumplimiento y una multa media de 7,50 USD. También comprobé el intervalo de Wilson, muestras constantes e inválidas, criticidad con empates y rechazo de cronogramas de redes distintas.
 
 Los cuantiles del agregado y la ejecución de réplicas quedan pendientes hasta la entrega 05.
+
+## Entrega 05
+
+Reintegré `replication.py` y `monte_carlo.py`. La réplica consume una muestra por actividad en orden y aplica el planificador a las duraciones obtenidas. El replay reproduce el flujo desde la semilla hasta el índice solicitado. Monte Carlo acumula duraciones, riesgo, criticidad, histograma, CDF y percentiles P05/P50/P90/P95. El progreso se informa cada 500 réplicas y al terminar.
+
+- `python tools/team_workflow.py restore steven 5 --reference ../ConstructSim-referencia` y `python tools/team_workflow.py check-step steven 5` confirmaron la coincidencia con la referencia y las dependencias de Pedro 08 y Yandry 10.
+- Ruff `check` y `format --check` pasaron con 64 archivos formateados. `python -m pytest backend/tests -q -p no:cacheprovider` pasó las 6 pruebas de salud y CORS.
+- Con `python -` ejecuté 501 réplicas para cada distribución en el proyecto de 17 actividades. Verifiqué reproducibilidad, cambio de semilla, replay en los índices 0 y 20, progreso 0/500/501, histograma, percentiles, igualdad entre CDF en el plazo y probabilidad de cumplimiento, y rechazo de índices y conteos inválidos.
+
+## Entrega 06
+
+Reintegré `simulation_facade.py` y `validation_service.py`. La fachada inyecta el planificador y crea una estrategia con un LCG nuevo por ejecución. El servicio estadístico usa muestras reales, transforma Triangular y Beta-PERT por su CDF para las pruebas de ajuste y aplica la prueba de rachas a la serie de duraciones. Para una distribución constante marca las tres pruebas como no aplicables.
+
+- `python tools/team_workflow.py restore steven 6 --reference ../ConstructSim-referencia` y `python tools/team_workflow.py check-step steven 6` confirmaron los dos archivos.
+- Ruff `check` y `format --check` pasaron con 66 archivos formateados. `python -m pytest backend/tests -q -p no:cacheprovider` pasó las 6 pruebas de salud y CORS.
+- Con `python -` confirmé que PERT, réplica y Monte Carlo comparten resultados coherentes y que una ejecución intercalada con otra semilla no cambia el resultado reproducible. Validé las ramas uniforme, Triangular, Beta-PERT y constante. Contrasté media y varianza uniforme con el LCG y la biblioteca estándar, y comprobé los estados de las pruebas y los límites de las muestras.
+
+## Entrega 07
+
+Reintegré `controllers/dependencies.py` y `services/job_manager.py`. Las dependencias componen PERT, la fachada y el acceso al proyecto de ejemplo. El gestor admite un trabajo activo y uno en espera. El proceso hijo creado con `spawn` informa progreso y resultado por un canal. El gestor cancela o termina el proceso por timeout y conserva una cantidad acotada de trabajos finalizados.
+
+- `python tools/team_workflow.py restore steven 7 --reference ../ConstructSim-referencia` y `python tools/team_workflow.py check-step steven 7` confirmaron los dos archivos.
+- Ruff `check` y `format --check` pasaron con 68 archivos formateados. `python -m pytest backend/tests -q -p no:cacheprovider` pasó las 6 pruebas de salud y CORS.
+- Con un script temporal ejecutado en Windows con Python 3.14, comprobé 60 réplicas en un proceso real, progreso final, capacidad de la cola, cancelación en espera y en ejecución, y cierre del proceso después de cancelar o exceder el timeout. También comprobé el acceso al proyecto de 17 actividades y la construcción de fachadas independientes.
+
+## Entrega 08
+
+Reintegré `report_service.py`. El PDF usa la configuración y el resultado de la misma ejecución. Incluye métricas de riesgo, histograma, CDF, criticidad y el desarrollo de ambos tramos de la inversa triangular. Conserva los decimales de entrada y representa probabilidades pequeñas sin convertirlas en cero ni en certeza.
+
+- `python tools/team_workflow.py restore steven 8 --reference ../ConstructSim-referencia` y `python tools/team_workflow.py check-step steven 8` confirmaron la coincidencia con la referencia.
+- Ruff `check` y `format --check` pasaron con 69 archivos formateados. `python -m pytest backend/tests -q -p no:cacheprovider` pasó las 6 pruebas de salud y CORS.
+- Con `python -` generé un PDF desde 1000 réplicas reales. Verifiqué los dos despejes de la inversa, el plazo y las tres duraciones con sus decimales originales, y el formato de probabilidades extremas. Rendericé con `pdftoppm` e inspeccioné las cuatro páginas A4, incluidos los gráficos y la tabla de 17 actividades.
+
+## Entrega 09
+
+Reintegré los seis controladores originales de PERT, proyectos, informes, escenarios, simulaciones y validación. `app/main.py` conecta las rutas bajo `/api/v1`, inicializa trabajos y escenarios en el ciclo de vida de FastAPI y aplica CORS, límites y errores públicos. Incorporé los cuatro scripts de exportación de contratos, smoke HTTP, servidor efímero E2E y benchmark.
+
+- `python tools/team_workflow.py restore steven 9 --reference ../ConstructSim-referencia` y `python tools/team_workflow.py check-step steven 9` confirmaron los 11 archivos originales y la dependencia de Pedro 10.
+- Ruff `check` y `format --check` pasaron con 79 archivos formateados. `python -m pytest backend/tests -q -p no:cacheprovider` pasó las 6 pruebas de salud y CORS.
+- `python scripts/export_contracts.py --check` verificó los 7 contratos congelados.
+- `python scripts/smoke_backend.py` arrancó Uvicorn en loopback y verificó salud, OpenAPI, CORS, el proyecto de 17 actividades, un trabajo de 1000 réplicas, la descarga PDF y el guardado, lectura y borrado de un escenario JSON temporal.
+
+## Entrega 10
+
+Reintegré el workflow de CI, las pruebas originales de integración, seguridad, matemática, contratos e informes, y la documentación con ejemplos e imágenes. Los ejemplos históricos se conservaron como referencia. Las verificaciones de esta entrega se ejecutaron de nuevo en el clon del equipo.
+
+- `python tools/team_workflow.py restore steven 10 --reference ../ConstructSim-referencia` y `python tools/team_workflow.py check-step steven 10` confirmaron los 31 archivos originales. `python tools/team_workflow.py verify-partial` confirmó 44 de las 50 entregas del equipo, incluidas las diez de Steven.
+- `python -m pytest backend/tests -q -p no:cacheprovider` pasó las 99 pruebas en 12,42 s con Python 3.14.2 en Windows, fuera del sandbox para permitir los procesos de prueba. Los casos incluyen jobs reales, PDF, escenarios JSON y regresiones numéricas.
+- Ruff `check` y `format --check` pasaron con 87 archivos formateados. `python scripts/export_contracts.py --check` verificó 7 contratos y `python scripts/smoke_backend.py` repitió el flujo HTTP real de simulación, PDF y escenarios.
+- `python -m bandit -r backend/app -q` terminó con código 0. `python -m pip_audit --strict --require-hashes --disable-pip -r backend/requirements-dev.txt --progress-spinner off` terminó con código 0 y sin vulnerabilidades conocidas, usando una caché de trabajo.
+- `python scripts/benchmark_backend.py --deadline 74` ejecutó 50.000 réplicas por distribución. Triangular obtuvo 72,94514028 días de media y 60,188 % de cumplimiento en 4,934 s de núcleo. Beta-PERT obtuvo 69,71619549 días y 86,116 % en 10,605 s. Son mediciones locales del núcleo en el caso académico.
+- `python -m unittest discover -s tools/tests -v` pasó 9 de 10 casos localmente. Windows volvió a impedir la creación del enlace simbólico con `WinError 1314`.
