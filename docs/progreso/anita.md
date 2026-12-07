@@ -213,3 +213,23 @@ Se reviso el codigo y se ejecutaron las pruebas automatizadas y validaciones de 
 - `npm run build`: compilacion exitosa.
 
 **Estado:** Entrega validada y lista para preparar el commit.
+
+## Entrega 09: Descargar PDF y resultados JSON
+
+**Archivo incorporado:** `frontend/src/pages/ReportPage.tsx`
+
+**Trabajo realizado:**
+- Se incorporo la pagina de informe del proyecto.
+- Se implemento la descarga del informe PDF desde el servidor.
+- Se implemento la descarga de resultados y configuracion en formato JSON.
+- Se muestran datos de la simulacion y el contenido del informe.
+- Se agregaron mensajes de estado y manejo de errores durante la descarga.
+
+**Validaciones ejecutadas:**
+- `npm test`: 49 pruebas aprobadas.
+- `npm run lint`: correcto.
+- `npm run format:check`: correcto.
+- `npm run typecheck`: correcto.
+- `npm run build`: compilacion exitosa.
+
+**Codificacion:** archivo verificado correctamente en UTF-8.
