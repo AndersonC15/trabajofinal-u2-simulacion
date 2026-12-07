@@ -169,3 +169,25 @@ La sexta entrega supero todas las validaciones ejecutadas. Los componentes del t
 **Limites:**
 
 Se reviso el codigo y se ejecutaron las pruebas automatizadas y validaciones de calidad. No se documenta una prueba completa de integracion de las simulaciones contra un backend en ejecucion.
+
+## Entrega 07: Editar actividades y validar muestras
+
+**Archivos incorporados:**
+- `frontend/src/pages/ConfigurationPage.tsx`
+- `frontend/src/pages/ValidationPage.tsx`
+
+**Trabajo realizado:**
+- Se incorporo la edicion de actividades y parametros del proyecto.
+- Se agrego la validacion de la configuracion mediante el esquema correspondiente.
+- Se implemento la posibilidad de restaurar el proyecto de ejemplo.
+- Se incorporo la ejecucion de pruebas estadisticas para validar muestras aleatorias.
+- Se presentaron resultados de las pruebas y sus indicadores.
+
+**Validaciones ejecutadas:**
+- `npm test`: 49 pruebas aprobadas.
+- `npm run lint`: correcto.
+- `npm run format:check`: correcto.
+- `npm run typecheck`: correcto.
+- `npm run build`: compilacion exitosa.
+
+**Estado:** Entrega validada y lista para preparar el commit.
