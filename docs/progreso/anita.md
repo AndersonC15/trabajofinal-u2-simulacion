@@ -233,3 +233,33 @@ Se reviso el codigo y se ejecutaron las pruebas automatizadas y validaciones de 
 - `npm run build`: compilacion exitosa.
 
 **Codificacion:** archivo verificado correctamente en UTF-8.
+
+## Entrega 10: Componer navegación y verificar el frontend
+
+**Archivos incorporados:**
+- `.github/workflows/frontend-ci.yml`
+- `frontend/src/App.tsx`
+- `frontend/src/routes.tsx`
+- `frontend/src/styles.css`
+- `frontend/tests/navigation.test.tsx`
+- `frontend/tests/construction.test.tsx`
+- `frontend/e2e/application.spec.ts`
+- Actualización de dependencias reflejada en `frontend/package-lock.json`.
+
+**Trabajo realizado:**
+- Composición de rutas y navegación de la aplicación.
+- Integración de pruebas de navegación y construcción.
+- Incorporación de pruebas E2E con Playwright.
+- Configuración de integración continua para el frontend.
+- Corrección de vulnerabilidades detectadas mediante `npm audit fix`.
+
+**Validaciones ejecutadas:**
+- `npm test`: 59 pruebas aprobadas.
+- `npm run lint`: aprobado.
+- `npm run format:check`: aprobado.
+- `npm run typecheck`: aprobado.
+- `npm run build`: compilación correcta; se reportaron advertencias de tamaño de algunos chunks y de una directiva de React Compiler.
+- `npm run audit`: 0 vulnerabilidades.
+- `npm run test:e2e`: 5 pruebas aprobadas.
+- `npm run contracts:generate`: generación correcta.
+- `git diff --exit-code -- src/types/generated-api.d.ts`: sin diferencias.
