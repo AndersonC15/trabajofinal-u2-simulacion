@@ -84,3 +84,14 @@ Reintegré los seis controladores originales de PERT, proyectos, informes, escen
 - Ruff `check` y `format --check` pasaron con 79 archivos formateados. `python -m pytest backend/tests -q -p no:cacheprovider` pasó las 6 pruebas de salud y CORS.
 - `python scripts/export_contracts.py --check` verificó los 7 contratos congelados.
 - `python scripts/smoke_backend.py` arrancó Uvicorn en loopback y verificó salud, OpenAPI, CORS, el proyecto de 17 actividades, un trabajo de 1000 réplicas, la descarga PDF y el guardado, lectura y borrado de un escenario JSON temporal.
+
+## Entrega 10
+
+Reintegré el workflow de CI, las pruebas originales de integración, seguridad, matemática, contratos e informes, y la documentación con ejemplos e imágenes. Los ejemplos históricos se conservaron como referencia. Las verificaciones de esta entrega se ejecutaron de nuevo en el clon del equipo.
+
+- `python tools/team_workflow.py restore steven 10 --reference ../ConstructSim-referencia` y `python tools/team_workflow.py check-step steven 10` confirmaron los 31 archivos originales. `python tools/team_workflow.py verify-partial` confirmó 44 de las 50 entregas del equipo, incluidas las diez de Steven.
+- `python -m pytest backend/tests -q -p no:cacheprovider` pasó las 99 pruebas en 12,42 s con Python 3.14.2 en Windows, fuera del sandbox para permitir los procesos de prueba. Los casos incluyen jobs reales, PDF, escenarios JSON y regresiones numéricas.
+- Ruff `check` y `format --check` pasaron con 87 archivos formateados. `python scripts/export_contracts.py --check` verificó 7 contratos y `python scripts/smoke_backend.py` repitió el flujo HTTP real de simulación, PDF y escenarios.
+- `python -m bandit -r backend/app -q` terminó con código 0. `python -m pip_audit --strict --require-hashes --disable-pip -r backend/requirements-dev.txt --progress-spinner off` terminó con código 0 y sin vulnerabilidades conocidas, usando una caché de trabajo.
+- `python scripts/benchmark_backend.py --deadline 74` ejecutó 50.000 réplicas por distribución. Triangular obtuvo 72,94514028 días de media y 60,188 % de cumplimiento en 4,934 s de núcleo. Beta-PERT obtuvo 69,71619549 días y 86,116 % en 10,605 s. Son mediciones locales del núcleo en el caso académico.
+- `python -m unittest discover -s tools/tests -v` pasó 9 de 10 casos localmente. Windows volvió a impedir la creación del enlace simbólico con `WinError 1314`.
