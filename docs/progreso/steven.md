@@ -67,3 +67,11 @@ Reintegré `controllers/dependencies.py` y `services/job_manager.py`. Las depend
 - `python tools/team_workflow.py restore steven 7 --reference ../ConstructSim-referencia` y `python tools/team_workflow.py check-step steven 7` confirmaron los dos archivos.
 - Ruff `check` y `format --check` pasaron con 68 archivos formateados. `python -m pytest backend/tests -q -p no:cacheprovider` pasó las 6 pruebas de salud y CORS.
 - Con un script temporal ejecutado en Windows con Python 3.14, comprobé 60 réplicas en un proceso real, progreso final, capacidad de la cola, cancelación en espera y en ejecución, y cierre del proceso después de cancelar o exceder el timeout. También comprobé el acceso al proyecto de 17 actividades y la construcción de fachadas independientes.
+
+## Entrega 08
+
+Reintegré `report_service.py`. El PDF usa la configuración y el resultado de la misma ejecución. Incluye métricas de riesgo, histograma, CDF, criticidad y el desarrollo de ambos tramos de la inversa triangular. Conserva los decimales de entrada y representa probabilidades pequeñas sin convertirlas en cero ni en certeza.
+
+- `python tools/team_workflow.py restore steven 8 --reference ../ConstructSim-referencia` y `python tools/team_workflow.py check-step steven 8` confirmaron la coincidencia con la referencia.
+- Ruff `check` y `format --check` pasaron con 69 archivos formateados. `python -m pytest backend/tests -q -p no:cacheprovider` pasó las 6 pruebas de salud y CORS.
+- Con `python -` generé un PDF desde 1000 réplicas reales. Verifiqué los dos despejes de la inversa, el plazo y las tres duraciones con sus decimales originales, y el formato de probabilidades extremas. Rendericé con `pdftoppm` e inspeccioné las cuatro páginas A4, incluidos los gráficos y la tabla de 17 actividades.
