@@ -191,3 +191,25 @@ Se reviso el codigo y se ejecutaron las pruebas automatizadas y validaciones de 
 - `npm run build`: compilacion exitosa.
 
 **Estado:** Entrega validada y lista para preparar el commit.
+
+## Entrega 08: Gestionar escenarios
+
+**Archivos incorporados:**
+- `frontend/src/pages/ScenariosPage.tsx`
+
+**Trabajo realizado:**
+- Se implemento el guardado y listado de escenarios.
+- Se incorporo la carga y eliminacion de escenarios guardados.
+- Se agrego la importacion y exportacion de configuraciones JSON.
+- Se valido la estructura de los archivos importados.
+- Se implemento la comparacion de hasta tres escenarios mediante simulaciones.
+- Se presentaron indicadores comparativos de duracion, cumplimiento, multas y percentil 90.
+
+**Validaciones ejecutadas:**
+- `npm test`: 49 pruebas aprobadas.
+- `npm run lint`: correcto.
+- `npm run format:check`: correcto.
+- `npm run typecheck`: correcto.
+- `npm run build`: compilacion exitosa.
+
+**Estado:** Entrega validada y lista para preparar el commit.
