@@ -51,3 +51,11 @@ Reintegré `replication.py` y `monte_carlo.py`. La réplica consume una muestra 
 - `python tools/team_workflow.py restore steven 5 --reference ../ConstructSim-referencia` y `python tools/team_workflow.py check-step steven 5` confirmaron la coincidencia con la referencia y las dependencias de Pedro 08 y Yandry 10.
 - Ruff `check` y `format --check` pasaron con 64 archivos formateados. `python -m pytest backend/tests -q -p no:cacheprovider` pasó las 6 pruebas de salud y CORS.
 - Con `python -` ejecuté 501 réplicas para cada distribución en el proyecto de 17 actividades. Verifiqué reproducibilidad, cambio de semilla, replay en los índices 0 y 20, progreso 0/500/501, histograma, percentiles, igualdad entre CDF en el plazo y probabilidad de cumplimiento, y rechazo de índices y conteos inválidos.
+
+## Entrega 06
+
+Reintegré `simulation_facade.py` y `validation_service.py`. La fachada inyecta el planificador y crea una estrategia con un LCG nuevo por ejecución. El servicio estadístico usa muestras reales, transforma Triangular y Beta-PERT por su CDF para las pruebas de ajuste y aplica la prueba de rachas a la serie de duraciones. Para una distribución constante marca las tres pruebas como no aplicables.
+
+- `python tools/team_workflow.py restore steven 6 --reference ../ConstructSim-referencia` y `python tools/team_workflow.py check-step steven 6` confirmaron los dos archivos.
+- Ruff `check` y `format --check` pasaron con 66 archivos formateados. `python -m pytest backend/tests -q -p no:cacheprovider` pasó las 6 pruebas de salud y CORS.
+- Con `python -` confirmé que PERT, réplica y Monte Carlo comparten resultados coherentes y que una ejecución intercalada con otra semilla no cambia el resultado reproducible. Validé las ramas uniforme, Triangular, Beta-PERT y constante. Contrasté media y varianza uniforme con el LCG y la biblioteca estándar, y comprobé los estados de las pruebas y los límites de las muestras.
