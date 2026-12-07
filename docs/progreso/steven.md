@@ -59,3 +59,11 @@ Reintegré `simulation_facade.py` y `validation_service.py`. La fachada inyecta 
 - `python tools/team_workflow.py restore steven 6 --reference ../ConstructSim-referencia` y `python tools/team_workflow.py check-step steven 6` confirmaron los dos archivos.
 - Ruff `check` y `format --check` pasaron con 66 archivos formateados. `python -m pytest backend/tests -q -p no:cacheprovider` pasó las 6 pruebas de salud y CORS.
 - Con `python -` confirmé que PERT, réplica y Monte Carlo comparten resultados coherentes y que una ejecución intercalada con otra semilla no cambia el resultado reproducible. Validé las ramas uniforme, Triangular, Beta-PERT y constante. Contrasté media y varianza uniforme con el LCG y la biblioteca estándar, y comprobé los estados de las pruebas y los límites de las muestras.
+
+## Entrega 07
+
+Reintegré `controllers/dependencies.py` y `services/job_manager.py`. Las dependencias componen PERT, la fachada y el acceso al proyecto de ejemplo. El gestor admite un trabajo activo y uno en espera. El proceso hijo creado con `spawn` informa progreso y resultado por un canal. El gestor cancela o termina el proceso por timeout y conserva una cantidad acotada de trabajos finalizados.
+
+- `python tools/team_workflow.py restore steven 7 --reference ../ConstructSim-referencia` y `python tools/team_workflow.py check-step steven 7` confirmaron los dos archivos.
+- Ruff `check` y `format --check` pasaron con 68 archivos formateados. `python -m pytest backend/tests -q -p no:cacheprovider` pasó las 6 pruebas de salud y CORS.
+- Con un script temporal ejecutado en Windows con Python 3.14, comprobé 60 réplicas en un proceso real, progreso final, capacidad de la cola, cancelación en espera y en ejecución, y cierre del proceso después de cancelar o exceder el timeout. También comprobé el acceso al proyecto de 17 actividades y la construcción de fachadas independientes.
