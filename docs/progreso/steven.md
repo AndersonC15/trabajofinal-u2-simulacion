@@ -43,3 +43,11 @@ Reintegré `descriptive.py`, `probability.py`, `penalties.py` y `criticality.py`
 - Con `python -` verifiqué que las duraciones de 1, 2, 5 y 8 días tienen media 4 y varianza muestral 10. Con plazo de 5 días y 10 USD por día de atraso, obtuve 0,75 de cumplimiento y una multa media de 7,50 USD. También comprobé el intervalo de Wilson, muestras constantes e inválidas, criticidad con empates y rechazo de cronogramas de redes distintas.
 
 Los cuantiles del agregado y la ejecución de réplicas quedan pendientes hasta la entrega 05.
+
+## Entrega 05
+
+Reintegré `replication.py` y `monte_carlo.py`. La réplica consume una muestra por actividad en orden y aplica el planificador a las duraciones obtenidas. El replay reproduce el flujo desde la semilla hasta el índice solicitado. Monte Carlo acumula duraciones, riesgo, criticidad, histograma, CDF y percentiles P05/P50/P90/P95. El progreso se informa cada 500 réplicas y al terminar.
+
+- `python tools/team_workflow.py restore steven 5 --reference ../ConstructSim-referencia` y `python tools/team_workflow.py check-step steven 5` confirmaron la coincidencia con la referencia y las dependencias de Pedro 08 y Yandry 10.
+- Ruff `check` y `format --check` pasaron con 64 archivos formateados. `python -m pytest backend/tests -q -p no:cacheprovider` pasó las 6 pruebas de salud y CORS.
+- Con `python -` ejecuté 501 réplicas para cada distribución en el proyecto de 17 actividades. Verifiqué reproducibilidad, cambio de semilla, replay en los índices 0 y 20, progreso 0/500/501, histograma, percentiles, igualdad entre CDF en el plazo y probabilidad de cumplimiento, y rechazo de índices y conteos inválidos.
