@@ -1,0 +1,1262 @@
+{
+  "format": "constructsim-results",
+  "version": 1,
+  "configuration": {
+    "seed": 12345,
+    "distribution": "triangular",
+    "replications": 50000,
+    "deadline": 74.0,
+    "daily_penalty": 500.0,
+    "activities": [
+      {
+        "id": "A",
+        "name": "Preparación del terreno",
+        "optimistic": 1.0,
+        "most_likely": 2.0,
+        "pessimistic": 3.0,
+        "predecessors": [],
+        "visual_key": "site_preparation"
+      },
+      {
+        "id": "B",
+        "name": "Excavación",
+        "optimistic": 5.0,
+        "most_likely": 8.0,
+        "pessimistic": 15.0,
+        "predecessors": [
+          "A"
+        ],
+        "visual_key": "excavation"
+      },
+      {
+        "id": "C",
+        "name": "Cimentación",
+        "optimistic": 6.0,
+        "most_likely": 9.0,
+        "pessimistic": 14.0,
+        "predecessors": [
+          "B"
+        ],
+        "visual_key": "foundation"
+      },
+      {
+        "id": "D",
+        "name": "Construcción de columnas",
+        "optimistic": 4.0,
+        "most_likely": 6.0,
+        "pessimistic": 10.0,
+        "predecessors": [
+          "C"
+        ],
+        "visual_key": "columns"
+      },
+      {
+        "id": "E",
+        "name": "Construcción de vigas",
+        "optimistic": 3.0,
+        "most_likely": 5.0,
+        "pessimistic": 8.0,
+        "predecessors": [
+          "D"
+        ],
+        "visual_key": "beams"
+      },
+      {
+        "id": "F",
+        "name": "Construcción de paredes",
+        "optimistic": 7.0,
+        "most_likely": 10.0,
+        "pessimistic": 16.0,
+        "predecessors": [
+          "E"
+        ],
+        "visual_key": "walls"
+      },
+      {
+        "id": "G",
+        "name": "Construcción del techo",
+        "optimistic": 6.0,
+        "most_likely": 9.0,
+        "pessimistic": 14.0,
+        "predecessors": [
+          "E"
+        ],
+        "visual_key": "roof"
+      },
+      {
+        "id": "H",
+        "name": "Instalaciones eléctricas",
+        "optimistic": 3.0,
+        "most_likely": 5.0,
+        "pessimistic": 8.0,
+        "predecessors": [
+          "F"
+        ],
+        "visual_key": "electrical"
+      },
+      {
+        "id": "I",
+        "name": "Instalaciones sanitarias",
+        "optimistic": 3.0,
+        "most_likely": 5.0,
+        "pessimistic": 8.0,
+        "predecessors": [
+          "F"
+        ],
+        "visual_key": "plumbing"
+      },
+      {
+        "id": "J",
+        "name": "Enlucido de paredes",
+        "optimistic": 4.0,
+        "most_likely": 6.0,
+        "pessimistic": 10.0,
+        "predecessors": [
+          "G",
+          "H",
+          "I"
+        ],
+        "visual_key": "plastering"
+      },
+      {
+        "id": "K",
+        "name": "Instalación de pisos",
+        "optimistic": 3.0,
+        "most_likely": 5.0,
+        "pessimistic": 9.0,
+        "predecessors": [
+          "J"
+        ],
+        "visual_key": "flooring"
+      },
+      {
+        "id": "L",
+        "name": "Instalación de puertas",
+        "optimistic": 2.0,
+        "most_likely": 3.0,
+        "pessimistic": 5.0,
+        "predecessors": [
+          "J"
+        ],
+        "visual_key": "doors"
+      },
+      {
+        "id": "M",
+        "name": "Instalación de ventanas",
+        "optimistic": 2.0,
+        "most_likely": 3.0,
+        "pessimistic": 5.0,
+        "predecessors": [
+          "J"
+        ],
+        "visual_key": "windows"
+      },
+      {
+        "id": "N",
+        "name": "Pintura",
+        "optimistic": 4.0,
+        "most_likely": 6.0,
+        "pessimistic": 9.0,
+        "predecessors": [
+          "K",
+          "L",
+          "M"
+        ],
+        "visual_key": "painting"
+      },
+      {
+        "id": "O",
+        "name": "Instalación de accesorios",
+        "optimistic": 1.0,
+        "most_likely": 2.0,
+        "pessimistic": 4.0,
+        "predecessors": [
+          "N"
+        ],
+        "visual_key": "accessories"
+      },
+      {
+        "id": "P",
+        "name": "Inspección final",
+        "optimistic": 1.0,
+        "most_likely": 2.0,
+        "pessimistic": 3.0,
+        "predecessors": [
+          "O"
+        ],
+        "visual_key": "inspection"
+      },
+      {
+        "id": "Q",
+        "name": "Entrega de la vivienda",
+        "optimistic": 0.0,
+        "most_likely": 0.0,
+        "pessimistic": 0.0,
+        "predecessors": [
+          "P"
+        ],
+        "visual_key": "handover"
+      }
+    ]
+  },
+  "result": {
+    "summary": {
+      "replications": 50000,
+      "seed": 12345,
+      "distribution": "triangular",
+      "mean_duration": 72.94514028073472,
+      "sample_variance": 18.865181393194796,
+      "standard_deviation": 4.343406657589731,
+      "min_duration": 56.50606795571917,
+      "max_duration": 90.9110705571863,
+      "compliance_probability": 0.60188,
+      "noncompliance_probability": 0.39812000000000003,
+      "expected_penalty": 635.1916287865498,
+      "histogram": [
+        {
+          "lower": 56.50606795571917,
+          "upper": 57.652901375768074,
+          "count": 1
+        },
+        {
+          "lower": 57.652901375768074,
+          "upper": 58.799734795816974,
+          "count": 5
+        },
+        {
+          "lower": 58.799734795816974,
+          "upper": 59.94656821586588,
+          "count": 23
+        },
+        {
+          "lower": 59.94656821586588,
+          "upper": 61.09340163591479,
+          "count": 58
+        },
+        {
+          "lower": 61.09340163591479,
+          "upper": 62.240235055963694,
+          "count": 136
+        },
+        {
+          "lower": 62.240235055963694,
+          "upper": 63.387068476012594,
+          "count": 289
+        },
+        {
+          "lower": 63.387068476012594,
+          "upper": 64.5339018960615,
+          "count": 642
+        },
+        {
+          "lower": 64.5339018960615,
+          "upper": 65.6807353161104,
+          "count": 1061
+        },
+        {
+          "lower": 65.6807353161104,
+          "upper": 66.82756873615931,
+          "count": 1695
+        },
+        {
+          "lower": 66.82756873615931,
+          "upper": 67.97440215620821,
+          "count": 2440
+        },
+        {
+          "lower": 67.97440215620821,
+          "upper": 69.12123557625712,
+          "count": 3262
+        },
+        {
+          "lower": 69.12123557625712,
+          "upper": 70.26806899630603,
+          "count": 4108
+        },
+        {
+          "lower": 70.26806899630603,
+          "upper": 71.41490241635492,
+          "count": 4737
+        },
+        {
+          "lower": 71.41490241635492,
+          "upper": 72.56173583640383,
+          "count": 5140
+        },
+        {
+          "lower": 72.56173583640383,
+          "upper": 73.70856925645273,
+          "count": 5238
+        },
+        {
+          "lower": 73.70856925645273,
+          "upper": 74.85540267650164,
+          "count": 4817
+        },
+        {
+          "lower": 74.85540267650164,
+          "upper": 76.00223609655055,
+          "count": 4374
+        },
+        {
+          "lower": 76.00223609655055,
+          "upper": 77.14906951659945,
+          "count": 3581
+        },
+        {
+          "lower": 77.14906951659945,
+          "upper": 78.29590293664836,
+          "count": 2778
+        },
+        {
+          "lower": 78.29590293664836,
+          "upper": 79.44273635669725,
+          "count": 1976
+        },
+        {
+          "lower": 79.44273635669725,
+          "upper": 80.58956977674616,
+          "count": 1513
+        },
+        {
+          "lower": 80.58956977674616,
+          "upper": 81.73640319679507,
+          "count": 944
+        },
+        {
+          "lower": 81.73640319679507,
+          "upper": 82.88323661684397,
+          "count": 567
+        },
+        {
+          "lower": 82.88323661684397,
+          "upper": 84.03007003689288,
+          "count": 326
+        },
+        {
+          "lower": 84.03007003689288,
+          "upper": 85.17690345694177,
+          "count": 169
+        },
+        {
+          "lower": 85.17690345694177,
+          "upper": 86.3237368769907,
+          "count": 70
+        },
+        {
+          "lower": 86.3237368769907,
+          "upper": 87.47057029703959,
+          "count": 28
+        },
+        {
+          "lower": 87.47057029703959,
+          "upper": 88.6174037170885,
+          "count": 13
+        },
+        {
+          "lower": 88.6174037170885,
+          "upper": 89.7642371371374,
+          "count": 5
+        },
+        {
+          "lower": 89.7642371371374,
+          "upper": 90.9110705571863,
+          "count": 4
+        }
+      ],
+      "criticality_index": {
+        "A": 1.0,
+        "B": 1.0,
+        "C": 1.0,
+        "D": 1.0,
+        "E": 1.0,
+        "F": 0.99884,
+        "G": 0.00116,
+        "H": 0.50102,
+        "I": 0.49782,
+        "J": 1.0,
+        "K": 0.93696,
+        "L": 0.03166,
+        "M": 0.03138,
+        "N": 1.0,
+        "O": 1.0,
+        "P": 1.0,
+        "Q": 1.0
+      },
+      "deterministic_critical_path": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "H",
+        "J",
+        "K",
+        "N",
+        "O",
+        "P",
+        "Q"
+      ],
+      "deterministic_critical_activity_ids": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "H",
+        "I",
+        "J",
+        "K",
+        "N",
+        "O",
+        "P",
+        "Q"
+      ],
+      "is_demo": false
+    },
+    "deterministic": {
+      "total_duration": 72.33333333333333,
+      "activities": [
+        {
+          "id": "A",
+          "name": "Preparación del terreno",
+          "visual_key": "site_preparation",
+          "duration": 2.0,
+          "start": 0.0,
+          "end": 2.0,
+          "slack": 0.0,
+          "critical": true
+        },
+        {
+          "id": "B",
+          "name": "Excavación",
+          "visual_key": "excavation",
+          "duration": 9.333333333333334,
+          "start": 2.0,
+          "end": 11.333333333333334,
+          "slack": 0.0,
+          "critical": true
+        },
+        {
+          "id": "C",
+          "name": "Cimentación",
+          "visual_key": "foundation",
+          "duration": 9.666666666666666,
+          "start": 11.333333333333334,
+          "end": 21.0,
+          "slack": 0.0,
+          "critical": true
+        },
+        {
+          "id": "D",
+          "name": "Construcción de columnas",
+          "visual_key": "columns",
+          "duration": 6.666666666666667,
+          "start": 21.0,
+          "end": 27.666666666666668,
+          "slack": 0.0,
+          "critical": true
+        },
+        {
+          "id": "E",
+          "name": "Construcción de vigas",
+          "visual_key": "beams",
+          "duration": 5.333333333333333,
+          "start": 27.666666666666668,
+          "end": 33.0,
+          "slack": 0.0,
+          "critical": true
+        },
+        {
+          "id": "F",
+          "name": "Construcción de paredes",
+          "visual_key": "walls",
+          "duration": 11.0,
+          "start": 33.0,
+          "end": 44.0,
+          "slack": 0.0,
+          "critical": true
+        },
+        {
+          "id": "G",
+          "name": "Construcción del techo",
+          "visual_key": "roof",
+          "duration": 9.666666666666666,
+          "start": 33.0,
+          "end": 42.666666666666664,
+          "slack": 6.666666666666671,
+          "critical": false
+        },
+        {
+          "id": "H",
+          "name": "Instalaciones eléctricas",
+          "visual_key": "electrical",
+          "duration": 5.333333333333333,
+          "start": 44.0,
+          "end": 49.333333333333336,
+          "slack": 0.0,
+          "critical": true
+        },
+        {
+          "id": "I",
+          "name": "Instalaciones sanitarias",
+          "visual_key": "plumbing",
+          "duration": 5.333333333333333,
+          "start": 44.0,
+          "end": 49.333333333333336,
+          "slack": 0.0,
+          "critical": true
+        },
+        {
+          "id": "J",
+          "name": "Enlucido de paredes",
+          "visual_key": "plastering",
+          "duration": 6.666666666666667,
+          "start": 49.333333333333336,
+          "end": 56.0,
+          "slack": 0.0,
+          "critical": true
+        },
+        {
+          "id": "K",
+          "name": "Instalación de pisos",
+          "visual_key": "flooring",
+          "duration": 5.666666666666667,
+          "start": 56.0,
+          "end": 61.666666666666664,
+          "slack": 0.0,
+          "critical": true
+        },
+        {
+          "id": "L",
+          "name": "Instalación de puertas",
+          "visual_key": "doors",
+          "duration": 3.3333333333333335,
+          "start": 56.0,
+          "end": 59.333333333333336,
+          "slack": 2.3333333333333286,
+          "critical": false
+        },
+        {
+          "id": "M",
+          "name": "Instalación de ventanas",
+          "visual_key": "windows",
+          "duration": 3.3333333333333335,
+          "start": 56.0,
+          "end": 59.333333333333336,
+          "slack": 2.3333333333333286,
+          "critical": false
+        },
+        {
+          "id": "N",
+          "name": "Pintura",
+          "visual_key": "painting",
+          "duration": 6.333333333333333,
+          "start": 61.666666666666664,
+          "end": 68.0,
+          "slack": 0.0,
+          "critical": true
+        },
+        {
+          "id": "O",
+          "name": "Instalación de accesorios",
+          "visual_key": "accessories",
+          "duration": 2.3333333333333335,
+          "start": 68.0,
+          "end": 70.33333333333333,
+          "slack": 0.0,
+          "critical": true
+        },
+        {
+          "id": "P",
+          "name": "Inspección final",
+          "visual_key": "inspection",
+          "duration": 2.0,
+          "start": 70.33333333333333,
+          "end": 72.33333333333333,
+          "slack": 0.0,
+          "critical": true
+        },
+        {
+          "id": "Q",
+          "name": "Entrega de la vivienda",
+          "visual_key": "handover",
+          "duration": 0.0,
+          "start": 72.33333333333333,
+          "end": 72.33333333333333,
+          "slack": 0.0,
+          "critical": true
+        }
+      ],
+      "critical_activity_ids": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "H",
+        "I",
+        "J",
+        "K",
+        "N",
+        "O",
+        "P",
+        "Q"
+      ],
+      "representative_critical_path": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "H",
+        "J",
+        "K",
+        "N",
+        "O",
+        "P",
+        "Q"
+      ]
+    },
+    "replication": {
+      "total_duration": 66.53371187623638,
+      "activities": [
+        {
+          "id": "A",
+          "name": "Preparación del terreno",
+          "visual_key": "site_preparation",
+          "duration": 1.2020033947194946,
+          "start": 0.0,
+          "end": 1.2020033947194946,
+          "slack": 0.0,
+          "critical": true
+        },
+        {
+          "id": "B",
+          "name": "Excavación",
+          "visual_key": "excavation",
+          "duration": 5.704581753333389,
+          "start": 1.2020033947194946,
+          "end": 6.9065851480528835,
+          "slack": 0.0,
+          "critical": true
+        },
+        {
+          "id": "C",
+          "name": "Cimentación",
+          "visual_key": "foundation",
+          "duration": 9.725217172756395,
+          "start": 6.9065851480528835,
+          "end": 16.63180232080928,
+          "slack": 0.0,
+          "critical": true
+        },
+        {
+          "id": "D",
+          "name": "Construcción de columnas",
+          "visual_key": "columns",
+          "duration": 7.039881310848495,
+          "start": 16.63180232080928,
+          "end": 23.67168363165777,
+          "slack": 0.0,
+          "critical": true
+        },
+        {
+          "id": "E",
+          "name": "Construcción de vigas",
+          "visual_key": "beams",
+          "duration": 6.838295522269548,
+          "start": 23.67168363165777,
+          "end": 30.50997915392732,
+          "slack": 0.0,
+          "critical": true
+        },
+        {
+          "id": "F",
+          "name": "Construcción de paredes",
+          "visual_key": "walls",
+          "duration": 8.742545570915704,
+          "start": 30.50997915392732,
+          "end": 39.25252472484302,
+          "slack": 0.0,
+          "critical": true
+        },
+        {
+          "id": "G",
+          "name": "Construcción del techo",
+          "visual_key": "roof",
+          "duration": 9.509518534741623,
+          "start": 30.50997915392732,
+          "end": 40.01949768866894,
+          "slack": 4.771625353432853,
+          "critical": false
+        },
+        {
+          "id": "H",
+          "name": "Instalaciones eléctricas",
+          "visual_key": "electrical",
+          "duration": 5.397161676988537,
+          "start": 39.25252472484302,
+          "end": 44.64968640183156,
+          "slack": 0.14143664027023561,
+          "critical": false
+        },
+        {
+          "id": "I",
+          "name": "Instalaciones sanitarias",
+          "visual_key": "plumbing",
+          "duration": 5.538598317258783,
+          "start": 39.25252472484302,
+          "end": 44.7911230421018,
+          "slack": 0.0,
+          "critical": true
+        },
+        {
+          "id": "J",
+          "name": "Enlucido de paredes",
+          "visual_key": "plastering",
+          "duration": 7.720265363107922,
+          "start": 44.7911230421018,
+          "end": 52.51138840520972,
+          "slack": 0.0,
+          "critical": true
+        },
+        {
+          "id": "K",
+          "name": "Instalación de pisos",
+          "visual_key": "flooring",
+          "duration": 3.6915575241831213,
+          "start": 52.51138840520972,
+          "end": 56.20294592939284,
+          "slack": 0.8555144523767453,
+          "critical": false
+        },
+        {
+          "id": "L",
+          "name": "Instalación de puertas",
+          "visual_key": "doors",
+          "duration": 3.7601642586591746,
+          "start": 52.51138840520972,
+          "end": 56.271552663868896,
+          "slack": 0.7869077179006894,
+          "critical": false
+        },
+        {
+          "id": "M",
+          "name": "Instalación de ventanas",
+          "visual_key": "windows",
+          "duration": 4.547071976559872,
+          "start": 52.51138840520972,
+          "end": 57.05846038176959,
+          "slack": 0.0,
+          "critical": true
+        },
+        {
+          "id": "N",
+          "name": "Pintura",
+          "visual_key": "painting",
+          "duration": 4.858297972230202,
+          "start": 57.05846038176959,
+          "end": 61.916758353999796,
+          "slack": 0.0,
+          "critical": true
+        },
+        {
+          "id": "O",
+          "name": "Instalación de accesorios",
+          "visual_key": "accessories",
+          "duration": 2.657480568721744,
+          "start": 61.916758353999796,
+          "end": 64.57423892272153,
+          "slack": 0.0,
+          "critical": true
+        },
+        {
+          "id": "P",
+          "name": "Inspección final",
+          "visual_key": "inspection",
+          "duration": 1.959472953514849,
+          "start": 64.57423892272153,
+          "end": 66.53371187623638,
+          "slack": 0.0,
+          "critical": true
+        },
+        {
+          "id": "Q",
+          "name": "Entrega de la vivienda",
+          "visual_key": "handover",
+          "duration": 0.0,
+          "start": 66.53371187623638,
+          "end": 66.53371187623638,
+          "slack": 0.0,
+          "critical": true
+        }
+      ],
+      "critical_activity_ids": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "I",
+        "J",
+        "M",
+        "N",
+        "O",
+        "P",
+        "Q"
+      ],
+      "representative_critical_path": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "I",
+        "J",
+        "M",
+        "N",
+        "O",
+        "P",
+        "Q"
+      ],
+      "replication_index": 0,
+      "seed": 12345,
+      "distribution": "triangular",
+      "deadline": 74.0,
+      "compliant": true,
+      "delay_days": 0.0,
+      "penalty": 0.0,
+      "is_demo": false
+    },
+    "cdf": [
+      {
+        "duration": 56.50606795571917,
+        "probability": 2e-05
+      },
+      {
+        "duration": 63.353891005907734,
+        "probability": 0.01
+      },
+      {
+        "duration": 64.32489307550487,
+        "probability": 0.02
+      },
+      {
+        "duration": 64.97849953872851,
+        "probability": 0.03
+      },
+      {
+        "duration": 65.48131477727827,
+        "probability": 0.04
+      },
+      {
+        "duration": 65.89980071455987,
+        "probability": 0.05
+      },
+      {
+        "duration": 66.24531679918826,
+        "probability": 0.06
+      },
+      {
+        "duration": 66.57961863832132,
+        "probability": 0.07
+      },
+      {
+        "duration": 66.88121278164078,
+        "probability": 0.08
+      },
+      {
+        "duration": 67.16346905741591,
+        "probability": 0.09
+      },
+      {
+        "duration": 67.39816863683173,
+        "probability": 0.1
+      },
+      {
+        "duration": 67.61840790437834,
+        "probability": 0.11
+      },
+      {
+        "duration": 67.82436121555766,
+        "probability": 0.12
+      },
+      {
+        "duration": 68.0304156705012,
+        "probability": 0.13
+      },
+      {
+        "duration": 68.22977920390723,
+        "probability": 0.14
+      },
+      {
+        "duration": 68.4180942591215,
+        "probability": 0.15
+      },
+      {
+        "duration": 68.59415340192416,
+        "probability": 0.16
+      },
+      {
+        "duration": 68.75956236595655,
+        "probability": 0.17
+      },
+      {
+        "duration": 68.92531329484106,
+        "probability": 0.18
+      },
+      {
+        "duration": 69.084242398964,
+        "probability": 0.19
+      },
+      {
+        "duration": 69.24135870699935,
+        "probability": 0.2
+      },
+      {
+        "duration": 69.39038339280378,
+        "probability": 0.21
+      },
+      {
+        "duration": 69.52273415625687,
+        "probability": 0.22
+      },
+      {
+        "duration": 69.67488581458217,
+        "probability": 0.23
+      },
+      {
+        "duration": 69.81181331509816,
+        "probability": 0.24
+      },
+      {
+        "duration": 69.94441359864126,
+        "probability": 0.25
+      },
+      {
+        "duration": 70.07753984773895,
+        "probability": 0.26
+      },
+      {
+        "duration": 70.21156727314506,
+        "probability": 0.27
+      },
+      {
+        "duration": 70.33576436997015,
+        "probability": 0.28
+      },
+      {
+        "duration": 70.46192623444861,
+        "probability": 0.29
+      },
+      {
+        "duration": 70.58444206373917,
+        "probability": 0.3
+      },
+      {
+        "duration": 70.72031245601207,
+        "probability": 0.31
+      },
+      {
+        "duration": 70.84572324171381,
+        "probability": 0.32
+      },
+      {
+        "duration": 70.96439600005887,
+        "probability": 0.33
+      },
+      {
+        "duration": 71.08885911340164,
+        "probability": 0.34
+      },
+      {
+        "duration": 71.20478243096662,
+        "probability": 0.35
+      },
+      {
+        "duration": 71.30623083607841,
+        "probability": 0.36
+      },
+      {
+        "duration": 71.42583431897538,
+        "probability": 0.37
+      },
+      {
+        "duration": 71.53750174118493,
+        "probability": 0.38
+      },
+      {
+        "duration": 71.64976031485799,
+        "probability": 0.39
+      },
+      {
+        "duration": 71.75370620453118,
+        "probability": 0.4
+      },
+      {
+        "duration": 71.87230402783233,
+        "probability": 0.41
+      },
+      {
+        "duration": 71.97760660625259,
+        "probability": 0.42
+      },
+      {
+        "duration": 72.0957725728831,
+        "probability": 0.43
+      },
+      {
+        "duration": 72.2148514334705,
+        "probability": 0.44
+      },
+      {
+        "duration": 72.32493094604952,
+        "probability": 0.45
+      },
+      {
+        "duration": 72.4354507061636,
+        "probability": 0.46
+      },
+      {
+        "duration": 72.5400458036612,
+        "probability": 0.47
+      },
+      {
+        "duration": 72.64854765109443,
+        "probability": 0.48
+      },
+      {
+        "duration": 72.75129161470129,
+        "probability": 0.49
+      },
+      {
+        "duration": 72.85301306709763,
+        "probability": 0.5
+      },
+      {
+        "duration": 72.96300775135578,
+        "probability": 0.51
+      },
+      {
+        "duration": 73.07949152063007,
+        "probability": 0.52
+      },
+      {
+        "duration": 73.19213873453738,
+        "probability": 0.53
+      },
+      {
+        "duration": 73.30409888093328,
+        "probability": 0.54
+      },
+      {
+        "duration": 73.41146720371728,
+        "probability": 0.55
+      },
+      {
+        "duration": 73.52266132269305,
+        "probability": 0.56
+      },
+      {
+        "duration": 73.63267253632358,
+        "probability": 0.57
+      },
+      {
+        "duration": 73.74926242614322,
+        "probability": 0.58
+      },
+      {
+        "duration": 73.86902309708893,
+        "probability": 0.59
+      },
+      {
+        "duration": 73.9807054294154,
+        "probability": 0.6
+      },
+      {
+        "duration": 74.0,
+        "probability": 0.60188
+      },
+      {
+        "duration": 74.09269844488173,
+        "probability": 0.61
+      },
+      {
+        "duration": 74.21341208926573,
+        "probability": 0.62
+      },
+      {
+        "duration": 74.32386742323969,
+        "probability": 0.63
+      },
+      {
+        "duration": 74.44622745745119,
+        "probability": 0.64
+      },
+      {
+        "duration": 74.56699566809789,
+        "probability": 0.65
+      },
+      {
+        "duration": 74.69495943602513,
+        "probability": 0.66
+      },
+      {
+        "duration": 74.8174191210007,
+        "probability": 0.67
+      },
+      {
+        "duration": 74.94026168907435,
+        "probability": 0.68
+      },
+      {
+        "duration": 75.05926235654404,
+        "probability": 0.69
+      },
+      {
+        "duration": 75.18579486287665,
+        "probability": 0.7
+      },
+      {
+        "duration": 75.32217818462112,
+        "probability": 0.71
+      },
+      {
+        "duration": 75.45654253416113,
+        "probability": 0.72
+      },
+      {
+        "duration": 75.58204731910007,
+        "probability": 0.73
+      },
+      {
+        "duration": 75.71861505356523,
+        "probability": 0.74
+      },
+      {
+        "duration": 75.85110313013374,
+        "probability": 0.75
+      },
+      {
+        "duration": 75.99654580410447,
+        "probability": 0.76
+      },
+      {
+        "duration": 76.14758816827963,
+        "probability": 0.77
+      },
+      {
+        "duration": 76.3147710039463,
+        "probability": 0.78
+      },
+      {
+        "duration": 76.46469054386543,
+        "probability": 0.79
+      },
+      {
+        "duration": 76.61381166321382,
+        "probability": 0.8
+      },
+      {
+        "duration": 76.77484177200161,
+        "probability": 0.81
+      },
+      {
+        "duration": 76.92847088416406,
+        "probability": 0.82
+      },
+      {
+        "duration": 77.1151255587249,
+        "probability": 0.83
+      },
+      {
+        "duration": 77.29281692202206,
+        "probability": 0.84
+      },
+      {
+        "duration": 77.49416936090115,
+        "probability": 0.85
+      },
+      {
+        "duration": 77.68793490004921,
+        "probability": 0.86
+      },
+      {
+        "duration": 77.90007376522321,
+        "probability": 0.87
+      },
+      {
+        "duration": 78.12228823176287,
+        "probability": 0.88
+      },
+      {
+        "duration": 78.35517986610259,
+        "probability": 0.89
+      },
+      {
+        "duration": 78.62567088711347,
+        "probability": 0.9
+      },
+      {
+        "duration": 78.90161506816722,
+        "probability": 0.91
+      },
+      {
+        "duration": 79.22282049327107,
+        "probability": 0.92
+      },
+      {
+        "duration": 79.52945615477275,
+        "probability": 0.93
+      },
+      {
+        "duration": 79.875381214182,
+        "probability": 0.94
+      },
+      {
+        "duration": 80.26560373323801,
+        "probability": 0.95
+      },
+      {
+        "duration": 80.73588767170044,
+        "probability": 0.96
+      },
+      {
+        "duration": 81.2740239997339,
+        "probability": 0.97
+      },
+      {
+        "duration": 82.06352862213262,
+        "probability": 0.98
+      },
+      {
+        "duration": 83.22873701602705,
+        "probability": 0.99
+      },
+      {
+        "duration": 90.9110705571863,
+        "probability": 1.0
+      }
+    ],
+    "percentiles": {
+      "p05": 65.89980071455987,
+      "p50": 72.85301306709763,
+      "p90": 78.62567088711347,
+      "p95": 80.265603733238
+    },
+    "confidence_interval": [
+      0.5975816616229326,
+      0.6061626848667276
+    ],
+    "elapsed_seconds": 4.555456982998294,
+    "algorithm_version": "constructsim-v2/lcg32-v1",
+    "rng_final_state": 4236528953
+  }
+}
