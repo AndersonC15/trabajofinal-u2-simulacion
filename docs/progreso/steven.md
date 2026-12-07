@@ -75,3 +75,12 @@ Reintegré `report_service.py`. El PDF usa la configuración y el resultado de l
 - `python tools/team_workflow.py restore steven 8 --reference ../ConstructSim-referencia` y `python tools/team_workflow.py check-step steven 8` confirmaron la coincidencia con la referencia.
 - Ruff `check` y `format --check` pasaron con 69 archivos formateados. `python -m pytest backend/tests -q -p no:cacheprovider` pasó las 6 pruebas de salud y CORS.
 - Con `python -` generé un PDF desde 1000 réplicas reales. Verifiqué los dos despejes de la inversa, el plazo y las tres duraciones con sus decimales originales, y el formato de probabilidades extremas. Rendericé con `pdftoppm` e inspeccioné las cuatro páginas A4, incluidos los gráficos y la tabla de 17 actividades.
+
+## Entrega 09
+
+Reintegré los seis controladores originales de PERT, proyectos, informes, escenarios, simulaciones y validación. `app/main.py` conecta las rutas bajo `/api/v1`, inicializa trabajos y escenarios en el ciclo de vida de FastAPI y aplica CORS, límites y errores públicos. Incorporé los cuatro scripts de exportación de contratos, smoke HTTP, servidor efímero E2E y benchmark.
+
+- `python tools/team_workflow.py restore steven 9 --reference ../ConstructSim-referencia` y `python tools/team_workflow.py check-step steven 9` confirmaron los 11 archivos originales y la dependencia de Pedro 10.
+- Ruff `check` y `format --check` pasaron con 79 archivos formateados. `python -m pytest backend/tests -q -p no:cacheprovider` pasó las 6 pruebas de salud y CORS.
+- `python scripts/export_contracts.py --check` verificó los 7 contratos congelados.
+- `python scripts/smoke_backend.py` arrancó Uvicorn en loopback y verificó salud, OpenAPI, CORS, el proyecto de 17 actividades, un trabajo de 1000 réplicas, la descarga PDF y el guardado, lectura y borrado de un escenario JSON temporal.
