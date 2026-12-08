@@ -114,4 +114,152 @@ La cuarta entrega superó todas las validaciones ejecutadas. Se comprobó que el
 
 **Límites:**
 
-Se revisó el código de los componentes y se ejecutaron las pruebas automatizadas existentes. No se documenta una validación visual completa de todos los gráficos con resultados provenientes de una simulación real contra el backend en ejecución.
+Se revisó el código de los componentes y se ejecutaron las pruebas automatizadas existentes. No se documenta una validación visual completa de todos los gráficos con resultados provenientes de una simulación real contra el backend en ejecución.## Entrega 05: Integrar controles del recorrido
+
+**Archivos incorporados y revisados:**
+- `frontend/src/components/ui/PlaybackControls.tsx`
+- `frontend/src/components/ui/ScenePanel.tsx`
+
+**Actividades realizadas:**
+
+Incorporamos y revisamos los controles de reproducción de la simulación y el panel de la escena de construcción. Analizamos las funciones para reproducir, pausar, reiniciar, avanzar cinco días, modificar la velocidad y desplazarse por la línea de tiempo. También revisamos la presentación del avance de la obra, las fases, el plazo pactado, el estado de la volqueta y del personal, los accesos rápidos a momentos relevantes y la carga diferida de la escena 3D.
+
+**Validaciones ejecutadas:**
+- `python tools/team_workflow.py check-step anita 5`: correcto.
+- `npm test`: 49 pruebas aprobadas en 5 archivos.
+- `npm run lint`: sin errores.
+- `npm run format:check`: formato correcto.
+- `npm run typecheck`: sin errores.
+- `npm run build`: compilación exitosa.
+
+**Resultado:**
+
+La quinta entrega superó las validaciones automatizadas ejecutadas. Los componentes de control del recorrido y del panel de escena quedaron incorporados y el frontend compiló correctamente para producción.
+
+**Límites:**
+
+Se revisó el código y se ejecutaron las pruebas automatizadas y validaciones de calidad. No se documenta una prueba visual manual completa de la escena 3D ni una validación de integración con una simulación real conectada al backend.
+
+## Entrega 06: Incorporar tablero y resultados
+
+**Archivos incorporados y revisados:**
+- `frontend/src/components/layout/AppLayout.tsx`
+- `frontend/src/pages/DashboardPage.tsx`
+- `frontend/src/pages/HomePage.tsx`
+- `frontend/src/pages/PertPage.tsx`
+- `frontend/src/pages/ResultsPage.tsx`
+- `frontend/src/pages/SimulationPage.tsx`
+
+**Actividades realizadas:**
+
+Incorporamos y revisamos la estructura principal de navegacion del frontend, el tablero general y las paginas de actividades PERT, simulacion y resultados. Analizamos la carga del proyecto predeterminado, los controles para ejecutar y cancelar simulaciones, la representacion de metricas y estadisticas, el analisis de actividades y la comparacion de resultados de simulacion.
+
+**Validaciones ejecutadas:**
+- `python tools/team_workflow.py check-step anita 6`: correcto.
+- `npm test`: 49 pruebas aprobadas en 5 archivos.
+- `npm run lint`: sin errores.
+- `npm run format:check`: formato correcto.
+- `npm run typecheck`: sin errores.
+- `npm run build`: compilacion exitosa.
+
+**Resultado:**
+
+La sexta entrega supero todas las validaciones ejecutadas. Los componentes del tablero, navegacion y paginas de resultados quedaron incorporados y el frontend compilo correctamente para produccion.
+
+**Limites:**
+
+Se reviso el codigo y se ejecutaron las pruebas automatizadas y validaciones de calidad. No se documenta una prueba completa de integracion de las simulaciones contra un backend en ejecucion.
+
+## Entrega 07: Editar actividades y validar muestras
+
+**Archivos incorporados:**
+- `frontend/src/pages/ConfigurationPage.tsx`
+- `frontend/src/pages/ValidationPage.tsx`
+
+**Trabajo realizado:**
+- Se incorporo la edicion de actividades y parametros del proyecto.
+- Se agrego la validacion de la configuracion mediante el esquema correspondiente.
+- Se implemento la posibilidad de restaurar el proyecto de ejemplo.
+- Se incorporo la ejecucion de pruebas estadisticas para validar muestras aleatorias.
+- Se presentaron resultados de las pruebas y sus indicadores.
+
+**Validaciones ejecutadas:**
+- `npm test`: 49 pruebas aprobadas.
+- `npm run lint`: correcto.
+- `npm run format:check`: correcto.
+- `npm run typecheck`: correcto.
+- `npm run build`: compilacion exitosa.
+
+**Estado:** Entrega validada y lista para preparar el commit.
+
+## Entrega 08: Gestionar escenarios
+
+**Archivos incorporados:**
+- `frontend/src/pages/ScenariosPage.tsx`
+
+**Trabajo realizado:**
+- Se implemento el guardado y listado de escenarios.
+- Se incorporo la carga y eliminacion de escenarios guardados.
+- Se agrego la importacion y exportacion de configuraciones JSON.
+- Se valido la estructura de los archivos importados.
+- Se implemento la comparacion de hasta tres escenarios mediante simulaciones.
+- Se presentaron indicadores comparativos de duracion, cumplimiento, multas y percentil 90.
+
+**Validaciones ejecutadas:**
+- `npm test`: 49 pruebas aprobadas.
+- `npm run lint`: correcto.
+- `npm run format:check`: correcto.
+- `npm run typecheck`: correcto.
+- `npm run build`: compilacion exitosa.
+
+**Estado:** Entrega validada y lista para preparar el commit.
+
+## Entrega 09: Descargar PDF y resultados JSON
+
+**Archivo incorporado:** `frontend/src/pages/ReportPage.tsx`
+
+**Trabajo realizado:**
+- Se incorporo la pagina de informe del proyecto.
+- Se implemento la descarga del informe PDF desde el servidor.
+- Se implemento la descarga de resultados y configuracion en formato JSON.
+- Se muestran datos de la simulacion y el contenido del informe.
+- Se agregaron mensajes de estado y manejo de errores durante la descarga.
+
+**Validaciones ejecutadas:**
+- `npm test`: 49 pruebas aprobadas.
+- `npm run lint`: correcto.
+- `npm run format:check`: correcto.
+- `npm run typecheck`: correcto.
+- `npm run build`: compilacion exitosa.
+
+**Codificacion:** archivo verificado correctamente en UTF-8.
+
+## Entrega 10: Componer navegación y verificar el frontend
+
+**Archivos incorporados:**
+- `.github/workflows/frontend-ci.yml`
+- `frontend/src/App.tsx`
+- `frontend/src/routes.tsx`
+- `frontend/src/styles.css`
+- `frontend/tests/navigation.test.tsx`
+- `frontend/tests/construction.test.tsx`
+- `frontend/e2e/application.spec.ts`
+- Actualización de dependencias reflejada en `frontend/package-lock.json`.
+
+**Trabajo realizado:**
+- Composición de rutas y navegación de la aplicación.
+- Integración de pruebas de navegación y construcción.
+- Incorporación de pruebas E2E con Playwright.
+- Configuración de integración continua para el frontend.
+- Corrección de vulnerabilidades detectadas mediante `npm audit fix`.
+
+**Validaciones ejecutadas:**
+- `npm test`: 59 pruebas aprobadas.
+- `npm run lint`: aprobado.
+- `npm run format:check`: aprobado.
+- `npm run typecheck`: aprobado.
+- `npm run build`: compilación correcta; se reportaron advertencias de tamaño de algunos chunks y de una directiva de React Compiler.
+- `npm run audit`: 0 vulnerabilidades.
+- `npm run test:e2e`: 5 pruebas aprobadas.
+- `npm run contracts:generate`: generación correcta.
+- `git diff --exit-code -- src/types/generated-api.d.ts`: sin diferencias.
