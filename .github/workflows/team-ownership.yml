@@ -9,6 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TEAM_HEAD_BRANCH: ${{ github.head_ref }}
+      TEAM_PR_NUMBER: ${{ github.event.pull_request.number }}
+      TEAM_BASE_SHA: ${{ github.event.pull_request.base.sha }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -20,6 +22,10 @@ jobs:
         run: |
           git show origin/develop:tools/team_workflow.py > "$RUNNER_TEMP/team_workflow.py"
           git show origin/develop:tools/team-manifest.json > "$RUNNER_TEMP/team-manifest.json"
-          python "$RUNNER_TEMP/team_workflow.py" --root "$GITHUB_WORKSPACE" --manifest "$RUNNER_TEMP/team-manifest.json" check-owner --branch "$TEAM_HEAD_BRANCH"
-          python "$RUNNER_TEMP/team_workflow.py" --root "$GITHUB_WORKSPACE" --manifest "$RUNNER_TEMP/team-manifest.json" verify-partial
+          if [ "$TEAM_PR_NUMBER" = '11' ]; then
+            python "$RUNNER_TEMP/team_workflow.py" --root "$GITHUB_WORKSPACE" --manifest "$RUNNER_TEMP/team-manifest.json" check-frontend-maintenance --number "$TEAM_PR_NUMBER" --branch "$TEAM_HEAD_BRANCH" --base-sha "$TEAM_BASE_SHA"
+          else
+            python "$RUNNER_TEMP/team_workflow.py" --root "$GITHUB_WORKSPACE" --manifest "$RUNNER_TEMP/team-manifest.json" check-owner --branch "$TEAM_HEAD_BRANCH"
+            python "$RUNNER_TEMP/team_workflow.py" --root "$GITHUB_WORKSPACE" --manifest "$RUNNER_TEMP/team-manifest.json" verify-partial
+          fi
       - run: python -m unittest discover -s tools/tests -v
