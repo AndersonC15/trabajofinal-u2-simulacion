@@ -129,6 +129,34 @@ class WorkflowTests(unittest.TestCase):
                     self.root, self.manifest, "feature/anita-frontend", "origin/develop"
                 )
 
+    def test_maintenance_rejects_another_pr_or_branch(self):
+        for number, branch in ((12, "fix/frontend-audit-y-replay"), (11, "fix/other")):
+            with self.subTest(number=number, branch=branch), patch.object(workflow, "git") as git:
+                with self.assertRaisesRegex(workflow.WorkflowError, "solo corresponde"):
+                    workflow.check_frontend_maintenance(self.root, number, branch, "a" * 40)
+                git.assert_not_called()
+
+    def test_maintenance_rejects_an_updated_head(self):
+        base = "a" * 40
+        parents = subprocess.CompletedProcess([], 0, f"{base} {'b' * 40}\n".encode(), b"")
+        with patch.object(workflow, "git", return_value=parents):
+            with self.assertRaisesRegex(workflow.WorkflowError, "commit autorizado"):
+                workflow.check_frontend_maintenance(
+                    self.root, 11, "fix/frontend-audit-y-replay", base
+                )
+
+    def test_maintenance_rejects_an_extra_file(self):
+        base = "a" * 40
+        parents = f"{base} {workflow.FRONTEND_MAINTENANCE_COMMIT}\n".encode()
+        names = workflow.FRONTEND_MAINTENANCE_FILES | {"backend/extra.py"}
+        diff = "\0".join(sorted(names)).encode() + b"\0"
+        answers = [subprocess.CompletedProcess([], 0, output, b"") for output in (parents, diff)]
+        with patch.object(workflow, "git", side_effect=answers):
+            with self.assertRaisesRegex(workflow.WorkflowError, "cuatro archivos autorizados"):
+                workflow.check_frontend_maintenance(
+                    self.root, 11, "fix/frontend-audit-y-replay", base
+                )
+
 
 if __name__ == "__main__":
     unittest.main()
