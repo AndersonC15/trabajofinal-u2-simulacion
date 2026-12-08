@@ -106,7 +106,7 @@
             "frontend/src/pages/HomePage.tsx": "7ebe09058476d35a97b1c4475656e7ce83bba64615e3e9605aa175337a5a751f",
             "frontend/src/pages/PertPage.tsx": "0521f0679a2a0ccf02ca7099e22950173075ec58d9363ce21fffbc875f4f610a",
             "frontend/src/pages/ResultsPage.tsx": "d2ec1daa2d625f095ff36e0359137a833ba51809626d2f49972706f68da6f813",
-            "frontend/src/pages/SimulationPage.tsx": "1ec65d9a00c8d2f8bd994e27dcbd8410314432e03edb13735fe568456a906f67"
+            "frontend/src/pages/SimulationPage.tsx": "adcb3cb60d4ef1c80fada479e8fdc925eac8356ad9a53f45af88cc8dab685533"
           }
         },
         {
@@ -159,7 +159,7 @@
             "frontend/src/routes.tsx": "527514cd6e936e44a04242cfd690558826f788cd1c3f8be16973f201c9a87313",
             "frontend/src/styles.css": "6ecc18f184e48ce2a1051c7d45564f07a4f7f9e243e148a56422aa9ddbc09ec9",
             "frontend/tests/construction.test.tsx": "8e56e93aae0ec5592319ac224ae944073a8bf4eb30c6cdf8b1b91f675fa9a467",
-            "frontend/tests/navigation.test.tsx": "2375a1eaebee5f42fbdcc04a8746d34ff998a76347cb8614370be496742ae281"
+            "frontend/tests/navigation.test.tsx": "e59f81c0df847f823adb4f1e5e034481e885c7d3571cdeae455a11bf75756398"
           }
         }
       ]
@@ -762,7 +762,7 @@
     "frontend/e2e/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "frontend/eslint.config.js": "dd8a2c527a9cc2691151f92c01a2cb711ac6777c9298101c55b684e75cdad066",
     "frontend/index.html": "3d146e78557ea2c4bc3143dbdeec4cf36856ee82c90b60345a86615c7cfaeeeb",
-    "frontend/package-lock.json": "425d7b84930ff926910d44ffe3674d5a3878654b35ee3067c4f3b02a39d40b38",
+    "frontend/package-lock.json": "922feb8890fc19684e52fa34bdae7fdf8262ffa864ac44eca6097e5bc4f8bfcb",
     "frontend/package.json": "a8594f9d6431dc309d089d42c27911c729710d7971feab394df4792bdee4c8a5",
     "frontend/playwright.config.ts": "70ee14922d2b7fb403b91d2c9b64e4d8671ff47f826e7b9e0d471679c69114ec",
     "frontend/public/models/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
