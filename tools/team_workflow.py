@@ -9,6 +9,14 @@ import json
 import subprocess
 from pathlib import Path
 
+FRONTEND_MAINTENANCE_COMMIT = "8ff9f243efa79e23019f6c227c0c61c31441401f"
+FRONTEND_MAINTENANCE_FILES = {
+    "frontend/package-lock.json",
+    "frontend/src/pages/SimulationPage.tsx",
+    "frontend/tests/navigation.test.tsx",
+    "tools/team-manifest.json",
+}
+
 
 class WorkflowError(ValueError):
     pass
@@ -200,6 +208,29 @@ def check_ownership(root, manifest, branch, base):
     print(f"Propiedad de {owner}: {len(names)} archivos revisados, sin cruces.")
 
 
+def check_frontend_maintenance(root, number, branch, base_sha):
+    if number != 11 or branch != "fix/frontend-audit-y-replay":
+        raise WorkflowError("La autorización de mantenimiento solo corresponde al PR #11.")
+
+    parents = git(root, "show", "-s", "--format=%P", "HEAD").stdout.decode().split()
+    if parents != [base_sha, FRONTEND_MAINTENANCE_COMMIT]:
+        raise WorkflowError("La revisión de mantenimiento difiere del commit autorizado.")
+
+    diff = git(root, "diff", "--name-only", "--no-renames", "-z", "HEAD^1", "HEAD").stdout
+    names = {value.decode() for value in diff.split(b"\0") if value}
+    if names != FRONTEND_MAINTENANCE_FILES:
+        raise WorkflowError("El PR de mantenimiento difiere de los cuatro archivos autorizados.")
+
+    for name in sorted(names):
+        path = safe_path(root, name)
+        approved = git(root, "show", f"{FRONTEND_MAINTENANCE_COMMIT}:{name}").stdout
+        if not path.is_file() or path.read_bytes() != approved:
+            raise WorkflowError(f"Archivo de mantenimiento distinto del autorizado: {name}")
+
+    validate_reference(root, read_manifest(root), complete=True)
+    print("Mantenimiento del PR #11: cuatro archivos verificados contra el commit autorizado.")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
@@ -217,6 +248,10 @@ def main(argv=None):
     sub = commands.add_parser("check-owner")
     sub.add_argument("--branch", required=True)
     sub.add_argument("--base", default="origin/develop")
+    sub = commands.add_parser("check-frontend-maintenance")
+    sub.add_argument("--number", type=int, required=True)
+    sub.add_argument("--branch", required=True)
+    sub.add_argument("--base-sha", required=True)
     args = parser.parse_args(argv)
     root = args.root.resolve()
     try:
@@ -233,6 +268,8 @@ def main(argv=None):
             print("Entrega y dependencias coinciden con la referencia fijada.")
         elif args.command == "check-owner":
             check_ownership(root, manifest, args.branch, args.base)
+        elif args.command == "check-frontend-maintenance":
+            check_frontend_maintenance(root, args.number, args.branch, args.base_sha)
         else:
             validate_reference(root, manifest, args.command == "verify-complete")
     except WorkflowError as error:
