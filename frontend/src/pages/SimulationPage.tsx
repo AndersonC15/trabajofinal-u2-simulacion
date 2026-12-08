@@ -20,22 +20,41 @@ export function SimulationPage() {
     );
   const [comparing, setComparing] = useState(false);
   const comparisonController = useRef<AbortController | null>(null);
-  useEffect(() => () => comparisonController.current?.abort(), []);
+  const replayController = useRef<AbortController | null>(null);
+  useEffect(
+    () => () => {
+      comparisonController.current?.abort();
+      replayController.current?.abort();
+    },
+    [],
+  );
   async function replay() {
-    if (!configuration || !result) return;
+    if (!configuration || !result || replayController.current) return;
     const selected = Number(index);
     if (!Number.isInteger(selected) || selected < 0 || selected >= configuration.replications) {
       setMessage('El índice debe pertenecer a la ejecución, empezando en cero.');
       return;
     }
+    const controller = new AbortController();
+    replayController.current = controller;
     setReplaying(true);
     try {
-      usePlaybackStore.getState().load(await replayReplication(configuration, selected));
+      const replication = await replayReplication(configuration, selected, controller.signal);
+      const current = useWorkspaceStore.getState();
+      if (
+        controller.signal.aborted ||
+        current.configuration !== configuration ||
+        current.result !== result
+      )
+        return;
+      usePlaybackStore.getState().load(replication);
       setMessage(`Réplica ${selected + 1} recuperada consumiendo el flujo original del generador.`);
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'No se pudo recuperar la réplica.');
+      if (!controller.signal.aborted)
+        setMessage(error instanceof Error ? error.message : 'No se pudo recuperar la réplica.');
     } finally {
-      setReplaying(false);
+      replayController.current = null;
+      if (!controller.signal.aborted) setReplaying(false);
     }
   }
   async function compare() {
