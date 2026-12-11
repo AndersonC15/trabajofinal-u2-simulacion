@@ -1,7 +1,7 @@
 fastapi==0.165.0
 pydantic==2.14.4
 pydantic-settings==2.16.3
-uvicorn==0.54.0
+uvicorn==0.56.0
 numpy==2.5.5
 scipy==1.18.1
 networkx==3.7
