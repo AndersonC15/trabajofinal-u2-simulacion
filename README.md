@@ -46,7 +46,6 @@ La referencia congelada está en ConstrucSIM-Anderson, commit
 SHA-256 de los archivos del producto. Configuración y contratos son comunes e inmutables; el reloj visual
 lo incorpora Anita en su entrega 03; los archivos de cada entrega tienen un único responsable.
 
-Anderson conserva exactamente Three.js y su escena original. No hay ampliación
-de Blender, GLB, físicas, datos reales ni nuevos servicios. La licencia sigue pendiente.
-main conserva únicamente README y archivos generales; todos los PR de aplicación
-van a develop. La base compartida contiene tipos y contratos de intercambio: no contiene el simulador completo.
+de Blender, GLB, físicas, datos reales ni nuevos servicios. 
+
+van a main. La base compartida contiene tipos y contratos de intercambio: no contiene el simulador completo.
