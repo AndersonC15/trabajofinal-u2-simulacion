@@ -30,4 +30,4 @@ jobs:
         run: python -m pip install semgrep==1.190.0
 
       - name: Run Semgrep
-        run: semgrep scan --config auto --metrics off .
+        run: semgrep scan --config auto .
